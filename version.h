@@ -96,11 +96,13 @@
 //           完整原字节证据包导入恢复，图表缩放/平移与离线事件交互。
 //   1.12.2  左侧复核工作台、事件看板与证据链、A/B 原生交互、多时期趋势；
 //           完整工作会话保存恢复，按 LLVM 派生配置整理手写源码。
+//   1.12.3  精简工具栏、可取消筛选标签、总览问题入口与结论证据层级；
+//           宽窄复核布局、原文预览与表格密度，统一导航与文字样式。
 #pragma once
 
 #define DL_VER_MAJOR 1
 #define DL_VER_MINOR 12
-#define DL_VER_PATCH 2
+#define DL_VER_PATCH 3
 
 #define DL_STRINGIFY2(x) #x
 #define DL_STRINGIFY(x) DL_STRINGIFY2(x)

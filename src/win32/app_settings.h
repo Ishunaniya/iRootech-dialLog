@@ -20,6 +20,7 @@ struct AppSettings {
     WINDOWPLACEMENT placement{};
     unsigned metricColumns = (1u << 22) - 1;
     bool english = false;
+    bool compactTables = false;
     int lastPage = 0;
     bool filtersExpanded = false;
     bool hasPlacement = false;

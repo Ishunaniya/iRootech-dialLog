@@ -94,15 +94,25 @@ using namespace dl;
 #define IDC_SOURCES 1143
 #define IDC_LANGUAGE_ZH 1170
 #define IDC_LANGUAGE_EN 1171
+#define IDC_MORE 1240
+#define IDC_DENSITY_COMFORTABLE 1241
+#define IDC_DENSITY_COMPACT 1242
+#define IDC_CHIP_BASE 1250
 
 namespace {
 
 constexpr UINT_PTR kFilterTimer = 7;
 constexpr UINT kRefreshFilterButton = WM_APP + 43;
+constexpr UINT kRemoveFilterChip = WM_APP + 44;
 bool g_filterButtonRefreshPending = false;
 bool g_filtersExpanded = false;
 int g_headerHeight = 88;
 RECT g_filterPanel{};
+std::array<HWND, 9> g_filterChips{};
+std::array<std::wstring, 9> g_chipLabels{};
+HWND g_contextTooltip = nullptr;
+HWND g_morePopup = nullptr;
+std::wstring g_contextTipText;
 
 struct FilterFrame {
     HWND edit = nullptr;
@@ -121,6 +131,7 @@ RECT g_lastContent{};
 void UpdateFilterButton();
 void SetFilterControlsVisible(bool visible);
 void Layout();
+void MoveIf(HWND window, int x, int y, int width, int height);
 
 std::wstring MenuSafe(std::wstring text) {
     for (size_t position = 0; (position = text.find(L'&', position)) != std::wstring::npos; position += 2)
@@ -367,6 +378,8 @@ void UpdateFilterButton() {
     for (HWND edit : {App().hTagBox, App().hGrepBox, App().hSinceBox, App().hUntilBox})
         if (HasText(edit))
             ++count;
+    const auto metric = CaptureMetricFilters();
+    count += !metric.cell.empty() + !metric.rat.empty() + !metric.channel.empty() + metric.hasDeny;
     std::wstring label = UiText(TextId::ui_0000);
     if (count)
         label += L" (" + std::to_wstring(count) + L")";
@@ -403,7 +416,7 @@ HWND CreateButton(const wchar_t* text, int id, ModernButtonKind kind, bool visib
 }
 
 HWND CreateList(int id, std::initializer_list<std::pair<const wchar_t*, int>> columns, bool ownerData = false) {
-    DWORD style = WS_CHILD | WS_TABSTOP | LVS_REPORT | LVS_SHOWSELALWAYS;
+    DWORD style = WS_CHILD | WS_TABSTOP | LVS_REPORT | LVS_SHOWSELALWAYS | LVS_SHAREIMAGELISTS;
     if (ownerData)
         style |= LVS_OWNERDATA;
     HWND list = CreateWindowExW(0, WC_LISTVIEWW, L"", style, 0, 0, 10, 10, App().hMain,
@@ -415,6 +428,20 @@ HWND CreateList(int id, std::initializer_list<std::pair<const wchar_t*, int>> co
     int index = 0;
     for (const auto& column : columns)
         LvAddCol(list, index++, column.first, column.second);
+    for (int column = 0; column < index; ++column) {
+        const bool numeric = (id == IDC_METRIC && ((column >= 3 && column <= 13) || column == 16 ||
+                                                   column == 19 || column == 20)) ||
+                             (id == IDC_CELLS && column >= 1 && column != 15) ||
+                             (id == IDC_TAGS && column == 1) ||
+                             ((id == IDC_RAW || id == IDC_UNPARSED) && column == 0) ||
+                             (id == IDC_OUTAGE && column == 4);
+        if (numeric) {
+            LVCOLUMNW value{};
+            value.mask = LVCF_FMT;
+            value.fmt = LVCFMT_RIGHT;
+            ListView_SetColumn(list, column, &value);
+        }
+    }
     return list;
 }
 
@@ -430,7 +457,7 @@ void CreateFonts() {
     const wchar_t* face = settings.uiFont.c_str();
     App().hFontUI = CreateAppFont(-14, FW_NORMAL, face, DEFAULT_PITCH | FF_DONTCARE);
     App().hFontMono = CreateAppFont(-13, FW_NORMAL, settings.logFont.c_str(), FIXED_PITCH | FF_MODERN);
-    App().hFontTitle = CreateAppFont(-28, FW_SEMIBOLD, face, DEFAULT_PITCH | FF_DONTCARE);
+    App().hFontTitle = CreateAppFont(-24, FW_SEMIBOLD, face, DEFAULT_PITCH | FF_DONTCARE);
     App().hFontSmall = CreateAppFont(-12, FW_NORMAL, face, DEFAULT_PITCH | FF_DONTCARE);
     App().hFontHero = CreateAppFont(-48, FW_SEMIBOLD, face, DEFAULT_PITCH | FF_DONTCARE);
     App().hFontTileVal = CreateAppFont(-22, FW_SEMIBOLD, face, DEFAULT_PITCH | FF_DONTCARE);
@@ -438,25 +465,27 @@ void CreateFonts() {
     App().hFontSect = CreateAppFont(-16, FW_SEMIBOLD, face, DEFAULT_PITCH | FF_DONTCARE);
 }
 
+BOOL CALLBACK SetChildTableRows(HWND child, LPARAM rows) {
+    wchar_t cls[64]{};
+    GetClassNameW(child, cls, 64);
+    if (lstrcmpiW(cls, WC_LISTVIEWW) == 0)
+        ListView_SetImageList(child, reinterpret_cast<HIMAGELIST>(rows), LVSIL_SMALL);
+    return TRUE;
+}
+
 void CreateTableRowImageList() {
     if (App().hTableRows) {
-        for (HWND list :
-             {App().hTimeline, App().hOutage, App().hMetric, App().hTags, App().hUnparsed, App().hRaw, App().hCells})
-            if (list)
-                ListView_SetImageList(list, nullptr, LVSIL_SMALL);
+        EnumChildWindows(App().hMain, SetChildTableRows, 0);
         ImageList_Destroy(App().hTableRows);
     }
 
-    App().hTableRows = ImageList_Create(1, S(28), ILC_COLOR32 | ILC_MASK, 1, 1);
+    App().hTableRows = ImageList_Create(1, S(GetAppSettings().compactTables ? 24 : 32), ILC_COLOR32 | ILC_MASK, 1, 1);
     if (!App().hTableRows)
         return;
 
     // 只使用图像列表的高度撑开行距，不添加未初始化的占位位图。
     // 非虚拟列表可能默认绘制第 0 张图片，原 1px 位图因此形成黑色竖线。
-    for (HWND list :
-         {App().hTimeline, App().hOutage, App().hMetric, App().hTags, App().hUnparsed, App().hRaw, App().hCells})
-        if (list)
-            ListView_SetImageList(list, App().hTableRows, LVSIL_SMALL);
+    EnumChildWindows(App().hMain, SetChildTableRows, reinterpret_cast<LPARAM>(App().hTableRows));
 }
 
 void ApplyFontsToControls() {
@@ -518,6 +547,8 @@ BOOL CALLBACK RelocalizeControl(HWND child, LPARAM) {
 void ApplyLanguage(bool english) {
     if (LoadInProgress())
         return;
+    if (g_morePopup)
+        SendMessageW(g_morePopup, WM_CLOSE, 0, 0);
     CloseWorkspaceWindows();
     CloseSourceComparison();
     CloseIncidentReview();
@@ -564,6 +595,11 @@ void ShowAppearanceMenu() {
     AppendMenuW(menu, MF_STRING, IDC_FONT_LOG, (UiText(TextId::ui_0162) + MenuSafe(settings.logFont) + L"…").c_str());
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING, IDC_FONT_RESET, UiText(TextId::ui_0163));
+    AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
+    AppendMenuW(menu, MF_STRING | (!settings.compactTables ? MF_CHECKED : 0), IDC_DENSITY_COMFORTABLE,
+                UiText(TextId::ui_density_comfortable));
+    AppendMenuW(menu, MF_STRING | (settings.compactTables ? MF_CHECKED : 0), IDC_DENSITY_COMPACT,
+                UiText(TextId::ui_density_compact));
     RECT anchor{};
     GetWindowRect(App().hAppearance, &anchor);
     const UINT command = TrackPopupMenu(menu, TPM_RETURNCMD | TPM_LEFTALIGN | TPM_BOTTOMALIGN, anchor.left,
@@ -576,6 +612,15 @@ void ShowAppearanceMenu() {
 }
 
 void ApplyAppearanceCommand(UINT command) {
+    if (g_morePopup)
+        SendMessageW(g_morePopup, WM_CLOSE, 0, 0);
+    if (command == IDC_DENSITY_COMFORTABLE || command == IDC_DENSITY_COMPACT) {
+        MutableAppSettings().compactTables = command == IDC_DENSITY_COMPACT;
+        CreateTableRowImageList();
+        SaveAppSettings();
+        RedrawWindow(App().hMain, nullptr, nullptr, RDW_INVALIDATE | RDW_ALLCHILDREN);
+        return;
+    }
     CloseWorkspaceWindows();
     CloseSourceComparison();
     CloseIncidentReview();
@@ -607,6 +652,201 @@ void ApplyAppearanceCommand(UINT command) {
     SaveAppSettings();
     Layout();
     RedrawWindow(App().hMain, nullptr, nullptr, RDW_INVALIDATE | RDW_ALLCHILDREN);
+}
+
+LRESULT CALLBACK MorePopupProc(HWND window, UINT message, WPARAM wp, LPARAM lp) {
+    switch (message) {
+    case WM_CREATE: {
+        g_morePopup = window;
+        SetModernButtonActive(App().hMore, true);
+        const int ids[] = {IDC_PASTE, IDC_BOOKMARKS, IDC_CLOSELOG};
+        const std::wstring labels[] = {UiText(TextId::ui_0169), UiText(TextId::ui_0170),
+                                       GetText(App().hCloseLog)};
+        for (int i = 0; i < 3; ++i) {
+            HWND button = CreateWindowExW(0, L"BUTTON", labels[i].c_str(),
+                                           WS_CHILD | WS_VISIBLE | WS_TABSTOP | BS_OWNERDRAW,
+                                           S(8), S(8 + i * 40), S(208), S(34), window,
+                                           reinterpret_cast<HMENU>(INT_PTR(ids[i])),
+                                           GetModuleHandleW(nullptr), nullptr);
+            SendMessageW(button, WM_SETFONT, reinterpret_cast<WPARAM>(App().hFontUI), FALSE);
+            ConfigureModernButton(button, i == 2 ? ModernButtonKind::Danger : ModernButtonKind::Neutral);
+            EnableWindow(button, i == 0 ? !LoadInProgress()
+                                 : i == 1 ? !EvidenceBookmarks().empty()
+                                          : IsWindowEnabled(App().hCloseLog));
+        }
+        return 0;
+    }
+    case WM_ERASEBKGND:
+        return 1;
+    case WM_PAINT: {
+        PAINTSTRUCT paint{};
+        HDC dc = BeginPaint(window, &paint);
+        RECT rect{};
+        GetClientRect(window, &rect);
+        FillSolid(dc, rect, th::surface);
+        FillRound(dc, rect, S(8), th::surface, th::border);
+        EndPaint(window, &paint);
+        return 0;
+    }
+    case WM_DRAWITEM:
+        return lp && DrawModernButton(*reinterpret_cast<DRAWITEMSTRUCT*>(lp));
+    case WM_COMMAND:
+        if (HIWORD(wp) == BN_CLICKED) {
+            const UINT command = LOWORD(wp);
+            g_morePopup = nullptr;
+            SetModernButtonActive(App().hMore, false);
+            DestroyWindow(window);
+            SetFocus(App().hMore);
+            PostMessageW(App().hMain, WM_COMMAND, command, 0);
+        }
+        return 0;
+    case WM_ACTIVATE:
+        if (LOWORD(wp) == WA_INACTIVE && g_morePopup == window) {
+            g_morePopup = nullptr;
+            SetModernButtonActive(App().hMore, false);
+            DestroyWindow(window);
+        }
+        return 0;
+    case WM_CLOSE:
+        g_morePopup = nullptr;
+        SetModernButtonActive(App().hMore, false);
+        DestroyWindow(window);
+        SetFocus(App().hMore);
+        return 0;
+    case WM_NCDESTROY:
+        if (g_morePopup == window)
+            g_morePopup = nullptr;
+        break;
+    }
+    return DefWindowProcW(window, message, wp, lp);
+}
+
+void ShowMoreMenu() {
+    if (g_morePopup) {
+        SendMessageW(g_morePopup, WM_CLOSE, 0, 0);
+        return;
+    }
+    WNDCLASSW cls{};
+    cls.lpfnWndProc = MorePopupProc;
+    cls.hInstance = GetModuleHandleW(nullptr);
+    cls.hCursor = LoadCursorW(nullptr, IDC_ARROW);
+    cls.lpszClassName = L"dialMorePopup";
+    RegisterClassW(&cls);
+    RECT anchor{};
+    GetWindowRect(App().hMore, &anchor);
+    MONITORINFO monitor{};
+    monitor.cbSize = sizeof(monitor);
+    if (!GetMonitorInfoW(MonitorFromRect(&anchor, MONITOR_DEFAULTTONEAREST), &monitor))
+        SystemParametersInfoW(SPI_GETWORKAREA, 0, &monitor.rcWork, 0);
+    const int width = S(224), height = S(130);
+    const int left = std::clamp(int(anchor.right) - width, int(monitor.rcWork.left),
+                                std::max(int(monitor.rcWork.left), int(monitor.rcWork.right) - width));
+    const int top = anchor.bottom + S(4) + height <= monitor.rcWork.bottom
+                        ? anchor.bottom + S(4) : std::max(int(monitor.rcWork.top), int(anchor.top) - height - S(4));
+    HWND popup = CreateWindowExW(WS_EX_TOOLWINDOW, cls.lpszClassName, UiText(TextId::ui_more),
+                                  WS_POPUP | WS_CLIPCHILDREN, left, top, width, height,
+                                  App().hMain, nullptr, cls.hInstance, nullptr);
+    if (!popup)
+        return;
+    ShowWindow(popup, SW_SHOW);
+    HWND first = GetNextDlgTabItem(popup, nullptr, FALSE);
+    SetFocus(first ? first : popup);
+}
+
+void AddContextTooltip(HWND control) {
+    if (!g_contextTooltip || !control)
+        return;
+    TOOLINFOW info{};
+    info.cbSize = sizeof(info);
+    info.uFlags = TTF_IDISHWND | TTF_SUBCLASS;
+    info.hwnd = App().hMain;
+    info.uId = reinterpret_cast<UINT_PTR>(control);
+    info.lpszText = LPSTR_TEXTCALLBACKW;
+    SendMessageW(g_contextTooltip, TTM_ADDTOOLW, 0, reinterpret_cast<LPARAM>(&info));
+}
+
+int LayoutFilterChips(int contentLeft, int contentWidth, int top) {
+    const auto metric = CaptureMetricFilters();
+    const std::array<std::wstring, 4> names = {UiText(TextId::ui_chip_tag), UiText(TextId::ui_chip_message),
+                                             UiText(TextId::ui_chip_since), UiText(TextId::ui_chip_until)};
+    const HWND edits[] = {App().hTagBox, App().hGrepBox, App().hSinceBox, App().hUntilBox};
+    for (int i = 0; i < 4; ++i)
+        g_chipLabels[i] = HasText(edits[i]) ? names[i] + GetText(edits[i]) : L"";
+    g_chipLabels[4] = App().document.timeRange.active ? AnalysisTimeRangeText() : L"";
+    const std::wstring prefix = UiText(TextId::ui_chip_metric);
+    g_chipLabels[5] = metric.cell.empty() ? L"" : prefix + L"Cell: " + U8ToW(metric.cell);
+    g_chipLabels[6] = metric.rat.empty() ? L"" : prefix + L"RAT: " + U8ToW(metric.rat);
+    g_chipLabels[7] = metric.channel.empty() ? L"" : prefix + L"CH: " + U8ToW(metric.channel);
+    g_chipLabels[8] = metric.hasDeny ? prefix + L"DENY: " + std::to_wstring(metric.deny) : L"";
+    const int left = contentLeft + S(20), right = contentLeft + contentWidth - S(20);
+    int x = left, y = top;
+    bool any = false;
+    HDC dc = GetDC(App().hMain);
+    HGDIOBJ old = SelectObject(dc, App().hFontSmall);
+    for (std::size_t i = 0; i < g_filterChips.size(); ++i) {
+        const auto& full = g_chipLabels[i];
+        ShowWindow(g_filterChips[i], full.empty() || g_filtersExpanded ? SW_HIDE : SW_SHOW);
+        EnableWindow(g_filterChips[i], !LoadInProgress());
+        if (full.empty() || g_filtersExpanded)
+            continue;
+        std::wstring label = full;
+        const int maximum = std::min(S(260), right - left);
+        SIZE size{};
+        auto measure = [&] { GetTextExtentPoint32W(dc, label.c_str(), int(label.size()), &size); };
+        measure();
+        if (size.cx + S(36) > maximum) {
+            while (label.size() > 1 && size.cx + S(48) > maximum) {
+                label.pop_back();
+                // Avoid leaving half of a UTF-16 surrogate pair in the visible label.
+                if (!label.empty() && label.back() >= 0xd800 && label.back() <= 0xdbff)
+                    label.pop_back();
+                measure();
+            }
+            label += L"…";
+        }
+        label += L"  ×";
+        measure();
+        const int width = std::min(maximum, int(size.cx) + S(24));
+        if (x != left && x + width > right) {
+            x = left;
+            y += S(32);
+        }
+        SetWindowTextW(g_filterChips[i], label.c_str());
+        SendMessageW(g_filterChips[i], WM_SETFONT, reinterpret_cast<WPARAM>(App().hFontSmall), FALSE);
+        MoveIf(g_filterChips[i], x, y, width, S(26));
+        x += width + S(6);
+        any = true;
+    }
+    SelectObject(dc, old);
+    ReleaseDC(App().hMain, dc);
+    return any ? y - top + S(32) : 0;
+}
+
+void RemoveFilterChip(int index) {
+    if (LoadInProgress())
+        return;
+    KillTimer(App().hMain, kFilterTimer);
+    if (index < 4) {
+        const HWND edits[] = {App().hTagBox, App().hGrepBox, App().hSinceBox, App().hUntilBox};
+        SetWindowTextW(edits[index], L"");
+    } else if (index == 4)
+        App().document.timeRange = {};
+    else {
+        auto metric = CaptureMetricFilters();
+        if (index == 5)
+            metric.cell.clear();
+        if (index == 6)
+            metric.rat.clear();
+        if (index == 7)
+            metric.channel.clear();
+        if (index == 8)
+            metric.hasDeny = false;
+        RestoreMetricFilters(metric);
+    }
+    KillTimer(App().hMain, kFilterTimer);
+    RefreshAll();
+    UpdateFilterButton();
+    Layout();
 }
 
 RECT ContentRect(const RECT& client) {
@@ -747,10 +987,10 @@ void Layout() {
     MoveIf(App().hNav, 0, 0, navW, client.bottom);
     MoveIf(App().hStatus, contentLeft, client.bottom - statusH, contentWidth, statusH);
 
-    const bool compactCommands = client.right < S(1120);
-    const bool narrowCommands = client.right < S(960);
-    ShowWindow(App().hPaste, compactCommands ? SW_HIDE : SW_SHOW);
-    ShowWindow(App().hBookmarks, narrowCommands ? SW_HIDE : SW_SHOW);
+    const bool compactCommands = client.right < S(960);
+    for (HWND control : {App().hPaste, App().hBookmarks, App().hCloseLog})
+        ShowWindow(control, SW_HIDE);
+    ShowWindow(App().hCloseLog, LoadInProgress() ? SW_SHOW : SW_HIDE);
     int right = client.right - S(20);
     auto command = [&](HWND button, int width) {
         right -= S(width);
@@ -758,14 +998,12 @@ void Layout() {
         right -= S(8);
     };
 
-    command(App().hCloseLog, compactCommands ? 76 : 82);
-    if (!narrowCommands)
-        command(App().hBookmarks, compactCommands ? 78 : 90);
-    command(App().hFilterToggle, compactCommands ? 72 : 82);
-    if (!compactCommands)
-        command(App().hPaste, 92);
-    command(App().hOpen, compactCommands ? 106 : 122);
+    if (LoadInProgress())
+        command(App().hCloseLog, 100);
+    command(App().hMore, 76);
     command(App().hExport, compactCommands ? 82 : 92);
+    command(App().hFilterToggle, compactCommands ? 76 : 86);
+    command(App().hOpen, compactCommands ? 106 : 122);
     MoveIf(App().hPageTitle, contentLeft + S(24), S(12), std::max(S(32), right - contentLeft - S(32)), S(38));
     MoveIf(App().hAppearance, S(20), client.bottom - S(84), navW - S(40), S(36));
     SetWindowPos(App().hAppearance, HWND_TOP, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
@@ -776,7 +1014,8 @@ void Layout() {
     MoveIf(App().hSources, contentLeft + S(20), rangeY + S(4), S(112), S(34));
     MoveIf(App().hTimeRangeLabel, contentLeft + S(142), rangeY, contentWidth - S(308), S(42));
     MoveIf(App().hTimeRangeReset, client.right - S(150), rangeY + S(4), S(130), S(34));
-    g_headerHeight += 52;
+    g_headerHeight += 48;
+    g_headerHeight += MulDiv(LayoutFilterChips(contentLeft, contentWidth, S(g_headerHeight)), 96, App().dpi);
     RECT content = ContentRect(client);
     g_lastContent = content;
     OffsetRect(&g_lastContent, MainBodyInset(), MainCaptionHeight());
@@ -806,7 +1045,7 @@ void Layout() {
 
     MoveIf(App().hReviewWorkbench, content.left, content.top, width, pageHeight);
 
-    int dashHeight = std::min(S(360), pageHeight - S(90));
+    int dashHeight = std::min(S(300), pageHeight - S(90));
     dashHeight = std::max(S(130), dashHeight);
     MoveIf(App().hDash, content.left, content.top, width, dashHeight);
     MoveIf(App().hSummary, content.left, content.top + dashHeight, width, pageHeight - dashHeight);
@@ -969,13 +1208,14 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) 
         App().hNav = CreateModernNavigation(hwnd, IDC_NAV);
         App().hPageTitle = CreateControl(L"STATIC", UiText(TextId::ui_0164), SS_LEFT | SS_ENDELLIPSIS, IDC_PAGETITLE,
                                          App().hFontTitle);
-        App().hFileLbl = CreateControl(L"STATIC", UiText(TextId::ui_0165), SS_LEFTNOWORDWRAP | SS_ENDELLIPSIS,
+        App().hFileLbl = CreateControl(L"STATIC", UiText(TextId::ui_0165),
+                                       SS_LEFTNOWORDWRAP | SS_ENDELLIPSIS | SS_NOTIFY,
                                        IDC_FILELBL, App().hFontSmall);
         App().hPageHint = CreateControl(L"STATIC", L"", SS_LEFT | SS_CENTERIMAGE | SS_ENDELLIPSIS, IDC_PAGE_HINT,
                                         App().hFontSmall, false);
         App().hSources = CreateButton(UiText(TextId::ui_0166), IDC_SOURCES, ModernButtonKind::Neutral);
         App().hTimeRangeLabel =
-            CreateControl(L"STATIC", L"", SS_LEFT | SS_NOPREFIX, IDC_TIME_RANGE_LABEL, App().hFontSmall);
+            CreateControl(L"STATIC", L"", SS_LEFT | SS_NOPREFIX | SS_NOTIFY, IDC_TIME_RANGE_LABEL, App().hFontSmall);
         App().hTimeRangeReset = CreateButton(UiText(TextId::ui_0167), IDC_TIME_RANGE_RESET, ModernButtonKind::Neutral);
         App().hOpen = CreateButton(UiText(TextId::ui_0168), IDC_OPEN, ModernButtonKind::Primary);
         App().hPaste = CreateButton(UiText(TextId::ui_0169), IDC_PASTE, ModernButtonKind::Neutral);
@@ -985,6 +1225,19 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) 
         App().hAppearance = CreateButton(UiText(TextId::ui_0171), IDC_APPEARANCE, ModernButtonKind::Neutral);
         EnableWindow(App().hBookmarks, FALSE);
         App().hExport = CreateButton(UiText(TextId::ui_0172), IDC_EXPORT, ModernButtonKind::Neutral);
+        App().hMore = CreateButton(UiText(TextId::ui_more), IDC_MORE, ModernButtonKind::Neutral);
+        g_contextTooltip = CreateWindowExW(WS_EX_TOPMOST, TOOLTIPS_CLASSW, nullptr,
+                                           WS_POPUP | TTS_ALWAYSTIP | TTS_NOPREFIX, CW_USEDEFAULT, CW_USEDEFAULT,
+                                           CW_USEDEFAULT, CW_USEDEFAULT, hwnd, nullptr,
+                                           GetModuleHandleW(nullptr), nullptr);
+        SendMessageW(g_contextTooltip, TTM_SETMAXTIPWIDTH, 0, S(640));
+        AddContextTooltip(App().hFileLbl);
+        AddContextTooltip(App().hTimeRangeLabel);
+        for (std::size_t i = 0; i < g_filterChips.size(); ++i) {
+            g_filterChips[i] = CreateButton(L"", IDC_CHIP_BASE + int(i), ModernButtonKind::Neutral, false);
+            SetModernButtonActive(g_filterChips[i], true);
+            AddContextTooltip(g_filterChips[i]);
+        }
 
         App().hTagLabel = CreateControl(L"STATIC", UiText(TextId::ui_0173), SS_LEFT, 0, App().hFontSmall, false);
         App().hGrepLabel = CreateControl(L"STATIC", UiText(TextId::ui_0174), SS_LEFT, 0, App().hFontSmall, false);
@@ -1010,7 +1263,7 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) 
         App().hMetricFilter =
             CreateButton(UiText(TextId::ui_0182), IDC_METRIC_FILTER, ModernButtonKind::Neutral, false);
 
-        App().hDash = CreateWindowExW(0, L"dialDashCls", L"", WS_CHILD, 0, 0, 10, 10, hwnd,
+        App().hDash = CreateWindowExW(0, L"dialDashCls", L"", WS_CHILD | WS_CLIPCHILDREN, 0, 0, 10, 10, hwnd,
                                       reinterpret_cast<HMENU>(static_cast<INT_PTR>(IDC_DASH)),
                                       GetModuleHandleW(nullptr), nullptr);
         App().hSummary = CreateWindowExW(0, L"dialSummaryCls", L"", WS_CHILD | WS_VSCROLL, 0, 0, 10, 10, hwnd,
@@ -1039,14 +1292,14 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) 
                                     {L"PCI", 58},
                                     {L"TAC", 70},
                                     {L"CSQ", 58},
-                                    {L"Tmax", 58},
+                                    {L"Tmax (°C)", 92},
                                     {L"ConsecFail", 86},
                                     {L"RX_PKT", 105},
                                     {L"ΔRX", 76},
-                                    {L"RSRP", 68},
-                                    {L"RSRQ", 68},
+                                    {L"RSRP (dBm)", 100},
+                                    {L"RSRQ (dB)", 94},
                                     {L"SNR(dB)", 78},
-                                    {L"RSSI", 68},
+                                    {L"RSSI (dBm)", 100},
                                     {L"SRV", 52},
                                     {L"RAT", 76},
                                     {L"DENY", 58},
@@ -1168,6 +1421,12 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) 
     case kRefreshFilterButton:
         g_filterButtonRefreshPending = false;
         UpdateFilterButton();
+        Layout();
+        return 0;
+
+    case kRemoveFilterChip:
+        if (wparam < g_filterChips.size())
+            RemoveFilterChip(static_cast<int>(wparam));
         return 0;
 
     case WM_APP_SHELL_LAYOUT:
@@ -1200,6 +1459,8 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) 
         return 0;
 
     case WM_DPICHANGED: {
+        if (g_morePopup)
+            SendMessageW(g_morePopup, WM_CLOSE, 0, 0);
         // The owned comparison uses the shared UI font; release its controls
         // before replacing that font, just as for an explicit font change.
         CloseWorkspaceWindows();
@@ -1257,6 +1518,12 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) 
 
     case WM_COMMAND: {
         const int id = LOWORD(wparam), code = HIWORD(wparam);
+        if (id >= IDC_CHIP_BASE && id < IDC_CHIP_BASE + int(g_filterChips.size())) {
+            if (code == BN_CLICKED)
+                // Finish the native button click before hiding it and rebuilding the view.
+                PostMessageW(hwnd, kRemoveFilterChip, id - IDC_CHIP_BASE, 0);
+            return 0;
+        }
         if (id == 33003) {
             ImportEvidencePackage();
             return 0;
@@ -1285,12 +1552,17 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) 
         case IDC_APPEARANCE:
             ShowAppearanceMenu();
             return 0;
+        case IDC_MORE:
+            ShowMoreMenu();
+            return 0;
 
         case IDC_FONT_UI:
 
         case IDC_FONT_LOG:
 
         case IDC_FONT_RESET:
+        case IDC_DENSITY_COMFORTABLE:
+        case IDC_DENSITY_COMPACT:
             ApplyAppearanceCommand(id);
             return 0;
 
@@ -1404,6 +1676,20 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) 
     }
 
     case WM_NOTIFY: {
+        auto header = reinterpret_cast<NMHDR*>(lparam);
+        if (header && header->hwndFrom == g_contextTooltip && header->code == TTN_GETDISPINFOW) {
+            const HWND target = reinterpret_cast<HWND>(header->idFrom);
+            g_contextTipText = GetText(target);
+            for (std::size_t i = 0; i < g_filterChips.size(); ++i)
+                if (target == g_filterChips[i])
+                    g_contextTipText = g_chipLabels[i] + L"\n" + UiText(TextId::ui_chip_remove);
+            if (target == App().hFileLbl)
+                for (const auto& source : App().document.sources)
+                    if (!source.originalPath.empty())
+                        g_contextTipText += L"\n" + source.originalPath;
+            reinterpret_cast<NMTTDISPINFOW*>(lparam)->lpszText = const_cast<wchar_t*>(g_contextTipText.c_str());
+            return 0;
+        }
         LRESULT result = 0;
         return HandlePageNotify(lparam, result) ? result : 0;
     }
@@ -1541,6 +1827,27 @@ int WINAPI wWinMain(HINSTANCE instance, HINSTANCE, LPWSTR commandLine, int show)
 
     MSG message{};
     while (GetMessageW(&message, nullptr, 0, 0) > 0) {
+        if (g_morePopup && (message.hwnd == g_morePopup || IsChild(g_morePopup, message.hwnd)) &&
+            message.message == WM_KEYDOWN) {
+            if (message.wParam == VK_ESCAPE) {
+                SendMessageW(g_morePopup, WM_CLOSE, 0, 0);
+                continue;
+            }
+            if (message.wParam == VK_TAB || message.wParam == VK_UP || message.wParam == VK_DOWN) {
+                const bool backwards = message.wParam == VK_UP ||
+                                       (message.wParam == VK_TAB && (GetKeyState(VK_SHIFT) & 0x8000));
+                HWND next = GetNextDlgTabItem(g_morePopup, GetFocus(), backwards);
+                if (next)
+                    SetFocus(next);
+                continue;
+            }
+            if (message.wParam == VK_RETURN || message.wParam == VK_SPACE) {
+                const HWND focus = GetFocus();
+                if (focus && IsChild(g_morePopup, focus) && IsWindowEnabled(focus))
+                    SendMessageW(focus, BM_CLICK, 0, 0);
+                continue;
+            }
+        }
         if (RouteFindingKeyboardMessage(message))
             continue;
         if (RouteWorkspaceMessage(message) || RouteSelectableTextMessage(message) ||

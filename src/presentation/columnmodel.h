@@ -24,6 +24,6 @@ constexpr std::uint32_t metricColumnMask(MetricColumnPreset preset) {
     }
 }
 
-constexpr std::array<int, 22> kMetricColumnWidths{186, 82, 105, 58, 70, 58, 58,  86,  105, 76, 68,
-                                                  68,  78, 68,  52, 76, 58, 145, 155, 88,  76, 112};
+constexpr std::array<int, 22> kMetricColumnWidths{186, 82, 105, 58, 70, 58, 92,  86,  105, 76, 100,
+                                                  94,  78, 100,  52, 76, 58, 145, 155, 88,  76, 112};
 }  // namespace dl

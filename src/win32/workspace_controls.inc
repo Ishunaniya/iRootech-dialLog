@@ -172,6 +172,7 @@ LRESULT CALLBACK WorkspaceProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
                            {exportEvents, TextId::wb_export_events},
                            {copyChain, TextId::wb_copy_chain},
                            {exportChain, TextId::wb_export_chain},
+                           {chainJump, TextId::ui_locate_raw},
                            {sessionSave, TextId::wb_session_save},
                            {sessionOpen, TextId::wb_session_open},
                            {trendRun, TextId::wb_trend_run},
@@ -195,6 +196,7 @@ LRESULT CALLBACK WorkspaceProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         auto chain =
             Control(w, WC_LISTVIEWW, L"", LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | WS_TABSTOP, chainList);
         ListView_SetExtendedListViewStyle(chain, LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER);
+        EnableWindow(GetDlgItem(w, chainJump), FALSE);
         int column = 0;
         for (auto entry : {std::pair<TextId, int>{TextId::wb_chain_role, 140},
                            {TextId::wb_chain_time, 180},
@@ -319,6 +321,12 @@ LRESULT CALLBACK WorkspaceProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
                 JumpToRawLine(g_chain[row].line);
             return 0;
         }
+        if (h->idFrom == chainList && h->code == LVN_ITEMCHANGED) {
+            auto change = reinterpret_cast<NMLISTVIEW*>(lp);
+            if ((change->uChanged & LVIF_STATE) && (change->uNewState & LVIS_SELECTED))
+                PreviewChainNode();
+            return 0;
+        }
 
         if (h->idFrom == list && h->code == NM_CUSTOMDRAW && g_page == 1) {
             auto draw = reinterpret_cast<NMLVCUSTOMDRAW*>(lp);
@@ -328,7 +336,7 @@ LRESULT CALLBACK WorkspaceProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
                 const auto status = g_events[draw->nmcd.dwItemSpec].review.status;
                 draw->clrTextBk = status == ReviewStatus::Handled     ? th::qualityExcellent
                                   : status == ReviewStatus::Confirmed ? th::accentSoft
-                                                                      : th::outageBand;
+                                                                      : th::zebra;
                 draw->clrText = th::inkPri;
                 return CDRF_NEWFONT;
             }
@@ -341,6 +349,12 @@ LRESULT CALLBACK WorkspaceProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         if (g_building)
             return 0;
         const int id = LOWORD(wp), notification = HIWORD(wp);
+        if (id == chainJump) {
+            const int row = ListView_GetNextItem(GetDlgItem(w, chainList), -1, LVNI_SELECTED);
+            if (row >= 0 && std::size_t(row) < g_chain.size())
+                JumpToRawLine(g_chain[row].line);
+            return 0;
+        }
         if (notification == EN_SETFOCUS || notification == CBN_SETFOCUS || notification == BN_SETFOCUS) {
             RevealControl(reinterpret_cast<HWND>(lp));
             return 0;

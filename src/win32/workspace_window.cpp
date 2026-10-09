@@ -64,12 +64,13 @@ constexpr int tab = 1400, list = 1401, device = 1402, firmware = 1403, configura
               boardMinimumLabel = 1487, chainDiagram = 1481, chainList = 1482, chainDetail = 1483, copyChain = 1484,
               exportChain = 1485, sessionName = 1490, sessionSave = 1491, sessionOpen = 1492, sessionInfo = 1493,
               trendScope = 1500, trendStart = 1501, trendEnd = 1502, trendStep = 1503, trendCustom = 1504,
-              trendRun = 1505, trendCopy = 1506, trendExport = 1507;
+              trendRun = 1505, trendCopy = 1506, trendExport = 1507, chainJump = 1512;
 void Layout();
 void FillList();
 void EditDevice();
 void BuildBoard();
 void RefreshChain();
+void PreviewChainNode();
 void BuildTrend();
 void ClearPlotCache();
 void ResetPlotCache();
@@ -154,9 +155,13 @@ std::string LineIdentity(std::size_t line) {
 }
 
 HWND Control(HWND w, const wchar_t* cls, const wchar_t* text, DWORD style, int id) {
+    if (lstrcmpiW(cls, WC_LISTVIEWW) == 0)
+        style |= LVS_SHAREIMAGELISTS;
     HWND c = CreateWindowExW(0, cls, text, WS_CHILD | WS_VISIBLE | style, 0, 0, 10, 10, w,
                              reinterpret_cast<HMENU>(static_cast<INT_PTR>(id)), GetModuleHandleW(nullptr), nullptr);
     SendMessageW(c, WM_SETFONT, reinterpret_cast<WPARAM>(App().hFontUI), TRUE);
+    if (lstrcmpiW(cls, WC_LISTVIEWW) == 0 && App().hTableRows)
+        ListView_SetImageList(c, App().hTableRows, LVSIL_SMALL);
     return c;
 }
 
@@ -590,7 +595,8 @@ void Layout() {
     RECT rect{};
     GetClientRect(g_workspace, &rect);
     const int width = MulDiv(rect.right, 96, App().dpi), height = MulDiv(rect.bottom, 96, App().dpi);
-    const int content = std::max(height, g_page == 1   ? 850
+    const bool sideBySide = width >= 920;
+    const int content = std::max(height, g_page == 1   ? (sideBySide ? 580 : 850)
                                          : g_page == 2 ? 860
                                          : g_page == 4 ? 820
                                          : g_page == 0 ? 620
@@ -648,6 +654,7 @@ void Layout() {
                                                  chainDetail,
                                                  copyChain,
                                                  exportChain,
+                                                 chainJump,
                                                  sessionName,
                                                  sessionSave,
                                                  sessionOpen,
@@ -708,7 +715,7 @@ void Layout() {
     if (g_page == 1) {
         show({list, boardScope, boardStatus, boardSort, boardSearch, boardMinimum, boardMinimumLabel, boardReview,
               boardNote, markPending, markConfirmed, markHandled, copyEvents, exportEvents, chainDiagram, chainList,
-              chainDetail, copyChain, exportChain});
+              chainDetail, copyChain, exportChain, chainJump});
         int third = (width - 32) / 3;
         Move(g_workspace, boardScope, 12, 114, third, 280);
         Move(g_workspace, boardStatus, 16 + third, 114, third, 180);
@@ -716,22 +723,47 @@ void Layout() {
         Move(g_workspace, boardSearch, 12, 152, width - 280, 28);
         Move(g_workspace, boardMinimumLabel, width - 260, 152, 150, 28);
         Move(g_workspace, boardMinimum, width - 102, 152, 90, 28);
-        Move(g_workspace, list, 12, 190, width - 24, content - 648);
-        int y = content - 448;
-        Move(g_workspace, boardReview, 12, y, third, 32);
-        Move(g_workspace, boardNote, 16 + third, y, third, 32);
-        Move(g_workspace, copyEvents, 20 + 2 * third, y, third, 32);
-        y += 38;
-        int quarter = (width - 36) / 4;
-        Move(g_workspace, markPending, 12, y, quarter, 32);
-        Move(g_workspace, markConfirmed, 16 + quarter, y, quarter, 32);
-        Move(g_workspace, markHandled, 20 + 2 * quarter, y, quarter, 32);
-        Move(g_workspace, exportEvents, 24 + 3 * quarter, y, quarter, 32);
-        Move(g_workspace, chainDiagram, 12, content - 362, width - 24, 92);
-        Move(g_workspace, chainList, 12, content - 260, width - 24, 120);
-        Move(g_workspace, chainDetail, 12, content - 130, width - 24, 76);
-        Move(g_workspace, copyChain, 12, content - 44, col, 32);
-        Move(g_workspace, exportChain, 20 + col, content - 44, col, 32);
+        if (sideBySide) {
+            const int leftWidth = (width - 40) * 43 / 100;
+            const int detailX = 28 + leftWidth, detailWidth = width - detailX - 12;
+            Move(g_workspace, list, 12, 190, leftWidth, content - 286);
+            const int actionWidth = (leftWidth - 8) / 3;
+            Move(g_workspace, boardReview, 12, content - 84, actionWidth, 32);
+            Move(g_workspace, boardNote, 16 + actionWidth, content - 84, actionWidth, 32);
+            Move(g_workspace, copyEvents, 20 + actionWidth * 2, content - 84, actionWidth, 32);
+            const int quarter = (leftWidth - 12) / 4;
+            Move(g_workspace, markPending, 12, content - 44, quarter, 32);
+            Move(g_workspace, markConfirmed, 16 + quarter, content - 44, quarter, 32);
+            Move(g_workspace, markHandled, 20 + quarter * 2, content - 44, quarter, 32);
+            Move(g_workspace, exportEvents, 24 + quarter * 3, content - 44, quarter, 32);
+            Move(g_workspace, chainDiagram, detailX, 190, detailWidth, 92);
+            const int evidenceHeight = std::max(100, (content - 400) / 2);
+            Move(g_workspace, chainList, detailX, 292, detailWidth, evidenceHeight);
+            Move(g_workspace, chainDetail, detailX, 302 + evidenceHeight, detailWidth,
+                 content - 356 - evidenceHeight);
+            const int action = (detailWidth - 8) / 3;
+            Move(g_workspace, chainJump, detailX, content - 44, action, 32);
+            Move(g_workspace, copyChain, detailX + action + 4, content - 44, action, 32);
+            Move(g_workspace, exportChain, detailX + action * 2 + 8, content - 44, action, 32);
+        } else {
+            Move(g_workspace, list, 12, 190, width - 24, content - 648);
+            int y = content - 448;
+            Move(g_workspace, boardReview, 12, y, third, 32);
+            Move(g_workspace, boardNote, 16 + third, y, third, 32);
+            Move(g_workspace, copyEvents, 20 + 2 * third, y, third, 32);
+            y += 38;
+            int quarter = (width - 36) / 4;
+            Move(g_workspace, markPending, 12, y, quarter, 32);
+            Move(g_workspace, markConfirmed, 16 + quarter, y, quarter, 32);
+            Move(g_workspace, markHandled, 20 + 2 * quarter, y, quarter, 32);
+            Move(g_workspace, exportEvents, 24 + 3 * quarter, y, quarter, 32);
+            Move(g_workspace, chainDiagram, 12, content - 362, width - 24, 92);
+            Move(g_workspace, chainList, 12, content - 260, width - 24, 120);
+            Move(g_workspace, chainDetail, 12, content - 130, width - 24, 76);
+            Move(g_workspace, chainJump, 12, content - 44, third, 32);
+            Move(g_workspace, copyChain, 16 + third, content - 44, third, 32);
+            Move(g_workspace, exportChain, 20 + 2 * third, content - 44, third, 32);
+        }
     }
 
     if (g_page == 2) {

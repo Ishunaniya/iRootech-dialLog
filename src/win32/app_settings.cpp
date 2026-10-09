@@ -87,6 +87,7 @@ void LoadAppSettings() {
     g_settings.logFont = ReadFont(key, L"LogFont", g_settings.logFont);
 
     g_settings.english = ReadDword(key, L"English", 0) == 1;
+    g_settings.compactTables = ReadDword(key, L"CompactTables", 0) == 1;
     SetEnglish(g_settings.english);
     g_settings.metricColumns = ReadDword(key, L"MetricColumns", (1u << 22) - 1) & ((1u << 22) - 1);
     g_settings.metricColumns |= 1u;  // Timestamp is mandatory.
@@ -121,6 +122,7 @@ void SaveAppSettings() {
     WriteFont(key, L"UiFont", g_settings.uiFont);
     WriteFont(key, L"LogFont", g_settings.logFont);
     WriteDword(key, L"English", g_settings.english ? 1 : 0);
+    WriteDword(key, L"CompactTables", g_settings.compactTables ? 1 : 0);
     WriteDword(key, L"MetricColumns", g_settings.metricColumns);
     RegDeleteValueW(key, L"TagFilter");
     RegDeleteValueW(key, L"GrepFilter");

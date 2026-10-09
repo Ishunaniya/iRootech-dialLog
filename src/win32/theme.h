@@ -24,7 +24,7 @@ inline bool highContrast = false;
 // ---- 表面 ----
 inline COLORREF surface = HEX2RGB(0xffffff);     // 卡片/输入/内容表面
 inline COLORREF page = HEX2RGB(0xf5f7fa);        // 页面底板
-inline COLORREF nav = HEX2RGB(0xf0f3f8);         // 导航底板
+inline COLORREF nav = HEX2RGB(0xf0f2f5);         // 导航底板
 inline COLORREF zebra = HEX2RGB(0xf7f9fb);       // 表格斑马纹
 inline COLORREF border = HEX2RGB(0xe1e6ed);      // 发丝描边
 inline COLORREF hover = HEX2RGB(0xe8edf5);       // 中性悬停
@@ -35,7 +35,7 @@ inline COLORREF accentHover = HEX2RGB(0x0f5dbf);
 // ---- 文字(唯一允许承载文字的颜色) ----
 inline COLORREF inkPri = HEX2RGB(0x161a21);    // 主要文字/hero 数字
 inline COLORREF inkSec = HEX2RGB(0x4d5868);    // 次要文字
-inline COLORREF inkMuted = HEX2RGB(0x7a8696);  // 轴标签/弱化说明
+inline COLORREF inkMuted = HEX2RGB(0x626f80);  // 轴标签/弱化说明
 inline COLORREF onAccent = HEX2RGB(0xffffff);
 
 // ---- 图表骨架 ----
@@ -104,7 +104,7 @@ inline void ApplyPalette(bool useDark, bool useHighContrast = false) {
     if (!dark) {
         surface = HEX2RGB(0xffffff);
         page = HEX2RGB(0xf5f7fa);
-        nav = HEX2RGB(0xf0f3f8);
+        nav = HEX2RGB(0xf0f2f5);
         zebra = HEX2RGB(0xf7f9fb);
         border = HEX2RGB(0xe1e6ed);
         hover = HEX2RGB(0xe8edf5);
@@ -113,7 +113,7 @@ inline void ApplyPalette(bool useDark, bool useHighContrast = false) {
         accentHover = HEX2RGB(0x0f5dbf);
         inkPri = HEX2RGB(0x161a21);
         inkSec = HEX2RGB(0x4d5868);
-        inkMuted = HEX2RGB(0x7a8696);
+        inkMuted = HEX2RGB(0x626f80);
         onAccent = HEX2RGB(0xffffff);
         grid = HEX2RGB(0xe5e9ef);
         axis = HEX2RGB(0xb8c1cd);

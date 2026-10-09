@@ -413,7 +413,12 @@ LRESULT CALLBACK ChainProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
         int index = std::clamp(GET_X_LPARAM(lp) * 4 / std::max(1L, r.right), 0L, 3L);
         for (const auto& node : g_chain)
             if (int(node.stage) == index) {
-                JumpToRawLine(node.line);
+                const int row = int(&node - g_chain.data());
+                ListView_SetItemState(GetDlgItem(g_workspace, chainList), -1, 0, LVIS_SELECTED | LVIS_FOCUSED);
+                ListView_SetItemState(GetDlgItem(g_workspace, chainList), row, LVIS_SELECTED | LVIS_FOCUSED,
+                                       LVIS_SELECTED | LVIS_FOCUSED);
+                ListView_EnsureVisible(GetDlgItem(g_workspace, chainList), row, FALSE);
+                PreviewChainNode();
                 break;
             }
         return 0;
@@ -462,6 +467,22 @@ LRESULT CALLBACK ChainProc(HWND w, UINT msg, WPARAM wp, LPARAM lp) {
     return 0;
 }
 
+void PreviewChainNode() {
+    const int row = ListView_GetNextItem(GetDlgItem(g_workspace, chainList), -1, LVNI_SELECTED);
+    const bool selected = row >= 0 && std::size_t(row) < g_chain.size();
+    EnableWindow(GetDlgItem(g_workspace, chainJump), selected);
+    if (!selected)
+        return;
+    const auto& node = g_chain[row];
+    std::wstring text = UiText(TextId::ui_evidence_preview);
+    text += L"\r\n" + StageText(node.stage) + L" · " + U8ToW(fmtTime(node.time, "FULL"));
+    text += L"\r\n" + EvidenceLine(node.line) + L"\r\n\r\n" + U8ToW(node.text);
+    const int eventRow = ListView_GetNextItem(GetDlgItem(g_workspace, list), -1, LVNI_SELECTED);
+    if (eventRow >= 0 && std::size_t(eventRow) < g_events.size())
+        text += L"\r\n\r\n" + U8ToW(reviewRecordText(g_events[eventRow].review));
+    SetWindowTextW(GetDlgItem(g_workspace, chainDetail), text.c_str());
+}
+
 void RefreshChain() {
     g_chain.clear();
     HWND chain = GetDlgItem(g_workspace, chainList);
@@ -490,6 +511,11 @@ void RefreshChain() {
     }
 
     SetWindowTextW(GetDlgItem(g_workspace, chainDetail), ChainText().c_str());
+    EnableWindow(GetDlgItem(g_workspace, chainJump), !g_chain.empty());
+    if (!g_chain.empty()) {
+        ListView_SetItemState(chain, 0, LVIS_SELECTED | LVIS_FOCUSED, LVIS_SELECTED | LVIS_FOCUSED);
+        PreviewChainNode();
+    }
     InvalidateRect(GetDlgItem(g_workspace, chainDiagram), nullptr, FALSE);
 }
 
@@ -515,6 +541,17 @@ void BuildBoard() {
                        {TextId::wb_recovery, 130},
                        {TextId::workspace_note, 320}})
         LvAddCol(table, Header_GetItemCount(ListView_GetHeader(table)), UiText(entry.first), S(entry.second));
+
+    // Keep time, duration and review state visible in the narrower split pane.
+    int order[] = {3, 4, 0, 5, 1, 2, 6};
+    ListView_SetColumnOrderArray(table, 7, order);
+    ListView_SetColumnWidth(table, 3, S(184));
+    ListView_SetColumnWidth(table, 4, S(72));
+    ListView_SetColumnWidth(table, 0, S(100));
+    LVCOLUMNW durationColumn{};
+    durationColumn.mask = LVCF_FMT;
+    durationColumn.fmt = LVCFMT_RIGHT;
+    ListView_SetColumn(table, 4, &durationColumn);
 
     const int scope = int(SendDlgItemMessageW(g_workspace, boardScope, CB_GETCURSEL, 0, 0)) - 1,
               status = int(SendDlgItemMessageW(g_workspace, boardStatus, CB_GETCURSEL, 0, 0)) - 1;

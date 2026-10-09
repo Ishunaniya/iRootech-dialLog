@@ -812,10 +812,11 @@ int WorkspaceSmoke(HWND window, DWORD processId, const std::wstring& base) {
     SendMessageW(top, WM_LBUTTONDOWN, MK_LBUTTON, MAKELPARAM(40, 12));
     SendMessageW(top, WM_LBUTTONUP, 0, MAKELPARAM(40, 12));
     if (ListView_GetItemCount(GetDlgItem(work, 1401)) != 2 || ListView_GetItemCount(GetDlgItem(work, 1482)) != 2 ||
-        !Contains(GetDlgItem(work, 1483), L"缺少明确证据"))
+        !Contains(GetDlgItem(work, 1483), L"原文预览"))
         return 215;
     SendMessageW(work, WM_COMMAND, 1484, 0);
-    if (ClipboardText().find(L"恢复动作") == std::wstring::npos)
+    if (ClipboardText().find(L"恢复动作") == std::wstring::npos ||
+        ClipboardText().find(L"缺少明确证据") == std::wstring::npos)
         return 216;
     SetWindowTextW(GetDlgItem(work, 1486), L"5");
     Sleep(100);
@@ -1231,6 +1232,228 @@ int MultiSourceSmoke(const std::wstring& executable) {
     return finish(0);
 }
 
+int CheckUiFilters(HWND window) {
+    auto removeChip = [window](int id) {
+        HWND chip = GetDlgItem(window, id);
+        RECT rect{};
+        GetWindowRect(chip, &rect);
+        SetCursorPos((rect.left + rect.right) / 2, (rect.top + rect.bottom) / 2);
+        INPUT clicks[2]{};
+        clicks[0].type = clicks[1].type = INPUT_MOUSE;
+        clicks[0].mi.dwFlags = MOUSEEVENTF_LEFTDOWN;
+        clicks[1].mi.dwFlags = MOUSEEVENTF_LEFTUP;
+        SendInput(2, clicks, sizeof(INPUT));
+        const DWORD start = GetTickCount();
+        while (IsWindow(window) && IsWindowVisible(chip) && GetTickCount() - start < 3000)
+            Sleep(25);
+        return IsWindow(window) && !IsWindowVisible(chip);
+    };
+    SendMessageW(window, WM_COMMAND, 1004, 0);
+    if (IsWindowVisible(GetDlgItem(window, 1006)))
+        SendMessageW(window, WM_COMMAND, 1023, 0);
+    SendMessageW(window, WM_APP + 41, 4, 0);
+    const HWND metrics = GetDlgItem(window, 1014);
+    const int baseline = ListView_GetItemCount(metrics);
+    if (baseline != 1399)
+        return 250;
+    SetWindowTextW(GetDlgItem(window, 1006), L"HEARTBEAT");
+    SetWindowTextW(GetDlgItem(window, 1007), L"CSQ");
+    SendMessageW(window, WM_COMMAND, 1003, 0);
+    Sleep(150);
+    if (!IsWindowVisible(GetDlgItem(window, 1250)) || !IsWindowVisible(GetDlgItem(window, 1251)) ||
+        ListView_GetItemCount(metrics) <= 0)
+        return 251;
+    Capture(window, L"refinement-filter-chips-wide");
+    if (!removeChip(1250))
+        return 252;
+    if (!TextOf(GetDlgItem(window, 1006)).empty() || TextOf(GetDlgItem(window, 1007)) != L"CSQ" ||
+        IsWindowVisible(GetDlgItem(window, 1250)) || !IsWindowVisible(GetDlgItem(window, 1251)))
+        return 252;
+    if (!removeChip(1251))
+        return 253;
+    PrintWide("refinement-stage", L"text chips removed");
+    if (ListView_GetItemCount(metrics) != baseline)
+        return 253;
+    SetWindowTextW(GetDlgItem(window, 1008), L"00:00:00");
+    SetWindowTextW(GetDlgItem(window, 1009), L"23:59:59");
+    SendMessageW(window, WM_COMMAND, 1003, 0);
+    if (!IsWindowVisible(GetDlgItem(window, 1252)) || !IsWindowVisible(GetDlgItem(window, 1253)))
+        return 254;
+    if (!removeChip(1252))
+        return 255;
+    if (!TextOf(GetDlgItem(window, 1008)).empty() || TextOf(GetDlgItem(window, 1009)) != L"23:59:59")
+        return 255;
+    if (!removeChip(1253))
+        return 255;
+    PrintWide("refinement-stage", L"time chips removed");
+    SetWindowTextW(GetDlgItem(window, 1007), L"CSQ");
+    SendMessageW(window, WM_COMMAND, 1003, 0);
+    SendMessageW(window, WM_COMMAND, 1171, 0);
+    PrintWide("refinement-stage", L"English selected");
+    if (!Contains(GetDlgItem(window, 1251), L"Message:"))
+        return 256;
+    PrintWide("refinement-filters", L"PASS independent removals, 1399 baseline restoration and English labels");
+    return 0;
+}
+
+int CheckUiDensity(HWND window) {
+    SendMessageW(window, WM_APP + 41, 4, 0);
+    const HWND metrics = GetDlgItem(window, 1014);
+    const int baseline = 1399;
+    SendMessageW(window, WM_COMMAND, 1004, 0);
+    PrintWide("refinement-stage", L"filters cleared");
+    SendMessageW(window, WM_COMMAND, 1170, 0);
+    PrintWide("refinement-stage", L"Chinese selected");
+    SendMessageW(window, WM_COMMAND, 1049, 0);
+    SendMessageW(window, WM_COMMAND, 1241, 0);
+    const int comfortable = ListView_GetCountPerPage(metrics);
+    PrintWide("refinement-comfortable", std::to_wstring(comfortable));
+    SendMessageW(window, WM_COMMAND, 1242, 0);
+    const int compact = ListView_GetCountPerPage(metrics);
+    PrintWide("refinement-compact", std::to_wstring(compact));
+    if (comfortable <= 0 || compact <= comfortable || ListView_GetItemCount(metrics) != baseline)
+        return 259;
+    HKEY key = nullptr;
+    DWORD value = 0, bytes = sizeof(value);
+    if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\dialLog", 0, KEY_QUERY_VALUE, &key) != ERROR_SUCCESS)
+        return 260;
+    const LONG result = RegQueryValueExW(key, L"CompactTables", nullptr, nullptr,
+                                         reinterpret_cast<BYTE*>(&value), &bytes);
+    RegCloseKey(key);
+    if (result != ERROR_SUCCESS || value != 1)
+        return 260;
+    Capture(window, L"refinement-metrics-compact");
+    SendMessageW(window, WM_COMMAND, 1241, 0);
+    PrintWide("refinement-density", L"PASS row capacity increases and setting persists");
+    return 0;
+}
+
+int CheckUiReview(HWND window, DWORD processId) {
+    SendMessageW(window, WM_COMMAND, 1004, 0);
+    SendMessageW(window, WM_COMMAND, 1170, 0);
+    if (IsWindowVisible(GetDlgItem(window, 1006)))
+        SendMessageW(window, WM_COMMAND, 1023, 0);
+    SetWindowPos(window, nullptr, 0, 0, 1280, 800, SWP_NOMOVE | SWP_NOZORDER);
+    SendMessageW(window, WM_APP + 41, 0, 0);
+    Capture(window, L"refinement-overview-wide");
+    HWND dash = GetDlgItem(window, 1022), severe = GetDlgItem(dash, 1601);
+    if (!IsWindowVisible(severe))
+        return 261;
+    SendMessageW(severe, BM_CLICK, 0, 0);
+    if (!IsWindowVisible(GetDlgItem(window, 1019)))
+        return 262;
+    Capture(window, L"refinement-findings-wide");
+    SendMessageW(window, WM_APP + 41, 9, 0);
+    HWND work = OwnedWindow(processId, L"dialWorkspace");
+    if (!work || !Contains(GetDlgItem(work, 1406), L"不跟随主分析筛选"))
+        return 263;
+    RECT board{}, chain{};
+    GetWindowRect(GetDlgItem(work, 1401), &board);
+    GetWindowRect(GetDlgItem(work, 1481), &chain);
+    if (board.right >= chain.left || board.top != chain.top)
+        return 264;
+    SelectFirstRow(GetDlgItem(work, 1401));
+    if (!Contains(GetDlgItem(work, 1483), L"原文预览") || !IsWindowEnabled(GetDlgItem(work, 1512)))
+        return 265;
+    Capture(window, L"refinement-workbench-wide");
+    SendMessageW(GetDlgItem(work, 1512), BM_CLICK, 0, 0);
+    if (!IsWindowVisible(GetDlgItem(window, 1016)))
+        return 266;
+    SendMessageW(window, WM_APP + 41, 9, 0);
+    SetWindowPos(window, nullptr, 0, 0, 860, 640, SWP_NOMOVE | SWP_NOZORDER);
+    work = OwnedWindow(processId, L"dialWorkspace");
+    GetWindowRect(GetDlgItem(work, 1401), &board);
+    GetWindowRect(GetDlgItem(work, 1481), &chain);
+    if (board.bottom >= chain.top || board.left != chain.left)
+        return 267;
+    Capture(window, L"refinement-workbench-narrow");
+    PrintWide("refinement-review", L"PASS attention navigation, wide/narrow workbench and raw location");
+    return 0;
+}
+
+int CheckUiMore(HWND window, DWORD processId) {
+    const HWND metrics = GetDlgItem(window, 1014);
+    SendMessageW(window, WM_COMMAND, 1171, 0);
+    for (const int width : {1280, 860}) {
+        SetWindowPos(window, nullptr, 0, 0, width, 800, SWP_NOMOVE | SWP_NOZORDER);
+        Capture(window, width == 860 ? L"refinement-chips-english-narrow" : L"refinement-chips-english-wide");
+        RECT previous{}, outer{};
+        GetClientRect(window, &outer);
+        for (const int id : {1002, 1023, 1005, 1240}) {
+            HWND button = GetDlgItem(window, id);
+            RECT rect{};
+            GetWindowRect(button, &rect);
+            MapWindowPoints(nullptr, window, reinterpret_cast<POINT*>(&rect), 2);
+            if (!IsWindowVisible(button) || rect.left < previous.right || rect.right > outer.right) {
+                PrintWide("refinement-command-bounds", std::to_wstring(id) + L": " +
+                          std::to_wstring(rect.left) + L".." + std::to_wstring(rect.right) +
+                          L", prior=" + std::to_wstring(previous.right) + L", window=" + std::to_wstring(outer.right));
+                return 257;
+            }
+            previous = rect;
+        }
+        PostMessageW(window, WM_COMMAND, 1240, 0);
+        WindowSearch popup{processId, nullptr, L"dialMorePopup"};
+        const DWORD start = GetTickCount();
+        while (!popup.window && GetTickCount() - start < 3000) {
+            EnumWindows(FindProcessWindow, reinterpret_cast<LPARAM>(&popup));
+            Sleep(25);
+        }
+        if (!popup.window)
+            return 258;
+        Capture(popup.window, width == 860 ? L"refinement-more-menu-narrow" : L"refinement-more-menu-wide");
+        if (!IsWindowVisible(GetDlgItem(popup.window, 1021)) ||
+            !IsWindowVisible(GetDlgItem(popup.window, 1042)) ||
+            !IsWindowVisible(GetDlgItem(popup.window, 1030)))
+            return 258;
+        SendMessageW(popup.window, WM_CLOSE, 0, 0);
+        PrintWide("refinement-stage", L"more panel closed");
+    }
+    for (int i = 0; i < 20; ++i) {
+        SendMessageW(window, WM_COMMAND, 1240, 0);
+        HWND popup = OwnedWindow(processId, L"dialMorePopup");
+        if (!popup)
+            return 268;
+        PostMessageW(popup, WM_KEYDOWN, VK_ESCAPE, 0);
+        const DWORD start = GetTickCount();
+        while (IsWindow(popup) && GetTickCount() - start < 3000)
+            Sleep(25);
+        if (IsWindow(popup))
+            return 268;
+    }
+    SendMessageW(window, WM_COMMAND, 1240, 0);
+    HWND popup = OwnedWindow(processId, L"dialMorePopup");
+    if (!popup)
+        return 269;
+    SendMessageW(GetDlgItem(popup, 1030), BM_CLICK, 0, 0);
+    const DWORD closeStart = GetTickCount();
+    while (ListView_GetItemCount(metrics) != 0 && GetTickCount() - closeStart < 3000)
+        Sleep(25);
+    if (ListView_GetItemCount(metrics) != 0 || !Contains(GetDlgItem(window, 1010), L"No log loaded"))
+        return 269;
+    PrintWide("refinement-more", L"PASS bilingual narrow commands, panel actions and 20 Escape closures");
+    return 0;
+}
+
+int CheckUiRefinement(HWND window, DWORD processId) {
+    wchar_t section[32]{};
+    GetEnvironmentVariableW(L"DIALLOG_UI_REFINEMENT_SECTION", section, 32);
+    const std::wstring selected = section;
+    if (!selected.empty() && selected != L"filters" && selected != L"density" &&
+        selected != L"review" && selected != L"more")
+        return 270;
+    int result = 0;
+    if (selected.empty() || selected == L"filters")
+        result = CheckUiFilters(window);
+    if (!result && (selected.empty() || selected == L"density"))
+        result = CheckUiDensity(window);
+    if (!result && (selected.empty() || selected == L"review"))
+        result = CheckUiReview(window, processId);
+    if (!result && (selected.empty() || selected == L"more"))
+        result = CheckUiMore(window, processId);
+    return result;
+}
+
 }  // namespace
 
 int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
@@ -1288,9 +1511,16 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
         if (IsWindow(window))
             PostMessageW(window, WM_CLOSE, 0, 0);
         if (WaitForSingleObject(process.hProcess, 5000) != WAIT_OBJECT_0) {
+            if (!code)
+                code = 272;
             TerminateProcess(process.hProcess, static_cast<UINT>(code));
             WaitForSingleObject(process.hProcess, 2000);
         }
+        DWORD exitCode = 0;
+        GetExitCodeProcess(process.hProcess, &exitCode);
+        PrintWide("app-exit", std::to_wstring(exitCode));
+        if (!code && exitCode != 0)
+            code = 271;
         CloseHandle(process.hProcess);
         return code;
     };
@@ -1306,6 +1536,12 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
         return finish(170);
     if (!CheckMainFrame(window))
         return finish(240);
+    wchar_t refinementOnly[4]{};
+    if (GetEnvironmentVariableW(L"DIALLOG_UI_REFINEMENT_ONLY", refinementOnly, 4)) {
+        const int result = CheckUiRefinement(window, process.dwProcessId);
+        PrintWide("refinement-result", std::to_wstring(result));
+        return finish(result);
+    }
     wchar_t captionOnly[4]{};
     if (GetEnvironmentVariableW(L"DIALLOG_UI_CAPTION_ONLY", captionOnly, 4)) {
         HWND caption = FindWindowExW(window, nullptr, L"dialMainCaption", nullptr);

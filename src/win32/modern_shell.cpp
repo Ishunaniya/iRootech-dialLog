@@ -83,11 +83,6 @@ std::array<NavItem, 10> NavItems() {
     return items;
 }
 
-COLORREF NavIconColor(int page) {
-    const COLORREF colors[] = {th::s1_blue,   th::s7_violet, th::s5_aqua,    th::s8_red,  th::s2_green,
-                               th::s4_yellow, th::s6_orange, th::s3_magenta, th::s5_aqua, th::s7_violet};
-    return colors[page >= 0 && page < 10 ? page : 0];
-}
 
 void DrawTextAt(HDC dc, const wchar_t* text, RECT rect, HFONT font, COLORREF color,
                 UINT format = DT_LEFT | DT_VCENTER | DT_SINGLELINE) {
@@ -385,9 +380,10 @@ LRESULT CALLBACK NavigationProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM l
 
             const int iconOffset = compact ? 2 : 8;
             RECT iconChip{S(17), row.top + S(iconOffset), S(45), row.top + S(iconOffset + 28)};
-            FillRound(dc, iconChip, S(8), selected ? th::surface : th::accentSoft, selected ? th::accent : th::border);
+            if (selected)
+                FillRound(dc, iconChip, S(8), th::surface, th::border);
             DrawNavIcon(dc, item.page, S(21), S(item.y + iconOffset + 4),
-                        selected ? th::accent : NavIconColor(item.page));
+                        selected ? th::accent : th::inkSec);
             RECT label{S(56), row.top + S(compact ? 4 : 2), client.right - S(44), row.top + S(compact ? 28 : 24)};
             DrawTextAt(dc, item.text, label, App().hFontUI,
                        selected && th::highContrast ? th::onAccent : (selected ? th::inkPri : th::inkSec));
@@ -893,7 +889,8 @@ bool DrawModernButton(const DRAWITEMSTRUCT& item) {
         return false;
 
     // Owner-drawn buttons must erase their square backing before painting the rounded face.
-    FillSolid(item.hDC, item.rcItem, item.hwndItem == App().hAppearance ? th::nav : th::surface);
+    FillSolid(item.hDC, item.rcItem, item.hwndItem == App().hAppearance ? th::nav
+                                     : GetParent(item.hwndItem) == App().hDash ? th::page : th::surface);
     const auto stored = reinterpret_cast<INT_PTR>(GetPropW(item.hwndItem, kButtonKindProp));
     const ModernButtonKind kind = stored ? static_cast<ModernButtonKind>(stored - 1) : ModernButtonKind::Neutral;
     const bool pressed = (item.itemState & ODS_SELECTED) != 0;
@@ -908,12 +905,12 @@ bool DrawModernButton(const DRAWITEMSTRUCT& item) {
     } else if (kind == ModernButtonKind::Danger && hovered) {
         fill = th::dark ? HEX2RGB(0x49282c) : HEX2RGB(0xffe8e8);
         border = th::critical;
-        text = th::critical;
+        text = th::inkPri;
     } else if (pressed || hovered || active) {
         fill = active ? th::accentSoft : (pressed ? th::accentSoft : th::hover);
         border = (active || pressed) ? th::accent : th::border;
         if (active)
-            text = th::accent;
+            text = th::inkPri;
     }
 
     if (disabled)
@@ -944,7 +941,9 @@ bool DrawModernButton(const DRAWITEMSTRUCT& item) {
         textRect.right -= S(12);
     }
 
-    DrawTextAt(item.hDC, label, textRect, App().hFontUI, text, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
+    const auto font = reinterpret_cast<HFONT>(SendMessageW(item.hwndItem, WM_GETFONT, 0, 0));
+    DrawTextAt(item.hDC, label, textRect, font ? font : App().hFontUI, text,
+               DT_CENTER | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
     if (dropdown) {
         const int x = r.right - S(12), y = (r.top + r.bottom) / 2;
         POINT arrow[] = {{x - S(3), y - S(1)}, {x + S(3), y - S(1)}, {x, y + S(2)}};
@@ -1028,6 +1027,7 @@ void SetShellBusy(bool busy, const wchar_t* text) {
     }
 
     g_busy = busy;
+    PostMessageW(App().hMain, WM_APP_SHELL_LAYOUT, 0, 0);
     if (!busy)
         g_busyProgress = -1;
     for (HWND button : {App().hOpen, App().hPaste, App().hExport, App().hFilterToggle, App().hApplyFilter,

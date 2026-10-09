@@ -396,8 +396,17 @@ static void UpdateMetricFilterButton() {
     std::wstring text = UiText(TextId::ui_0182);
     if (count)
         text = UiText(TextId::ui_0281) + std::to_wstring(count) + L") ▾";
-    SetWindowTextW(App().hMetricFilter, text.c_str());
+    const bool changed = GetText(App().hMetricFilter) != text;
+    static MetricQuickFilter previous;
+    const bool conditionsChanged = previous.cell != g_metricFilter.cell || previous.rat != g_metricFilter.rat ||
+                                   previous.ch != g_metricFilter.ch || previous.hasDeny != g_metricFilter.hasDeny ||
+                                   previous.deny != g_metricFilter.deny;
+    previous = g_metricFilter;
+    if (changed)
+        SetWindowTextW(App().hMetricFilter, text.c_str());
     SetModernButtonActive(App().hMetricFilter, count > 0);
+    if (changed || conditionsChanged)
+        PostMessageW(App().hMain, WM_APP_SHELL_LAYOUT, 0, 0);
 }
 
 static bool sameText(const std::string& left, const std::string& right) {

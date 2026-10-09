@@ -3416,8 +3416,8 @@
   },
   {
     "id": "wb_board_basis",
-    "zh": "展示完整来源范围内的事故；筛选只影响本看板。复核状态由人工保存，双击进入复盘，F2 编辑备注。",
-    "en": "Events use full source scopes; filters affect this board only. Review status is manual. Double-click to review; F2 edits notes."
+    "zh": "分析范围：所选完整来源 · 使用本页筛选，不跟随主分析筛选。选择事件查看证据与备注。",
+    "en": "Scope: complete selected sources · Uses this page’s filters, independently of main analysis. Select an event for evidence and notes."
   },
   {
     "id": "wb_no_event",
@@ -3683,5 +3683,135 @@
     "id": "window_close",
     "zh": "关闭",
     "en": "Close"
+  },
+  {
+    "id": "ui_more",
+    "zh": "更多 ▾",
+    "en": "More ▾"
+  },
+  {
+    "id": "ui_density_comfortable",
+    "zh": "表格密度：舒适",
+    "en": "Table density: comfortable"
+  },
+  {
+    "id": "ui_density_compact",
+    "zh": "表格密度：紧凑",
+    "en": "Table density: compact"
+  },
+  {
+    "id": "ui_chip_tag",
+    "zh": "标签：",
+    "en": "Tag: "
+  },
+  {
+    "id": "ui_chip_message",
+    "zh": "消息：",
+    "en": "Message: "
+  },
+  {
+    "id": "ui_chip_since",
+    "zh": "起始：",
+    "en": "Since: "
+  },
+  {
+    "id": "ui_chip_until",
+    "zh": "结束：",
+    "en": "Until: "
+  },
+  {
+    "id": "ui_chip_metric",
+    "zh": "仅指标 · ",
+    "en": "Metrics only · "
+  },
+  {
+    "id": "ui_chip_remove",
+    "zh": "点击取消此条件，保留其他筛选。",
+    "en": "Remove this condition while keeping other filters."
+  },
+  {
+    "id": "ui_attention_title",
+    "zh": "需要关注",
+    "en": "Needs attention"
+  },
+  {
+    "id": "ui_attention_open",
+    "zh": "未闭合断网 %d →",
+    "en": "Unclosed outages %d →"
+  },
+  {
+    "id": "ui_attention_severe",
+    "zh": "严重诊断 %d →",
+    "en": "Severe findings %d →"
+  },
+  {
+    "id": "ui_attention_audit",
+    "zh": "未识别行 %d →",
+    "en": "Unparsed rows %d →"
+  },
+  {
+    "id": "ui_attention_clear",
+    "zh": "当前范围内没有上述待关注项",
+    "en": "No attention items above in the current scope"
+  },
+  {
+    "id": "ui_finding_fact",
+    "zh": "关键事实",
+    "en": "Key facts"
+  },
+  {
+    "id": "ui_finding_action",
+    "zh": "建议动作",
+    "en": "Suggested action"
+  },
+  {
+    "id": "ui_finding_evidence",
+    "zh": "证据类型：",
+    "en": "Evidence type: "
+  },
+  {
+    "id": "ui_finding_unspecified",
+    "zh": "原文未标注",
+    "en": "Not labeled in the original finding"
+  },
+  {
+    "id": "ui_review_label",
+    "zh": "人工复核：",
+    "en": "Manual review: "
+  },
+  {
+    "id": "ui_locate_raw",
+    "zh": "定位原始行",
+    "en": "Locate raw line"
+  },
+  {
+    "id": "ui_evidence_preview",
+    "zh": "原文预览 · 双击证据或点击“定位原始行”查看上下文",
+    "en": "Evidence preview · Double-click evidence or use Locate raw line for context"
+  },
+  {
+    "id": "ui_evidence_source",
+    "zh": "源码直证",
+    "en": "Source-code evidence"
+  },
+  {
+    "id": "ui_evidence_log",
+    "zh": "日志直证",
+    "en": "Log evidence"
+  },
+  {
+    "id": "ui_evidence_sample",
+    "zh": "样本实证",
+    "en": "Sample evidence"
+  },
+  {
+    "id": "ui_evidence_inference",
+    "zh": "推断",
+    "en": "Inference"
+  },
+  {
+    "id": "ui_attention_warning",
+    "zh": "告警诊断 %d →",
+    "en": "Warning findings %d →"
   }
 ]

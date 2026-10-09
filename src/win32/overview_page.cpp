@@ -6,6 +6,7 @@
 #include <windowsx.h>
 
 #include <algorithm>
+#include <array>
 #include <climits>
 #include <cstring>
 #include <map>
@@ -48,6 +49,7 @@ struct CopyHit {
 
 static std::vector<CopyHit> g_summaryCopyHits, g_findingCopyHits;
 static RECT g_dashCopyRect{}, g_findCopyRect{}, g_dashTileRects[4]{};
+static std::array<HWND, 3> g_attentionButtons{};
 static RECT g_findExpandAllRect{};
 
 struct FindingExpandHit {
@@ -68,6 +70,7 @@ struct DashboardStats {
     int buckets[4]{}, csqCount = 0, csqMin = 9999, csqMax = -1;
     AvailabilityStats availability;
     std::wstring startText, endText;
+    int openOutages = 0, severeFindings = 0, warningFindings = 0;
 };
 
 static DashboardStats g_dashboard;
@@ -86,12 +89,19 @@ static void BuildDashboardStats() {
     g_dashboard.endText = timestamp(App().document.filtered.back());
     g_dashboard.availability = availabilityStats(App().document.filtered, App().document.outages);
     for (const auto& outage : App().document.outages) {
-        if (!outage.recovered)
+        if (!outage.recovered) {
+            ++g_dashboard.openOutages;
             continue;
+        }
         g_dashboard.total += outage.dur;
         g_dashboard.longest = std::max(g_dashboard.longest, static_cast<long long>(outage.dur));
         ++g_dashboard.buckets[outage.dur <= 30 ? 0 : outage.dur <= 60 ? 1 : outage.dur <= 300 ? 2 : 3];
     }
+    for (const auto& finding : App().document.findings)
+        if (finding.severity == 2)
+            ++g_dashboard.severeFindings;
+        else if (finding.severity == 1)
+            ++g_dashboard.warningFindings;
 
     for (const auto& metric : App().document.metrics) {
         if (!usesLteEngineeringReference(metric.rat) || metric.csqVal < 0 || metric.csqVal > 31)
@@ -260,28 +270,6 @@ static bool HandleCopyMenu(HWND hwnd, UINT msg, LPARAM lp, const std::vector<Cop
 // 设计约束(照做):hero 数字每视图只允许一个(=可用率);文字一律 ink 系,绝不用数据色;
 // 条形 ≤24px 厚、数据端 4px 圆角而基线端方角;网格/轴发丝实线、退让。
 
-// 圆角数据端 + 方角基线端的水平条
-static void DrawBar(HDC hdc, int x, int y, int w, int h, COLORREF c) {
-    if (w <= 0)
-        return;
-    HBRUSH br = CreateSolidBrush(c);
-    HPEN pn = CreatePen(PS_SOLID, 1, c);
-    HGDIOBJ ob = SelectObject(hdc, br), op = SelectObject(hdc, pn);
-    if (w > 6) {
-        RoundRect(hdc, x, y, x + w, y + h, 8, 8);  // 4px 半径
-        RECT sq{x, y, x + 5, y + h};
-        FillRect(hdc, &sq, br);  // 基线端压回方角
-    } else {
-        RECT r{x, y, x + w, y + h};
-        FillRect(hdc, &r, br);
-    }
-
-    SelectObject(hdc, ob);
-    SelectObject(hdc, op);
-    DeleteObject(br);
-    DeleteObject(pn);
-}
-
 static void DrawText_(HDC hdc, int x, int y, const std::wstring& s, HFONT f, COLORREF c) {
     HGDIOBJ of = SelectObject(hdc, f);
     SetTextColor(hdc, c);
@@ -344,12 +332,10 @@ static void DrawPill(HDC hdc, int x, int y, const std::wstring& text, COLORREF f
 static void DrawTile(HDC hdc, RECT r, const std::wstring& label, const std::wstring& val, COLORREF valColor,
                      const std::wstring& note) {
     FillRound(hdc, r, S(10), th::surface, th::border);
-    RECT marker{r.left + S(13), r.top + S(12), r.left + S(17), r.top + S(28)};
-    FillRound(hdc, marker, S(2), th::accent, th::accent);
 
     // 行位从 top 顺排,不用 bottom 反推 —— 反推会让 22px 的数值和注释叠在一起
     HGDIOBJ old = SelectObject(hdc, App().hFontTileLbl);
-    RECT title{r.left + S(24), r.top + S(8), r.right - S(12), r.top + S(37)};
+    RECT title{r.left + S(14), r.top + S(8), r.right - S(12), r.top + S(37)};
     SetTextColor(hdc, th::inkSec);
     DrawTextW(hdc, label.c_str(), -1, &title, DT_LEFT | DT_WORDBREAK | DT_NOPREFIX);
     SelectObject(hdc,
@@ -367,7 +353,51 @@ static void DrawTile(HDC hdc, RECT r, const std::wstring& label, const std::wstr
     SelectObject(hdc, old);
 }
 
+static void LayoutAttention(HWND hwnd) {
+    RECT rc{};
+    GetClientRect(hwnd, &rc);
+    for (auto& tile : g_dashTileRects)
+        SetRectEmpty(&tile);
+    const int counts[] = {g_dashboard.openOutages,
+                          g_dashboard.severeFindings ? g_dashboard.severeFindings : g_dashboard.warningFindings,
+                          int(App().document.audit.unparsed)};
+    const TextId labels[] = {TextId::ui_attention_open,
+                            g_dashboard.severeFindings ? TextId::ui_attention_severe : TextId::ui_attention_warning,
+                            TextId::ui_attention_audit};
+    const bool loaded = !App().document.filtered.empty();
+    const int y = rc.bottom < S(280) ? S(78) : S(132);
+    const int width = std::max(S(40), (int(rc.right) - S(60)) / 3);
+    int x = S(20);
+    for (int i = 0; i < 3; ++i) {
+        const HWND button = g_attentionButtons[i];
+        SetWindowTextW(button, FmtW(UiText(labels[i]), counts[i]).c_str());
+        SendMessageW(button, WM_SETFONT, reinterpret_cast<WPARAM>(App().hFontSmall), FALSE);
+        ShowWindow(button, loaded && counts[i] ? SW_SHOW : SW_HIDE);
+        if (loaded && counts[i]) {
+            MoveWindow(button, x, y, width, S(32), TRUE);
+            x += width + S(10);
+        }
+    }
+}
+
 LRESULT CALLBACK DashProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
+    if (msg == WM_CREATE) {
+        for (int i = 0; i < 3; ++i) {
+            g_attentionButtons[i] = CreateWindowExW(0, L"BUTTON", L"", WS_CHILD | WS_TABSTOP | BS_OWNERDRAW,
+                                                    0, 0, 10, 10, hwnd,
+                                                    reinterpret_cast<HMENU>(INT_PTR(1600 + i)),
+                                                    GetModuleHandleW(nullptr), nullptr);
+            ConfigureModernButton(g_attentionButtons[i]);
+        }
+        return 0;
+    }
+    if (msg == WM_DRAWITEM && DrawModernButton(*reinterpret_cast<DRAWITEMSTRUCT*>(lp)))
+        return TRUE;
+    if (msg == WM_COMMAND && LOWORD(wp) >= 1600 && LOWORD(wp) <= 1602) {
+        const int pages[] = {3, 1, 7};
+        ShowPage(pages[LOWORD(wp) - 1600]);
+        return 0;
+    }
     if (msg == WM_ERASEBKGND)
         return 1;
     if (msg == WM_LBUTTONUP) {
@@ -401,6 +431,7 @@ LRESULT CALLBACK DashProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     if (HandleCopyMenu(hwnd, msg, lp, {}, 0))
         return 0;
     if (msg == WM_SIZE) {
+        LayoutAttention(hwnd);
         InvalidateRect(hwnd, nullptr, TRUE);
         return 0;
     }
@@ -440,7 +471,6 @@ LRESULT CALLBACK DashProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
     const double avail = availability.runtimePercent();
     const long long total = g_dashboard.total, longest = g_dashboard.longest, csqSum = g_dashboard.csqSum;
     const int csqN = g_dashboard.csqCount, csqMin = g_dashboard.csqMin, csqMax = g_dashboard.csqMax;
-    const int* b = g_dashboard.buckets;
 
     // ---- hero:可用率(每视图仅此一个大数字) ----
     // 状态色须配文字标签,不能只靠颜色表意 —— 故旁边永远写着"可用率"
@@ -451,26 +481,34 @@ LRESULT CALLBACK DashProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         : !availValid       ? UiText(TextId::ui_0382)
                             : (avail >= 99.9 ? UiText(TextId::ui_0383)
                                              : (avail >= 99.0 ? UiText(TextId::ui_0384) : UiText(TextId::ui_0385)));
+    const bool compact = rc.bottom < S(280);
     const int pad = S(20);
     DrawText_(hdc, pad, S(14), UiText(TextId::ui_0386), App().hFontTileLbl, th::inkSec);
     std::wstring hv = availValid ? FmtW(L"%.3f%%", avail) : L"—";
-    DrawText_(hdc, pad, S(30), hv, App().hFontHero, th::inkPri);
-    int hx = pad + TextW_(hdc, hv, App().hFontHero) + S(14);
+    const HFONT heroFont = compact ? App().hFontTileVal : App().hFontHero;
+    DrawText_(hdc, pad, S(30), hv, heroFont, th::inkPri);
+    int hx = pad + TextW_(hdc, hv, heroFont) + S(14);
     const std::wstring state = heroTag;
     const COLORREF heroColor = evidenceLimited     ? th::warning
                                : noFirstConnection ? th::critical
                                : !availValid
                                    ? th::inkMuted
                                    : (avail >= 99.9 ? th::good : (avail >= 99.0 ? th::warning : th::critical));
-    DrawPill(hdc, hx, S(48), state, th::accentSoft, th::inkSec, heroColor);
-    DrawText_(hdc, pad, S(87), g_dashboard.startText + L" → " + g_dashboard.endText, App().hFontTileLbl, th::inkSec);
+    DrawPill(hdc, hx, compact ? S(30) : S(48), state, th::accentSoft, th::inkSec, heroColor);
+    if (!compact)
+        DrawText_(hdc, pad, S(87), g_dashboard.startText + L" → " + g_dashboard.endText,
+                  App().hFontTileLbl, th::inkSec);
     g_dashCopyRect = RECT{rc.right - S(122), S(14), rc.right - S(20), S(42)};
     DrawPill(hdc, g_dashCopyRect.left, g_dashCopyRect.top, UiText(TextId::ui_0387), th::accentSoft, th::accent);
 
     // ---- 指标卡 ----
-    int gap = S(10), ty = S(114), th_ = S(106);
+    DrawText_(hdc, pad, compact ? S(58) : S(110), UiText(TextId::ui_attention_title), App().hFontSmall, th::inkSec);
+    if (!g_dashboard.openOutages && !g_dashboard.severeFindings && !g_dashboard.warningFindings &&
+        !App().document.audit.unparsed)
+        DrawText_(hdc, pad, compact ? S(84) : S(140), UiText(TextId::ui_attention_clear), App().hFontSmall, th::inkSec);
+    int gap = S(10), ty = compact ? S(122) : S(176), th_ = S(106);
     int tw = (rc.right - pad * 2 - gap * 3) / 4;
-    if (tw > 60) {
+    if (tw > 60 && rc.bottom >= ty + th_) {
         RECT r1{pad, ty, pad + tw, ty + th_};
         DrawTile(hdc, r1, UiText(TextId::ui_0250), FmtW(L"%d", (int)App().document.outages.size()), th::inkPri,
                  FmtW(UiText(TextId::ui_0388), U8ToW(fmtDur(total)).c_str()));
@@ -492,25 +530,6 @@ LRESULT CALLBACK DashProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         DrawTile(hdc, r4, UiText(TextId::ui_0393),
                  csqN ? FmtW(L"%d / %.1f / %d", csqMin, (double)csqSum / csqN, csqMax) : L"—", th::inkPri,
                  csqN ? FmtW(UiText(TextId::ui_0394), csqN) : L"");
-    }
-
-    // ---- 断网时长分布(横条)----
-    int by = ty + th_ + S(18);
-    if (rc.bottom >= S(352)) {
-        DrawText_(hdc, pad, by, UiText(TextId::ui_0395), App().hFontSect, th::inkPri);
-        by += S(22);
-        const wchar_t* bl[4] = {L"≤30s", L"31-60s", L"1-5m", L">5m"};
-        int mx = std::max(1, std::max(std::max(b[0], b[1]), std::max(b[2], b[3])));
-        int labW = S(56), barX = pad + labW, barMaxW = rc.right - barX - pad - S(40);
-        for (int i = 0; i < 4; ++i) {
-            int y = by + i * S(22);
-            DrawText_(hdc, pad, y + S(1), bl[i], App().hFontTileLbl, th::inkSec);
-            int w = barMaxW * b[i] / mx;
-            DrawBar(hdc, barX, y, barMaxW, S(14), th::grid);
-            DrawBar(hdc, barX, y, w, S(14), th::s1_blue);
-            DrawText_(hdc, barX + std::max(w, S(2)) + S(8), y + S(1), FmtW(L"%d", b[i]), App().hFontTileLbl,
-                      th::inkSec);
-        }
     }
 
     BitBlt(hw, 0, 0, rc.right, rc.bottom, hdc, 0, 0, SRCCOPY);
@@ -1012,6 +1031,26 @@ LRESULT CALLBACK FindingsProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         const std::string adviceText = GeneratedText(f.advice);
         std::wstring detail = U8ToW(expanded ? detailText : findingBrief(detailText));
         std::wstring advice = U8ToW(expanded ? adviceText : findingBrief(adviceText));
+        const std::string original = f.title + "\n" + f.detail + "\n" + f.advice;
+        std::wstring types;
+        for (const auto& entry : {
+                 std::pair<const char*, TextId>{"【源码直证】", TextId::ui_evidence_source},
+                 {"【日志直证】", TextId::ui_evidence_log},
+                 {"【样本实证】", TextId::ui_evidence_sample},
+                 {"【推断】", TextId::ui_evidence_inference}})
+            if (original.find(entry.first) != std::string::npos) {
+                if (!types.empty())
+                    types += L" · ";
+                types += UiText(entry.second);
+            }
+        if (types.empty())
+            types = UiText(TextId::ui_finding_unspecified);
+        const auto review = App().document.workspace.reviews.find(FindingReviewKey(f));
+        const auto reviewStatus = review == App().document.workspace.reviews.end()
+                                      ? std::wstring(UiText(TextId::review_pending))
+                                      : U8ToW(reviewStatusText(review->second.status));
+        const std::wstring metadata = std::wstring(UiText(TextId::ui_finding_evidence)) + types + L"\n" +
+                                      UiText(TextId::ui_review_label) + reviewStatus;
         std::vector<std::wstring> evidence;
         evidence.reserve(f.ev.size());
         if (expanded)
@@ -1038,6 +1077,7 @@ LRESULT CALLBACK FindingsProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         const int SEC = S(12);
         int h = CARD_PAD;                                      // 顶内边距
         h += titleH + S(8);                                    // 标题
+        h += measureWrap(metadata, App().hFontSmall) + S(12);
         h += lblH + measureWrap(detail, App().hFontUI) + SEC;  // 依据
         h += lblH + measureWrap(advice, App().hFontUI) + SEC;  // 建议
         if (expanded)
@@ -1060,16 +1100,17 @@ LRESULT CALLBACK FindingsProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
 
         int ty = y + CARD_PAD;
         DrawPill(hdc, textX0, ty, badge,
-                 f.severity == 2 ? th::outageBand : (f.severity == 1 ? th::cellWeak : th::accentSoft), band);
+                 f.severity == 2 ? th::outageBand : (f.severity == 1 ? th::cellWeak : th::accentSoft), th::inkPri);
         DrawWrapped(hdc, textX0 + badgeW, ty + S(2), titleWidth, title, App().hFontSect, th::inkPri);
         DrawPill(hdc, M + cardW - S(120), ty, UiText(TextId::ui_0418), th::accentSoft, th::accent);
         g_findingCopyHits.push_back(CopyHit{RECT{M, y, M + cardW, y + h}, FindingText(n - 1)});
         ty += titleH + S(8);
-        DrawText_(hdc, textX0, ty, UiText(expanded ? TextId::ui_0192 : TextId::finding_summary), App().hFontUI,
+        ty += DrawWrapped(hdc, textX0, ty, textW, metadata, App().hFontSmall, th::inkSec) + S(12);
+        DrawText_(hdc, textX0, ty, UiText(TextId::ui_finding_fact), App().hFontUI,
                   th::inkMuted);
         ty += lblH;
         ty += DrawWrapped(hdc, textX0, ty, textW, detail, App().hFontUI, th::inkPri) + SEC;
-        DrawText_(hdc, textX0, ty, UiText(TextId::ui_0419), App().hFontUI, th::inkMuted);
+        DrawText_(hdc, textX0, ty, UiText(TextId::ui_finding_action), App().hFontUI, th::inkMuted);
         ty += lblH;
         ty += DrawWrapped(hdc, textX0, ty, textW, advice, App().hFontUI, th::inkSec) + SEC;
         if (expanded) {
@@ -1079,24 +1120,17 @@ LRESULT CALLBACK FindingsProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
 
         for (size_t evidenceIndex = 0; evidenceIndex < evidence.size(); ++evidenceIndex) {
             const int evidenceH =
-                DrawWrapped(hdc, textX0 + S(8), ty, textW - S(8), evidence[evidenceIndex], App().hFontMono, th::accent);
+                DrawWrapped(hdc, textX0 + S(8), ty, textW - S(8), evidence[evidenceIndex], App().hFontMono, th::inkPri);
             g_evidenceHits.push_back(EvidenceHit{RECT{textX0 + S(8), ty, textX0 + textW, ty + evidenceH},
                                                  f.ev[evidenceIndex].lineNo, evidence[evidenceIndex]});
             ty += evidenceH + S(5);
         }
 
-        auto review = App().document.workspace.reviews.find(FindingReviewKey(f));
         const auto toggleText = expanded ? std::wstring(UiText(TextId::ui_0544))
                                          : FmtW(UiText(TextId::ui_0543), static_cast<int>(f.ev.size()));
         RECT toggle{textX0, ty, textX0 + TextW_(hdc, toggleText, App().hFontSmall) + S(24), ty + S(27)};
         DrawPill(hdc, toggle.left, toggle.top, toggleText, th::accentSoft, th::accent);
         g_findingExpandHits.push_back(FindingExpandHit{toggle, static_cast<std::size_t>(n - 1)});
-        if (review != App().document.workspace.reviews.end()) {
-            auto status = U8ToW(reviewStatusText(review->second.status));
-            const int statusWidth = TextW_(hdc, status, App().hFontSmall) + S(24);
-            if (toggle.right + statusWidth + S(180) < M + cardW)
-                DrawPill(hdc, toggle.right + S(10), ty, status, th::accentSoft, th::accent);
-        }
 
         const int selectWidth = TextW_(hdc, UiText(TextId::text_select), App().hFontSmall) + S(24);
         RECT select{M + cardW - CARD_PAD - selectWidth, ty, M + cardW - CARD_PAD, ty + S(27)};
@@ -1280,6 +1314,7 @@ LRESULT CALLBACK SummaryProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
 
 void RenderSummary() {
     BuildDashboardStats();
+    LayoutAttention(App().hDash);
     g_summaryCopyHits.clear();
     g_sumCards.clear();
     g_sumScroll = 0;
