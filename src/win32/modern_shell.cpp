@@ -83,6 +83,13 @@ std::array<NavItem, 10> NavItems() {
     return items;
 }
 
+COLORREF NavIconColor(int page) {
+    if (th::highContrast)
+        return th::inkSec;
+    const COLORREF colors[] = {th::s1_blue,   th::s7_violet, th::s5_aqua,    th::s8_red,  th::s2_green,
+                               th::s4_yellow, th::s6_orange, th::s3_magenta, th::s5_aqua, th::s7_violet};
+    return colors[page >= 0 && page < 10 ? page : 0];
+}
 
 void DrawTextAt(HDC dc, const wchar_t* text, RECT rect, HFONT font, COLORREF color,
                 UINT format = DT_LEFT | DT_VCENTER | DT_SINGLELINE) {
@@ -383,7 +390,7 @@ LRESULT CALLBACK NavigationProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM l
             if (selected)
                 FillRound(dc, iconChip, S(8), th::surface, th::border);
             DrawNavIcon(dc, item.page, S(21), S(item.y + iconOffset + 4),
-                        selected ? th::accent : th::inkSec);
+                        selected ? th::accent : NavIconColor(item.page));
             RECT label{S(56), row.top + S(compact ? 4 : 2), client.right - S(44), row.top + S(compact ? 28 : 24)};
             DrawTextAt(dc, item.text, label, App().hFontUI,
                        selected && th::highContrast ? th::onAccent : (selected ? th::inkPri : th::inkSec));
