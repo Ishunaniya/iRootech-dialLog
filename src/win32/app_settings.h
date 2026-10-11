@@ -1,6 +1,7 @@
 // app_settings.h — 当前用户的轻量界面设置与最近文件记录
 #pragma once
 
+#include "columnmodel.h"
 #include <windows.h>
 
 #include <string>
@@ -18,7 +19,7 @@ struct AppSettings {
     std::wstring sinceFilter;
     std::wstring untilFilter;
     WINDOWPLACEMENT placement{};
-    unsigned metricColumns = (1u << 22) - 1;
+    unsigned metricColumns = kAllMetricColumns;
     bool english = false;
     bool compactTables = false;
     int lastPage = 0;

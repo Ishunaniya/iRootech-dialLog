@@ -285,12 +285,15 @@ struct MetricRow {
     std::uint32_t tac = UINT32_MAX;  // 跟踪区码（按十六进制展示）
     std::uint8_t tacDigits = 0;      // 保留 TAC 的前导零位数
     bool inferredTime = false;       // 保留原始行的推定年份/相邻时间标记；使用现有对齐空隙
+    std::int16_t sinr10 = INT16_MIN;  // 明确标注 dB 的 SINR，保存为 0.1dB；与 SDK SNR 分开。
     int csqRaw = -1;                 // 原始数值；99=AT+CSQ 未知，-1=缺失/非法
     int csqVal = -1;                 // -1=无效/99
     int tempMax = INT_MIN;           // 多温度字段最大值；INT_MIN=无效
     int consecFail = INT_MIN;
     // IMX6ULL 1.25.1 AT 健康收敛。-1=该心跳未提供，atProbe: 0=fail,1=ok,2=not_run。
-    int atTelemetryTimeout = -1;
+    std::int8_t atTelemetryTimeout = -1;
+    bool lteFromQeng = false;        // 本轮 LTE 信号来自 QENG，不等于 SDK 注网成功。
+    std::int16_t sinrRaw = INT16_MIN; // 固件编码未知的 SINR_RAW，禁止参与 dB 统计。
     int atBasicProbe = -1;
     int detailedAtTimeout = -1;
     SmallText<24> detailedAtStage;

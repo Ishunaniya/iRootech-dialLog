@@ -223,6 +223,20 @@ std::string metricCellText(const MetricRow& m, size_t column) {
             return m.detailedAtStage.str();
         return m.detailedAtTimeout == 1 ? "超时" : "-";
 
+    case 22: {
+        if (m.sinr10 == INT16_MIN)
+            return "-";
+        char text[32];
+        std::snprintf(text, sizeof(text), "%.1f", m.sinr10 / 10.0);
+        return text;
+    }
+
+    case 23:
+        return m.sinrRaw == INT16_MIN ? "-" : std::to_string(m.sinrRaw);
+
+    case 24:
+        return m.lteFromQeng || m.sinr10 != INT16_MIN ? "QENG" : "-";
+
     default:
         return {};
     }

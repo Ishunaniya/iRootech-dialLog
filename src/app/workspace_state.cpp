@@ -197,7 +197,7 @@ PeriodStats comparePeriodCached(LogView rows, const MetricView& values, long lon
     std::vector<int> csq, rsrp, rsrq, snr, rssi;
     for (const auto* value : metrics) {
         const auto& metric = *value;
-        if (usesLteEngineeringReference(metric.rat)) {
+        if (usesLteEngineeringReference(metric)) {
             if (metric.csqVal >= 0 && metric.csqVal <= 31)
                 csq.push_back(metric.csqVal);
             if (metric.rsrp < 0)

@@ -287,7 +287,7 @@ std::string buildIncidentZip(const IncidentReview& r, const IncidentExportContex
 
     std::string metrics =
         "\xEF\xBB\xBFtime,ch,cell_id,pci,tac,csq,temp_max,consec_fail,rx,delta_rx,rsrp,rsrq,snr,rssi,srv,rat,deny,oper,"
-        "quality,at_timeout,at_probe,at_stage,phase,source_index,source,source_line,merged_line\r\n";
+        "quality,at_timeout,at_probe,at_stage,sinr_db,sinr_raw,lte_signal_source,phase,source_index,source,source_line,merged_line\r\n";
     for (const auto& m : r.metrics) {
         for (std::size_t col = 0; col < kMetricColumnCount; ++col) {
             if (col)

@@ -9,6 +9,11 @@
 #include <stdlib.h>
 #include <unistd.h>
 #include "dial.h"
+#include "at.h"
+#include "diag.h"
+
+/* Defined by the real main.c, which this test driver replaces. */
+volatile sig_atomic_t g_dial_shutdown_requested = 0;
 
 extern void* dial_task(void* arg);
 extern dial_mng_t* dial_mng_new(void);
@@ -25,6 +30,24 @@ int main(int argc, char** argv) {
         return 1;
     }
     fprintf(stderr, "[driver] dial_mng_new OK, smd_fd=%d(<0 表示 AT 口没打开)\n", m->smd_fd);
+
+    /* 单独验证真实 AT 解析与真实心跳格式器，不模拟完整 Roamlink 拨号流程。 */
+    if (getenv("SIM_HEARTBEAT_ROAMLINK")) {
+        extern pthread_mutex_t g_at_port_mutex;
+        time_t next_ext = time(NULL) + 3600;
+        m->is_roamlink_active = 1;
+        for (int elapsed = 0; elapsed < logical; elapsed += 30) {
+            char cell[256] = {0}, reg[64] = {0}, signal[96] = {0};
+            pthread_mutex_lock(&g_at_port_mutex);
+            at_get_serving_cell(m->smd_fd, cell, sizeof(cell));
+            pthread_mutex_unlock(&g_at_port_mutex);
+            at_parse_lte_heartbeat(cell, reg, sizeof(reg), signal, sizeof(signal));
+            dial_log_heartbeat(m->smd_fd, -1, 0, 18, reg, signal, 0, 0, 0,
+                               time(NULL), &next_ext, "", cell, m);
+            sleep(30);
+        }
+        return 0;
+    }
 
     /* Init 致命分支无需让 SIM/AT 状态机先跑一圈：直接调用产品真实函数，
      * 只由 SDK 桩注入返回码。成功场景仍继续走完整 dial_task。 */

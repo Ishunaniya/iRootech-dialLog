@@ -1,0 +1,51 @@
+[2026-10-10 23:26:29] [INIT] Fast Retry Limit Reached. Entering persistent loop mode.
+[2026-10-10 23:26:29] [INIT] Starting dial initialization...
+[2026-10-10 23:26:29] [INIT] Waiting for ql_data_call_init...
+[2026-10-10 23:26:29] [INIT] data_call_init OK.
+[2026-10-10 23:26:29] [INIT] NW service init OK.
+[2026-10-10 23:26:29] [SIM] sim_init failed, ret=-1
+[2026-10-10 23:26:29] [WARN] sim_init failed (ret=-1). SIM SDK callback may not work, ST_SIM will fall back to AT+CPIN? polling.
+[2026-10-10 23:26:29] [INIT] ICCID: 89860012345678901234
+[2026-10-10 23:26:29] [INIT] SIM state: READY
+[2026-10-10 23:26:29] [APN] load from apn.json (path=/usr/dial/apn.json, count=0)
+[2026-10-10 23:26:29] [INIT] APN set success
+[2026-10-10 23:26:29] [INIT] set_reconnect_mode(NORMAL): OK
+[2026-10-10 23:26:29] [INIT] ql_data_call_config: OK
+[2026-10-10 23:26:29] [INIT] Starting Data Call...
+[2026-10-10 23:26:29] [INIT] IMEI:    865965086914080
+[2026-10-10 23:26:29] [INIT] FW:      (unknown)
+[2026-10-10 23:26:29] [INIT] SUB:     (unknown)
+[2026-10-10 23:26:29] [INIT] AP_FW:   (unknown)
+[2026-10-10 23:26:29] [INIT] CP_FW:   (unknown)
+[2026-10-10 23:26:29] [INIT] IMSI:    460089087110299
+[2026-10-10 23:26:29] [INIT] Operator:+COPS: 0,2,"46000",7
+[2026-10-10 23:26:29] [INIT] CEREG:  +CEREG: 0,1 (REG=1)
+[2026-10-10 23:26:29] [INIT] CFUN:    +CFUN: 1
+[2026-10-10 23:26:29] [INIT] PDP cfg: +CGDCONT: 1,"IP","internet","0.0.0.0",0,0,0,0
+##### PRO type 
+[2026-10-10 23:26:29] [LED] startup, send blink
+[2026-10-10 23:26:29] [HEARTBEAT] SIM_AT:READY | SIM_CB:READY | REG:1 | SRV:2 RAT:LTE DENY:0 | CSQ:20 | RSRP:-88 RSRQ:-10 SNR:180 RSSI:-65 | TEMP:-1 | DownTime:0s
+[2026-10-10 23:26:29] [INIT] Dial success. Retry count cleared.
+[2026-10-10 23:26:29] [PING] Ping 8.8.8.8 OK
+[2026-10-10 23:26:29] [TZ] date -R response: Sat, 10 Oct 2026 23:26:29 +0800
+[EC200ADialer] Extracted timezone string: +0800
+[EC200ADialer] Parsed timezone (15-min units): 32
+[2026-10-10 23:26:29] [TZ] Parsed timezone: tz=32 (saved to /usr/dial/tz.ini)
+[2026-10-10 23:26:29] [EVENT] Network Connected. Notification sent.
+[2026-10-10 23:26:29] [LED] state 1 -> 2, send
+[2026-10-10 23:26:29] [HEARTBEAT] OPER:SIMNET 46000
+[2026-10-10 23:26:29] [SIM] sim_init failed, ret=-1
+[2026-10-10 23:26:29] [HEARTBEAT] SIM_AT:READY | SIM_CB:READY | REG:1 | SRV:2 RAT:LTE DENY:0 | CSQ:20 | RSRP:-88 RSRQ:-10 SNR:180 RSSI:-65 | TEMP:-1 | DownTime:0s
+[2026-10-10 23:27:29] [SIM] sim_init failed, ret=-1
+[2026-10-10 23:27:29] [HEARTBEAT] SIM_AT:READY | SIM_CB:READY | REG:1 | SRV:2 RAT:LTE DENY:0 | CSQ:20 | RSRP:-88 RSRQ:-10 SNR:180 RSSI:-65 | TEMP:-1 | DownTime:0s
+[2026-10-10 23:27:29] [SIM] sim_init failed, ret=-1
+[2026-10-10 23:27:29] [HEARTBEAT] SIM_AT:READY | SIM_CB:READY | REG:1 | SRV:2 RAT:LTE DENY:0 | CSQ:20 | RSRP:-88 RSRQ:-10 SNR:180 RSSI:-65 | TEMP:-1 | DownTime:0s
+[2026-10-10 23:28:29] [SIM] sim_init failed, ret=-1
+[2026-10-10 23:28:29] [SIM] SIM initialization failed after 5 attempts; waiting for a new SIM session
+[2026-10-10 23:28:29] [HEARTBEAT] SIM_AT:READY | SIM_CB:READY | REG:1 | SRV:2 RAT:LTE DENY:0 | CSQ:20 | RSRP:-88 RSRQ:-10 SNR:180 RSSI:-65 | TEMP:-1 | DownTime:0s
+[2026-10-10 23:28:29] [HEARTBEAT] SIM_AT:READY | SIM_CB:READY | REG:1 | SRV:2 RAT:LTE DENY:0 | CSQ:20 | RSRP:-88 RSRQ:-10 SNR:180 RSSI:-65 | TEMP:-1 | DownTime:0s
+[2026-10-10 23:29:29] [HEARTBEAT] SIM_AT:READY | SIM_CB:READY | REG:1 | SRV:2 RAT:LTE DENY:0 | CSQ:20 | RSRP:-88 RSRQ:-10 SNR:180 RSSI:-65 | TEMP:-1 | DownTime:0s
+[2026-10-10 23:29:29] [HEARTBEAT] SIM_AT:READY | SIM_CB:READY | REG:1 | SRV:2 RAT:LTE DENY:0 | CSQ:20 | RSRP:-88 RSRQ:-10 SNR:180 RSSI:-65 | TEMP:-1 | DownTime:0s
+[2026-10-10 23:30:29] [HEARTBEAT] SIM_AT:READY | SIM_CB:READY | REG:1 | SRV:2 RAT:LTE DENY:0 | CSQ:20 | RSRP:-88 RSRQ:-10 SNR:180 RSSI:-65 | TEMP:-1 | DownTime:0s
+[2026-10-10 23:30:29] [HEARTBEAT] SIM_AT:READY | SIM_CB:READY | REG:1 | SRV:2 RAT:LTE DENY:0 | CSQ:20 | RSRP:-88 RSRQ:-10 SNR:180 RSSI:-65 | TEMP:-1 | DownTime:0s
+[2026-10-10 23:31:29] [EVENT] Exit requested. Turning LED off and leaving dial_loop.

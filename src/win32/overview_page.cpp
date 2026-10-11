@@ -104,7 +104,7 @@ static void BuildDashboardStats() {
             ++g_dashboard.warningFindings;
 
     for (const auto& metric : App().document.metrics) {
-        if (!usesLteEngineeringReference(metric.rat) || metric.csqVal < 0 || metric.csqVal > 31)
+        if (!usesLteEngineeringReference(metric) || metric.csqVal < 0 || metric.csqVal > 31)
             continue;
         g_dashboard.csqSum += metric.csqVal;
         ++g_dashboard.csqCount;
@@ -1460,7 +1460,7 @@ void RenderSummary() {
     int denyNonzero = 0, denyN = 0;
     std::vector<std::pair<long long, long long>> rxs;
     for (const auto& m : App().document.metrics) {
-        if (usesLteEngineeringReference(m.rat)) {
+        if (usesLteEngineeringReference(m)) {
             if (m.csqVal >= 0) {
                 csqSum += m.csqVal;
                 csqN++;

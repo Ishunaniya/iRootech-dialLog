@@ -452,7 +452,9 @@ bool WaitForLoad(HWND window, DWORD timeoutMs) {
         HWND close = GetDlgItem(window, 1030);
         DWORD_PTR idle = 0;
         const bool settled = SendMessageTimeoutW(window, WM_NULL, 0, 0, SMTO_ABORTIFHUNG, 1000, &idle) != 0;
-        if (settled && label && close && !Contains(label, L"未加载") && TextOf(close) == L"关闭日志")
+        const auto closeText = TextOf(close);
+        if (settled && label && close && !Contains(label, L"未加载") && !Contains(label, L"No log loaded") &&
+            (closeText == L"关闭日志" || closeText == L"Close log"))
             return true;
         Sleep(50);
     }
@@ -1116,7 +1118,7 @@ int MultiSourceSmoke(const std::wstring& executable) {
     RECT signalRect{};
     GetClientRect(signalChart, &signalRect);
     const int signalSection = (signalRect.bottom - 77) / 3;
-    SendMessageW(signalChart, WM_LBUTTONDOWN, 0, MAKELPARAM(signalRect.right - 150, 26 + signalSection + 11));
+    SendMessageW(signalChart, WM_LBUTTONDOWN, 0, MAKELPARAM(signalRect.right - 215, 26 + signalSection + 11));
     if (!Contains(signalChart, L"RSSI") || !Contains(signalChart, L"1 点")) {
         PrintWide("rssi-chart-label", TextOf(signalChart));
         Capture(window, L"rssi-switch-failure");
@@ -1469,7 +1471,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
         for (const wchar_t* name : {L"TagFilter", L"GrepFilter", L"SinceFilter", L"UntilFilter"})
             RegSetValueExW(settings, name, 0, REG_SZ, reinterpret_cast<const BYTE*>(stale), sizeof(stale));
         const wchar_t interfaceFace[] = L"Microsoft YaHei UI", logFace[] = L"Consolas";
-        const DWORD filtersExpanded = 1, english = 0, metricColumns = (1u << 22) - 1;
+        const DWORD filtersExpanded = 1, english = 0, metricColumns = (1u << 25) - 1;
         RegSetValueExW(settings, L"English", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&english), sizeof(english));
         RegSetValueExW(settings, L"MetricColumns", 0, REG_DWORD, reinterpret_cast<const BYTE*>(&metricColumns),
                        sizeof(metricColumns));
@@ -1536,6 +1538,92 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
         return finish(170);
     if (!CheckMainFrame(window))
         return finish(240);
+    wchar_t heartbeatOnly[4]{};
+    if (GetEnvironmentVariableW(L"DIALLOG_UI_HEARTBEAT_ONLY", heartbeatOnly, 4)) {
+        SetWindowPos(window, nullptr, 0, 0, 1280, 850, SWP_NOMOVE | SWP_NOZORDER);
+        SendMessageW(window, WM_APP + 41, 4, 0);
+        SendMessageW(window, WM_COMMAND, 32005, 0);
+        HWND metrics = GetDlgItem(window, 1014), chart = GetDlgItem(window, 1017);
+        if (Header_GetItemCount(ListView_GetHeader(metrics)) != 25 || ListView_GetItemCount(metrics) != 4)
+            return finish(280);
+        const unsigned presetMasks[] = {29629991u, 29637693u, 245767u, 963u, 3670017u, 33554431u};
+        for (int preset = 0; preset < 6; ++preset) {
+            SendMessageW(window, WM_COMMAND, 32000 + preset, 0);
+            for (int column = 0; column < 25; ++column) {
+                const bool visible = ListView_GetColumnWidth(metrics, column) > 0;
+                if (visible != ((presetMasks[preset] & (1u << column)) != 0)) {
+                    PrintWide("column-preset-failed", L"preset=" + std::to_wstring(preset) +
+                              L" column=" + std::to_wstring(column));
+                    return finish(286);
+                }
+            }
+        }
+        for (int column = 22; column < 25; ++column) {
+            SendMessageW(window, WM_COMMAND, 32100 + column, 0);
+            if (ListView_GetColumnWidth(metrics, column) != 0)
+                return finish(287);
+            SendMessageW(window, WM_COMMAND, 32100 + column, 0);
+            if (ListView_GetColumnWidth(metrics, column) <= 0)
+                return finish(288);
+        }
+        SelectFirstRow(metrics);
+        SendMessageW(metrics, WM_COPY, 0, 0);
+        if (ClipboardText().find(L"11.0\t-\tQENG") == std::wstring::npos)
+            return finish(281);
+        RedrawWindow(chart, nullptr, nullptr, RDW_INVALIDATE | RDW_UPDATENOW);
+        RECT rect{};
+        GetClientRect(chart, &rect);
+        const int section = (rect.bottom - 77) / 2;
+        SendMessageW(chart, WM_LBUTTONDOWN, 0, MAKELPARAM(rect.right - 150, 26 + section + 11));
+        if (!Contains(chart, L"SINR") || !Contains(chart, L"4 点"))
+            return finish(282);
+        Capture(window, L"qeng-sinr-zh");
+        SendMessageW(window, WM_COMMAND, 1171, 0);
+        if (!Contains(chart, L"SINR") || !Contains(chart, L"4 points"))
+            return finish(283);
+        Capture(window, L"qeng-sinr-en");
+        wchar_t reportBase[MAX_PATH]{};
+        if (GetEnvironmentVariableW(L"DIALLOG_UI_REPORT_BASE", reportBase, MAX_PATH)) {
+            const std::wstring path = std::wstring(reportBase) + L".html";
+            DeleteFileW(path.c_str());
+            if (!ExportTo(window, process.dwProcessId, 1046, path))
+                return finish(284);
+            const auto html = ReadBytes(path);
+            if (html.find("SINR (QENG)") == std::string::npos ||
+                html.find("data-samples=\"4\" data-drawn=\"4\"") == std::string::npos)
+                return finish(285);
+        }
+        // 保存不同的新列组合，重启真实程序验证读取时没有截断高三位。
+        SendMessageW(window, WM_COMMAND, 32123, 0);
+        HKEY columnSettings = nullptr;
+        DWORD savedMask = 0, maskBytes = sizeof(savedMask), maskType = 0;
+        if (RegOpenKeyExW(HKEY_CURRENT_USER, L"Software\\dialLog", 0, KEY_QUERY_VALUE, &columnSettings) != ERROR_SUCCESS)
+            return finish(289);
+        const auto readMask = RegQueryValueExW(columnSettings, L"MetricColumns", nullptr, &maskType,
+                                             reinterpret_cast<BYTE*>(&savedMask), &maskBytes);
+        RegCloseKey(columnSettings);
+        if (readMask != ERROR_SUCCESS || maskType != REG_DWORD || maskBytes != sizeof(savedMask) || savedMask != 25165823u)
+            return finish(289);
+        const int closeResult = finish(0);
+        if (closeResult)
+            return closeResult;
+        mutableCommand.assign(command.begin(), command.end());
+        mutableCommand.push_back(L'\0');
+        process = PROCESS_INFORMATION{};
+        if (!CreateProcessW(nullptr, mutableCommand.data(), nullptr, nullptr, FALSE, 0, nullptr, nullptr, &startup,
+                            &process))
+            return 91;
+        CloseHandle(process.hThread);
+        window = WaitForMain(process.dwProcessId, 90000);
+        if (!window || !WaitForLoad(window, 180000))
+            return finish(290);
+        metrics = GetDlgItem(window, 1014);
+        for (int column = 0; column < 25; ++column)
+            if ((ListView_GetColumnWidth(metrics, column) > 0) != ((25165823u & (1u << column)) != 0))
+                return finish(291);
+        PrintWide("qeng-heartbeat-pass", L"25 columns, six presets, three toggles, restart persistence, SINR copy and HTML samples");
+        return finish(0);
+    }
     wchar_t refinementOnly[4]{};
     if (GetEnvironmentVariableW(L"DIALLOG_UI_REFINEMENT_ONLY", refinementOnly, 4)) {
         const int result = CheckUiRefinement(window, process.dwProcessId);
@@ -1758,7 +1846,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
     HWND metrics = GetDlgItem(window, 1014);
     HWND chart = GetDlgItem(window, 1017);
     HWND header = ListView_GetHeader(metrics);
-    if (!header || Header_GetItemCount(header) != 22)
+    if (!header || Header_GetItemCount(header) != 25)
         return finish(20);
     if (!IsWindowVisible(chart))
         return finish(22);
@@ -1832,12 +1920,12 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
     }
     PrintWide("chart-switch-16-total-ms", std::to_wstring(GetTickCount() - switchStart));
     const int section = (chartRect.bottom - 77) / 3;
-    SendMessageW(chart, WM_LBUTTONDOWN, 0, MAKELPARAM(chartRect.right - 215, 26 + section + 11));
+    SendMessageW(chart, WM_LBUTTONDOWN, 0, MAKELPARAM(chartRect.right - 280, 26 + section + 11));
     if (!Contains(chart, L"RSRQ"))
         return finish(128);
     UpdateWindow(chart);
     Capture(window, L"metrics-rsrq");
-    SendMessageW(chart, WM_LBUTTONDOWN, 0, MAKELPARAM(chartRect.right - 280, 26 + section + 11));
+    SendMessageW(chart, WM_LBUTTONDOWN, 0, MAKELPARAM(chartRect.right - 345, 26 + section + 11));
     if (!Contains(chart, L"RSRP"))
         return finish(129);
     UpdateWindow(chart);
@@ -2172,7 +2260,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
     SendMessageW(window, WM_APP + 41, 4, 0);
     SendMessageW(window, WM_COMMAND, 32004, 0);
     if (ListView_GetColumnWidth(metrics, 0) <= 0 || ListView_GetColumnWidth(metrics, 5) != 0 ||
-        ListView_GetColumnWidth(metrics, 19) <= 0 || Header_GetItemCount(ListView_GetHeader(metrics)) != 22 ||
+        ListView_GetColumnWidth(metrics, 19) <= 0 || Header_GetItemCount(ListView_GetHeader(metrics)) != 25 ||
         ListView_GetItemCount(metrics) != fullMetricCount) {
         PrintWide("column-preset-state", L"time=" + std::to_wstring(ListView_GetColumnWidth(metrics, 0)) + L" csq=" +
                                              std::to_wstring(ListView_GetColumnWidth(metrics, 5)) + L" at=" +

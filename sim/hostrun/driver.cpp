@@ -25,7 +25,11 @@ int main(int argc, char** argv) {
     fprintf(stderr, "[driver] 逻辑运行 %ds(%.0f 分钟),加速 ×%.0f → 真实约 %.1fs\n", run_sec, run_sec / 60.0, sc,
             run_sec / sc);
 
-    EC200ADialer dial;  // ← 真类
+#ifdef QL_MODULE_PLATFORM_AG35
+    AG35Dialer dial;
+#else
+    EC200ADialer dial;
+#endif
 
     // 到点置 isExist,让真 dial_loop 自己走正常退出路径(而非 kill),收尾日志也是真的。
     // set_isExist 是类成员(dialer.hpp:301),不是全局函数。

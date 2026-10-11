@@ -32,6 +32,7 @@ printf("constant true\n");
 printf("constant false must not count\n");
 #endif
 void dial_log(const char *fmt, ...) { vprintf(fmt, ap); }
+const std::string &lastError() const { return last_error_; }
 void f(FILE *fp) {
     dial_log("[SD] " "joined=%s\n", value);
     printf("raw %d\n", n);
@@ -100,6 +101,12 @@ def main() -> int:
     assert got == want, f"\nmissing={want-got}\nextra={got-want}"
     assert variants("modem_mng", "ec200a/dial/dial.cpp") == ["modem_ec200a_ag35"]
     assert variants("modem_mng", "eg25/dial/dial.c") == ["modem_eg25"]
+    for path in ("ag35/dial/dial.cpp", "ag35/slot/slot_mgr.c", "quectel_sim_identity.cpp"):
+        assert in_scope("modem_mng", path), path
+        assert variants("modem_mng", path) == ["modem_ec200a_ag35"], path
+    assert in_scope("modem_mng", "logging/logger_sd.c")
+    assert not in_scope("modem_mng", "eg25/json_old/cJSON.c")
+    assert variants("modem_mng", "logging/logger_sd.c") == ["modem_ec200a_ag35", "modem_eg25"]
     assert variants("modem_mng", "logger_sd.c") == [
         "modem_ec200a_ag35", "modem_eg25"]
     assert product_of("/workspace/modem_mng_v2") == "modem_mng_v2"

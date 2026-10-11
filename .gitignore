@@ -23,5 +23,9 @@ sim/hostrun/*.so
 sim/hostrun_open_dial/driver
 sim/hostrun_eg25/driver
 sim/hostrun_eg25/*.so
+sim/hostrun_eg25/*.d
+samples/sim/hostrun_eg25/*.stderr
 sim/hostrun_artery/driver
+sim/hostrun_artery/*.d
+samples/sim/hostrun_artery/*.stderr
 sim/.logmodel.pristine

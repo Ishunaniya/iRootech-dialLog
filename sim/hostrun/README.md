@@ -28,10 +28,10 @@
 
 | 真代码(**直接编 modem_mng 原文件,不拷贝**) | 假的(只有外设) |
 |---|---|
-| `ec200a/dial/dial.cpp`(1756 行)、`oper.cpp` | 15 个 SDK 桩(**签名自动取自 SDK 真头**) |
-| `at.c` `sim.c` `apn.c` `data_call.c` `nw.c` `diag.c` `misc.c` `slot_mgr.c` | LED / json-c / iniparser / nanomsg 桩 |
+| `ec200a/dial/dial.cpp` 或 `ag35/dial/dial.cpp`、`quectel_sim_identity.cpp` | SDK 桩(**签名取自 SDK 真头**) |
+| 对应平台的 `at.c` `sim.c` `apn.c` `data_call.c` `nw.c` `diag.c` `misc.c`；AG35 另编 `oper.cpp` 和 `slot_mgr.c` | LED / json-c / iniparser / nanomsg 桩 |
 | `fault_report/NetworkMonitor.cpp`(真正执行 ping 的地方) | `fakebin/` 的假 `ping` / `serial_atcmd`(PATH 拦截) |
-| `logger_sd.c`、真 cJSON | `fastclock.so`(LD_PRELOAD 加速时间) |
+| `logging/logger_sd.c`、真 cJSON | `fastclock.so`(LD_PRELOAD 加速时间) |
 
 **故障注入不改一行源码**,全靠环境变量:
 `SIM_PING_OK` `SIM_CEREG` `SIM_CREG` `SIM_CSQ` `SIM_SRV` `SIM_RAT` `SIM_DENY`
@@ -42,15 +42,24 @@
 
 ```bash
 make                    # EC200A(不含双卡)
-./run_scenario.sh       # 8 个场景 → ../../samples/sim/hostrun/*.log
+./run_scenario.sh       # 8 个拨号 + 3 个身份查询场景 → ../../samples/sim/hostrun/*.log
 
 AG35=1 make             # AG35(**编入双卡**)
-AG35=1 ./run_scenario.sh   # 上面 8 个 + 3 个 AG35 双卡场景
+AG35=1 ./run_scenario.sh   # 上面 11 个 + 3 个 AG35 双卡场景
+
+SIM_IDENTITY_ONLY=1 ./run_scenario.sh # 只重跑 3 个身份查询场景
 ```
+
+两个平台的对象、依赖文件和程序分别保存在 `build/ec200a/`、`build/ag35/`；
+场景脚本按 `AG35` 选择对应程序，不使用可能来自另一平台的根目录 `driver`。
+SDK 桩默认返回有效 ICCID/IMSI；可用 `SIM_ICCID_RET`、`SIM_IMSI_RET`、
+`SIM_SIM_INIT_RET` 注入错误，也可用 `SIM_ICCID`、`SIM_IMSI`、`SIM_IMEI`
+注入空串或格式异常。三份新增日志由上游 `015c62c` 真代码产出，证据等级为源码执行实证。
 
 ### ⚠️ AG35 必须加 `AG35=1`,否则双卡代码根本没编进来
 
-`ec200a/slot/slot_mgr.c` **整文件** `#ifdef QL_MODULE_PLATFORM_AG35`。不加宏时:
+当前双卡代码位于 `ag35/slot/slot_mgr.c`，仅 `AG35=1 make` 编入。
+此前共享目录时代，`ec200a/slot/slot_mgr.c` **整文件** `#ifdef QL_MODULE_PLATFORM_AG35`。不加宏时:
 
 ```
 $ nm --defined-only slot_mgr.o | grep -c ' T '

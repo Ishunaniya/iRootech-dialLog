@@ -1,6 +1,6 @@
 // sdk_stubs.cpp —— **自动生成**:签名逐字取自 SDK 真头文件,不是我手写的。
-// 生成方式见 sim/hostrun/README.md。这些桩一律返回成功(0)/空,
-// 具体"装病"由 fakebin/ 的假 serial_atcmd + 环境变量控制。
+// 网络/SIM 桩填入确定的有效值；返回码和身份异常由环境变量注入。
+// AT 响应由 fakebin/ 的假 serial_atcmd 提供，解析仍由真实产品代码执行。
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -182,15 +182,28 @@ int ql_sim_deinit() {
 }
 
 int ql_sim_get_iccid(QL_SIM_SLOT_E slot, char* iccid, int iccid_len) {
+    const char* ret = getenv("SIM_ICCID_RET");
+    if (ret && atoi(ret)) return atoi(ret);
+    if (!iccid || iccid_len <= 0) return -1;
+    const char* value = getenv("SIM_ICCID");
+    if (!value) value = "89860012345678901234";
+    snprintf(iccid, (size_t)iccid_len, "%s", value);
     return 0;
 }
 
 int ql_sim_get_imsi(QL_SIM_SLOT_E slot, QL_SIM_APP_TYPE_E app_type, char* imsi, int imsi_len) {
+    const char* ret = getenv("SIM_IMSI_RET");
+    if (ret && atoi(ret)) return atoi(ret);
+    if (!imsi || imsi_len <= 0) return -1;
+    const char* value = getenv("SIM_IMSI");
+    if (!value) value = "460001234567890";
+    snprintf(imsi, (size_t)imsi_len, "%s", value);
     return 0;
 }
 
 int ql_sim_init() {
-    return 0;
+    const char* ret = getenv("SIM_SIM_INIT_RET");
+    return ret ? atoi(ret) : 0;
 }
 
 }  // extern "C"

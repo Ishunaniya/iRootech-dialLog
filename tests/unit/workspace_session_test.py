@@ -28,3 +28,14 @@ with zipfile.ZipFile(Path('build/tests/unit/workspace-session.zip')) as archive:
     assert index['bookmarks'][0]['source_line'] == 2
     assert archive.read(index['originals'][0]['path']).startswith(b'\xef\xbb\xbf')
 print('PASS independent session ZIP inventory, originals, filters, scopes, plot view, notes and bookmarks')
+for preset, mask in enumerate((29629991, 29637693, 245767, 963, 3670017, 33554431)):
+    with zipfile.ZipFile(Path(f'build/tests/unit/workspace-session-columns-{preset}.zip')) as archive:
+        assert archive.testzip() is None
+        index = json.loads(archive.read('package-index.json'))
+        state = json.loads(archive.read('session.json'))
+        assert state['columns'] == mask, (preset, state['columns'])
+        assert state['cell'] == '01ABCDEF' and state['metric'] == 4
+        assert set(index['files']) == set(archive.namelist()) - {'package-index.json'}
+        for path, expected in index['files'].items():
+            assert hashlib.sha256(archive.read(path)).hexdigest() == expected, path
+print('PASS independent session ZIP checks preserve exact masks for all six column presets')

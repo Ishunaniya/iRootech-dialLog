@@ -35,18 +35,19 @@ static ChartSeries g_rsrp;  // LTE 详情图:RSRP dBm
 static ChartSeries g_rsrq;  // LTE 详情图:RSRQ dB
 static ChartSeries g_rssi;  // Actual reported RSSI; never derived from CSQ.
 static std::pair<int, int> g_rssiBounds{-120, -20};
+static ChartSeries g_sinr10;  // QENG 明确带 dB 的 SINR；原始编码值不绘图。
 static ChartSeries g_snr10;  // 独立 SNR 图:SDK 原值(0.1dB)
-static std::vector<ChartGap> g_csqGaps, g_rsrpGaps, g_rsrqGaps, g_rssiGaps, g_snrGaps;
+static std::vector<ChartGap> g_csqGaps, g_rsrpGaps, g_rsrqGaps, g_rssiGaps, g_snrGaps, g_sinrGaps;
 // 按窗口像素宽度对完整序列做峰谷降采样。静态画面另行缓存，
 // 普通悬停只恢复准线和提示框所在区域，不重复绘制坐标轴与曲线。
 static ChartSeries g_chartCsqDraw, g_chartDetailDraw, g_chartSnrDraw;
 static unsigned long long g_chartDataRevision = 1, g_chartCacheRevision = 0;
 static int g_chartCacheWidth = -1, g_chartCacheDetail = -1;
 static long long g_chartCacheT0 = 0, g_chartCacheT1 = 0;
-static int g_chartDetail = 0;   // 0=RSRP 1=RSRQ 2=RSSI
+static int g_chartDetail = 0;   // 0=RSRP 1=RSRQ 2=RSSI 3=SINR
 static int g_chartHoverX = -1;  // 悬停 X(客户区),-1=未悬停
 static int g_chartHoverY = -1;
-static RECT g_chartModeRects[3]{};
+static RECT g_chartModeRects[4]{};
 static long long g_chartFocusTime = LLONG_MIN;
 static long long g_chartVisibleT0 = 0, g_chartVisibleT1 = 0;
 static int g_chartPlotLeft = 0, g_chartPlotRight = 0;
@@ -148,8 +149,8 @@ struct ChartDrawingRuntime {
 };
 
 static void UpdateChartAccessibleLabel() {
-    const wchar_t* name = g_chartDetail == 2 ? L"RSSI" : g_chartDetail == 1 ? L"RSRQ" : L"RSRP";
-    const auto count = g_chartDetail == 2 ? g_rssi.size() : g_chartDetail == 1 ? g_rsrq.size() : g_rsrp.size();
+    const wchar_t* name = g_chartDetail == 3 ? L"SINR" : g_chartDetail == 2 ? L"RSSI" : g_chartDetail == 1 ? L"RSRQ" : L"RSRP";
+    const auto count = g_chartDetail == 3 ? g_sinr10.size() : g_chartDetail == 2 ? g_rssi.size() : g_chartDetail == 1 ? g_rsrq.size() : g_rsrp.size();
     if (App().hChart)
         SetWindowTextW(App().hChart, FmtW(UiText(TextId::ui_0547), name, static_cast<int>(count))
                                          .append(L"\r\n")
@@ -205,7 +206,7 @@ static void NavigateRange(ChartTimeWindow current, long long anchor, double zoom
 }
 
 static const ChartSeries& detailSeries(int mode) {
-    return mode == 2 ? g_rssi : mode == 1 ? g_rsrq : g_rsrp;
+    return mode == 3 ? g_sinr10 : mode == 2 ? g_rssi : mode == 1 ? g_rsrq : g_rsrp;
 }
 
 static bool PaintChartBase(HDC hdc, const RECT& rc) {
@@ -216,8 +217,8 @@ static bool PaintChartBase(HDC hdc, const RECT& rc) {
     SetBkMode(hdc, TRANSPARENT);
 
     const auto& detail = detailSeries(g_chartDetail);
-    const int detailLo = g_chartDetail == 2 ? g_rssiBounds.first : g_chartDetail == 1 ? -25 : -140;
-    const int detailHi = g_chartDetail == 2 ? g_rssiBounds.second : g_chartDetail == 1 ? 0 : -40;
+    const int detailLo = g_chartDetail == 3 ? -200 : g_chartDetail == 2 ? g_rssiBounds.first : g_chartDetail == 1 ? -25 : -140;
+    const int detailHi = g_chartDetail == 3 ? 300 : g_chartDetail == 2 ? g_rssiBounds.second : g_chartDetail == 1 ? 0 : -40;
 
     for (RECT& rect : g_chartModeRects)
         rect = RECT{};
@@ -558,7 +559,7 @@ static bool PaintChartBase(HDC hdc, const RECT& rc) {
             return;
         SelectObject(hdc, App().hFontUI);
         SetTextColor(hdc, th::inkPri);
-        RECT label{plot.left, plot.top - S(22), plot.right - (detailPlot ? S(205) : 0), plot.top - S(2)};
+        RECT label{plot.left, plot.top - S(22), plot.right - (detailPlot ? S(270) : 0), plot.top - S(2)};
         DrawTextW(hdc, text.c_str(), -1, &label, DT_LEFT | DT_VCENTER | DT_SINGLELINE | DT_END_ELLIPSIS | DT_NOPREFIX);
         SelectObject(hdc, App().hFontSmall);
         SetTextColor(hdc, th::inkMuted);
@@ -569,14 +570,15 @@ static bool PaintChartBase(HDC hdc, const RECT& rc) {
 
     title(top, UiText(TextId::ui_0339), g_csq.size(), false);
     title(middle,
-          g_chartDetail == 2   ? UiText(TextId::ui_0540)
+          g_chartDetail == 3   ? L"SINR · -20～30 dB (QENG)"
+          : g_chartDetail == 2 ? UiText(TextId::ui_0540)
           : g_chartDetail == 1 ? L"RSRQ · -25～0 dB"
                                : L"RSRP · -140～-40 dBm",
           detail.size(), true);
     title(bottom, UiText(TextId::ui_0340), g_snr10.size(), false);
     if (!detail.empty()) {
-        for (int mode = 0; mode < 3; ++mode) {
-            RECT button{right - S(195) + mode * S(65), middle.top - S(22), right - S(135) + mode * S(65),
+        for (int mode = 0; mode < 4; ++mode) {
+            RECT button{right - S(260) + mode * S(65), middle.top - S(22), right - S(200) + mode * S(65),
                         middle.top - S(2)};
             g_chartModeRects[mode] = button;
             const bool selected = mode == g_chartDetail, enabled = !detailSeries(mode).empty();
@@ -584,7 +586,8 @@ static bool PaintChartBase(HDC hdc, const RECT& rc) {
             SelectObject(hdc, App().hFontSmall);
             SetTextColor(hdc, enabled ? th::inkPri : th::inkMuted);
             DrawTextW(hdc,
-                      mode == 2   ? L"RSSI"
+                      mode == 3   ? L"SINR"
+                      : mode == 2 ? L"RSSI"
                       : mode == 1 ? L"RSRQ"
                                   : L"RSRP",
                       -1, &button, DT_CENTER | DT_VCENTER | DT_SINGLELINE);
@@ -609,6 +612,8 @@ static bool PaintChartBase(HDC hdc, const RECT& rc) {
                   {kRsrqGood, UiText(TextId::ui_0348), th::accent},
                   {kRsrqExcellent, UiText(TextId::ui_0349), th::good}},
                  false);
+    else if (g_chartDetail == 3)
+        drawPlot(middle, g_chartDetailDraw, g_sinrGaps, detailLo, detailHi, th::s5_aqua, {}, true);
     else
         drawPlot(middle, g_chartDetailDraw, g_rssiGaps, detailLo, detailHi, th::s6_orange, {}, false);
     drawPlot(bottom, g_chartSnrDraw, g_snrGaps, -200, 300, th::s5_aqua,
@@ -717,6 +722,7 @@ static std::wstring ChartHoverInfo(long long time) {
     addValue(g_rsrp, L"RSRP", false, L"dBm");
     addValue(g_rsrq, L"RSRQ", false, L"dB");
     addValue(g_rssi, L"RSSI", false, L"dBm");
+    addValue(g_sinr10, L"SINR", true, L"dB");
     addValue(g_snr10, L"SNR", true, L"dB");
     return info;
 }
@@ -872,7 +878,7 @@ LRESULT CALLBACK ChartProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         SetFocus(hwnd);
         POINT point{static_cast<short>(LOWORD(lp)), static_cast<short>(HIWORD(lp))};
         bool changedMode = false;
-        for (int mode = 0; mode < 3; ++mode) {
+        for (int mode = 0; mode < 4; ++mode) {
             if (PtInRect(&g_chartModeRects[mode], point) && !detailSeries(mode).empty()) {
                 g_chartDetail = mode;
                 changedMode = true;
@@ -940,7 +946,7 @@ LRESULT CALLBACK ChartProc(HWND hwnd, UINT msg, WPARAM wp, LPARAM lp) {
         GetCursorPos(&point);
         ScreenToClient(hwnd, &point);
         bool overMode = false;
-        for (int mode = 0; mode < 3; ++mode)
+        for (int mode = 0; mode < 4; ++mode)
             if (!detailSeries(mode).empty() && PtInRect(&g_chartModeRects[mode], point))
                 overMode = true;
         bool overPlot = false;
@@ -1114,6 +1120,7 @@ void RenderMetrics() {
     g_rsrp.clear();
     g_rsrq.clear();
     g_snr10.clear();
+    g_sinr10.clear();
     g_latestCellId.clear();
     g_visibleCellCount = 0;
     g_chartHasInferredTime = false;
@@ -1142,6 +1149,7 @@ void RenderMetrics() {
     g_rsrp = std::move(series.rsrp);
     g_rsrq = std::move(series.rsrq);
     g_snr10 = std::move(series.snr10);
+    g_sinr10 = std::move(series.sinr10);
     g_rssi = std::move(series.rssi);
     g_rssiBounds = rssiDisplayBounds(g_rssi);
 
@@ -1149,6 +1157,7 @@ void RenderMetrics() {
     g_rsrpGaps = chartSampleGaps(g_rsrp, 600);
     g_rsrqGaps = chartSampleGaps(g_rsrq, 600);
     g_snrGaps = chartSampleGaps(g_snr10, 600);
+    g_sinrGaps = chartSampleGaps(g_sinr10, 600);
     g_rssiGaps = chartSampleGaps(g_rssi, 600);
 
     ResetChartSampleCache();
@@ -1156,7 +1165,7 @@ void RenderMetrics() {
                             LVSICF_NOINVALIDATEALL | LVSICF_NOSCROLL);
     InvalidateRect(App().hMetric, nullptr, TRUE);
 
-    const bool detailEmpty = g_chartDetail == 2 ? g_rssi.empty() : g_chartDetail == 0 ? g_rsrp.empty() : g_rsrq.empty();
+    const bool detailEmpty = detailSeries(g_chartDetail).empty();
     if (detailEmpty) {
         if (!g_rsrp.empty())
             g_chartDetail = 0;
@@ -1164,6 +1173,8 @@ void RenderMetrics() {
             g_chartDetail = 1;
         else if (!g_rssi.empty())
             g_chartDetail = 2;
+        else if (!g_sinr10.empty())
+            g_chartDetail = 3;
     }
 
     UpdateChartAccessibleLabel();
@@ -1186,10 +1197,12 @@ void ReleaseChartPageData() {
     releaseVector(g_rssi);
     g_rssiBounds = {-120, -20};
     releaseVector(g_snr10);
+    releaseVector(g_sinr10);
     releaseVector(g_csqGaps);
     releaseVector(g_rsrpGaps);
     releaseVector(g_rsrqGaps);
     releaseVector(g_snrGaps);
+    releaseVector(g_sinrGaps);
     releaseVector(g_rssiGaps);
     g_latestCellId.clear();
     g_visibleCellCount = 0;
@@ -1227,7 +1240,7 @@ bool CancelChartSelection() {
 }
 
 int PreferredChartHeight() {
-    const bool haveDetail = !g_rsrp.empty() || !g_rsrq.empty() || !g_rssi.empty();
+    const bool haveDetail = !g_rsrp.empty() || !g_rsrq.empty() || !g_rssi.empty() || !g_sinr10.empty();
     const int plots = (!g_csq.empty() ? 1 : 0) + (haveDetail ? 1 : 0) + (!g_snr10.empty() ? 1 : 0);
     return S(77 + std::max(1, plots) * 104);
 }

@@ -455,6 +455,12 @@ static long long metricNumericValue(const MetricRow& metric, int column) {
     case 16:
         return metric.denyVal;
 
+    case 22:
+        return metric.sinr10;
+
+    case 23:
+        return metric.sinrRaw;
+
     case 19:
         return metric.atTelemetryTimeout;
 
@@ -489,6 +495,7 @@ void RebuildMetricQuickFilterView() {
                              const std::string av = metricCellText(*a, static_cast<std::size_t>(g_metricSortColumn));
                              const std::string bv = metricCellText(*b, static_cast<std::size_t>(g_metricSortColumn));
                              const bool numeric = (g_metricSortColumn >= 3 && g_metricSortColumn <= 14) ||
+                                                  g_metricSortColumn == 22 || g_metricSortColumn == 23 ||
                                                   g_metricSortColumn == 16 || g_metricSortColumn == 19 ||
                                                   g_metricSortColumn == 20;
                              if (numeric) {
@@ -507,7 +514,7 @@ void RebuildMetricQuickFilterView() {
 
 void ApplyMetricColumnSettings() {
     const unsigned mask = GetAppSettings().metricColumns | 1u;
-    for (int column = 0; column < 22; ++column)
+    for (int column = 0; column < static_cast<int>(kMetricColumnCount); ++column)
         ListView_SetColumnWidth(App().hMetric, column, (mask & (1u << column)) ? S(kMetricColumnWidths[column]) : 0);
     InvalidateRect(App().hMetric, nullptr, TRUE);
 }
@@ -522,7 +529,7 @@ void ShowMetricColumnMenu(HWND anchor) {
                     32000 + i, names[i]);
     AppendMenuW(menu, MF_SEPARATOR, 0, nullptr);
     AppendMenuW(menu, MF_STRING | MF_DISABLED, 0, UiText(TextId::ui_0288));
-    for (int column = 1; column < 22; ++column) {
+    for (int column = 1; column < static_cast<int>(kMetricColumnCount); ++column) {
         wchar_t text[128]{};
         LVCOLUMNW item{};
         item.mask = LVCF_TEXT;
@@ -543,7 +550,7 @@ void ShowMetricColumnMenu(HWND anchor) {
 bool ApplyMetricColumnCommand(UINT command) {
     if (command >= 32000 && command < 32006)
         MutableAppSettings().metricColumns = metricColumnMask(static_cast<MetricColumnPreset>(command - 32000));
-    else if (command > 32100 && command < 32122)
+    else if (command > 32100 && command < 32100 + kMetricColumnCount)
         MutableAppSettings().metricColumns ^= 1u << (command - 32100);
     else
         return false;

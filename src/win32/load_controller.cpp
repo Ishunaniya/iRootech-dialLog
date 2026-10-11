@@ -1049,7 +1049,7 @@ void DoExportCsv() {
         };
 
         out += "timestamp,ch,cell_id,pci,tac,csq,tmax,consec_fail,rx_pkt,drx,rsrp,rsrq,snr_db,rssi,srv,rat,deny,oper,"
-               "lte_engineering_quality,at_telemetry_timeout,at_basic_probe,detailed_at_stage\r\n";
+               "lte_engineering_quality,at_telemetry_timeout,at_basic_probe,detailed_at_stage,sinr_db,sinr_raw,lte_signal_source\r\n";
         for (const auto& m : App().document.metrics) {
             for (size_t column = 0; column < kMetricColumnCount; ++column) {
                 // 程序生成的时间公式保留完整年月日；CH/Cell/RAT/OPER 等日志文本列会先
@@ -1182,7 +1182,7 @@ void DoExportReport() {
         for (const auto& metric : App().document.metrics) {
             if (!metric.cellId.empty())
                 ++cells[metric.cellId.str()];
-            if (usesLteEngineeringReference(metric.rat) && metric.snr10 != 100000) {
+            if (usesLteEngineeringReference(metric) && metric.snr10 != 100000) {
                 snrTotal += metric.snr10;
                 ++snrCount;
                 snrMin = std::min(snrMin, metric.snr10);
@@ -1390,7 +1390,7 @@ void DoExportHtml() {
         const auto signals = reportedSignalSeries(App().document.metricView);
         long long signalStart = 0, signalEnd = 0;
         bool haveSignalRange = false;
-        for (const auto* series : {&signals.csq, &signals.rsrp, &signals.rsrq, &signals.snr10, &signals.rssi}) {
+        for (const auto* series : {&signals.csq, &signals.rsrp, &signals.rsrq, &signals.snr10, &signals.rssi, &signals.sinr10}) {
             if (series->empty())
                 continue;
             if (!haveSignalRange) {
@@ -1444,6 +1444,7 @@ void DoExportHtml() {
                        {kSnrExcellent10, UiText8(TextId::ui_0343), "#14805e"}}) +
                 chart(UiText8(TextId::ui_0540), "dBm", signals.rssi, rssiBounds.first, rssiBounds.second, "#eb6834",
                       false, {}) +
+                chart("SINR (QENG)", "dB", signals.sinr10, -200, 300, "#1baf7a", true, {}) +
                 "</div></section>";
 
         html += "<p>" + escape(rssiSummaryText(observedRssi(App().document.metricView))) + "</p>";

@@ -74,6 +74,18 @@ def run_cmd(cmd, **kwargs):
 
 # 每个变异:(名字, 源码里的原片段, 改坏成什么)。片段取**唯一**的核心串,避免上下文差异。
 MUTATIONS = [
+    ("新心跳SINR的dB单位被误除10",
+     '            m.sinr10 = static_cast<std::int16_t>(sinr10);',
+     '            m.sinr10 = static_cast<std::int16_t>(sinr10 / 10);'),
+    ("新心跳SINR_RAW被冒充SDK SNR",
+     '            m.sinrRaw = static_cast<std::int16_t>(number);',
+     '            m.sinrRaw = static_cast<std::int16_t>(number), m.snr10 = static_cast<int>(number);'),
+    ("新心跳QENG来源识别被关闭",
+     '        m.lteFromQeng = l.fmt == FMT_SEAS && f.lteSource == "QENG" &&',
+     '        m.lteFromQeng = false && l.fmt == FMT_SEAS && f.lteSource == "QENG" &&'),
+    ("新心跳RSSI的dBm单位后缀未处理",
+     '            rssi.remove_suffix(3);',
+     '            rssi.remove_suffix(0);'),
     ("RK3506J e15公共流量故障诊断被删除",
      '        const bool rkSource = sourcePlatformAt(rkSourcePlatforms, l) == PLAT_RK3506J;\n        if (modemTrafficSkipped(l))\n            evTrafficSkipped.push_back(&l);\n',
      '        const bool rkSource = sourcePlatformAt(rkSourcePlatforms, l) == PLAT_RK3506J;\n        if (false)\n            evTrafficSkipped.push_back(&l);\n'),
@@ -245,8 +257,8 @@ MUTATIONS = [
      '            int avg = (int)(sum / n);\n            if (avg >= -100 && mWorst) { // 均值 ≤ -100 命中 LTE 工程参考较差档\n                Finding f;\n'),
     # ── 新 SDK 心跳字段 SNR / DENY —— baselinetest 精确值与结论边界的靶子 ──
     ('SNR原始0.1dB被误除10(246不再精确保留)',
-     '        } else if (parseLong(firstOf(f.snrUpper, f.snrLower), number, true) && number >= -32768 && number <= 32767)\n            m.snr10 = (int)number;\n        if (parseLong(firstOf(f.rssiUpper, f.rssiLower), number, true) && number >= INT_MIN && number < 0)\n',
-     '        } else if (parseLong(firstOf(f.snrUpper, f.snrLower), number, true) && number >= -32768 && number <= 32767)\n            m.snr10 = (int)number / 10;\n        if (parseLong(firstOf(f.rssiUpper, f.rssiLower), number, true) && number >= INT_MIN && number < 0)\n'),
+     '        } else if (parseLong(firstOf(f.snrUpper, f.snrLower), number, true) && number >= -32768 && number <= 32767)\n            m.snr10 = (int)number;\n        int sinr10 = 0;\n',
+     '        } else if (parseLong(firstOf(f.snrUpper, f.snrLower), number, true) && number >= -32768 && number <= 32767)\n            m.snr10 = (int)number / 10;\n        int sinr10 = 0;\n'),
     ('SNR推断提示被关闭',
      '        }\n        if (n >= 5 && nonPositive * 2 >= n && mWorst) {\n            int avg10 = (int)(sum / n);\n',
      '        }\n        if (false && mWorst) {\n            int avg10 = (int)(sum / n);\n'),
@@ -266,6 +278,8 @@ MUTATIONS = [
 # 若路由选错,该变异会“存活”并令整轮失败,不会被静默放过。
 def target_test(mut_name):
     lower_name = mut_name.lower()
+    if mut_name.startswith("新心跳"):
+        return "hostruntest"
     if mut_name.startswith("RK3506J"):
         return "rk3506jtest"
     if any(k in mut_name for k in ("跨文件", "时钟跳变", "CRLF")):

@@ -2,6 +2,7 @@
 #pragma once
 
 #include <string_view>
+#include "log_types.h"
 
 namespace dl {
 
@@ -45,6 +46,12 @@ inline bool usesLteEngineeringReference(std::string_view rat) {
         return true;
     return ratContains(rat, "LTE") || ratEquals(rat, "4G") || ratEquals(rat, "EMTC") || ratEquals(rat, "CAT-M") ||
            ratEquals(rat, "CATM") || ratEquals(rat, "NB-IOT") || ratEquals(rat, "NBIOT");
+}
+
+inline bool usesLteEngineeringReference(const MetricRow& metric) {
+    // QENG 明确来自 LTE，但 SDK RAT 可仍为 N/A。明确的非 LTE RAT 保留其限制。
+    return usesLteEngineeringReference(metric.rat) ||
+           (metric.lteFromQeng && (metric.rat.empty() || ratEquals(metric.rat, "N/A")));
 }
 
 }  // namespace dl

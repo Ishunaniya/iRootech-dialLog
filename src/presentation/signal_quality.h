@@ -94,7 +94,7 @@ inline const char* signalQualityName(SignalQuality quality) {
 }
 
 inline SignalQuality metricSignalQuality(const MetricRow& metric, std::size_t column) {
-    if (!usesLteEngineeringReference(metric.rat))
+    if (!usesLteEngineeringReference(metric))
         return SignalQuality::Unknown;
     switch (column) {
     case 5:

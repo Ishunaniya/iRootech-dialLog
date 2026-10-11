@@ -34,7 +34,8 @@ with zipfile.ZipFile(root / 'incident-fixture.zh.zip') as archive:
     assert [int(row['merged_line']) for row in events] == [4, 5, 6]
     assert events[1]['message'] == evidence[1]['message']
     assert len(metrics) == 1 and metrics[0]['csq'] == '20' and metrics[0]['merged_line'] == '7'
-    assert len(metrics[0]) == 27 and None not in metrics[0]
+    assert len(metrics[0]) == 30 and None not in metrics[0]
+    assert (metrics[0]['sinr_db'], metrics[0]['sinr_raw'], metrics[0]['lte_signal_source']) == ('-', '-', '-')
 with zipfile.ZipFile(root / 'incident-fixture.en.zip') as archive:
     assert json.loads(archive.read('manifest.json'))['language'] == 'en-US'
     assert 'Incident review' in archive.read('report.md').decode()

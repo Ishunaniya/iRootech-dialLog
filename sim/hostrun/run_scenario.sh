@@ -15,7 +15,10 @@ HERE=$PWD
 OUT=${1:-../../samples/sim/hostrun}
 mkdir -p "$OUT"
 
-[ -x ./driver ] || { echo "先 make"; exit 1; }
+PLATFORM=ec200a
+[ "${AG35:-0}" = "1" ] && PLATFORM=ag35
+DRIVER="$HERE/build/$PLATFORM/driver"
+[ -x "$DRIVER" ] || { echo "先 make（AG35 使用 AG35=1 make）"; exit 1; }
 
 # 第二个参数 = **逻辑秒**(driver 内部已按加速换算);真实耗时 ≈ 逻辑秒 / SIM_TIME_SCALE
 # 场景之间必须清干净残留状态,否则会互相污染:
@@ -31,12 +34,14 @@ run() {
     if [ "${RETRY_MODE:-persist}" = "persist" ]; then echo 9 > /tmp/dial_retry_count
     else rm -f /tmp/dial_retry_count; fi
     ( export PATH="$HERE/fakebin:$PATH" LD_PRELOAD="$HERE/fastclock.so"
-      timeout $((secs / 100 + 60)) env "$@" ./driver "$secs" ) > "$OUT/$name.log" 2>/dev/null
+      timeout $((secs / 100 + 60)) env "$@" "$DRIVER" "$secs" ) > "$OUT/$name.log" 2>/dev/null
     local n; n=$(wc -l < "$OUT/$name.log")
     printf "%4d 行\n" "$n"
 }
 
 echo "════ 用真实 dial_loop 跑场景(日志全部由真代码产出)════"
+
+if [ "${SIM_IDENTITY_ONLY:-0}" != "1" ]; then
 
 # 1) 从没连通过 → 真代码应自己走 has_connected_once 门控
 run never_connected 3000 SIM_TIME_SCALE=100 SIM_PING_OK=0 SIM_CEREG=1 SIM_CSQ=18 SIM_TEMP=35
@@ -63,10 +68,16 @@ run datacall_init_fail 600 SIM_TIME_SCALE=100 SIM_DATACALL_INIT_RET=-1067 SIM_PI
 
 # 8) 一切正常(对照组 —— 假阳性守卫:正常设备不该报任何严重结论)
 run all_normal 900 SIM_TIME_SCALE=60 SIM_PING_OK=1 SIM_CEREG=1 SIM_CSQ=22 SIM_TEMP=35
+fi
+
+# Identity acquisition uses the real quectel_sim_identity.cpp retry/cache logic.
+run identity_filled 240 SIM_TIME_SCALE=60 SIM_PING_OK=1 SIM_CEREG=1
+run identity_exhausted 300 SIM_TIME_SCALE=60 SIM_PING_OK=1 SIM_CEREG=1 SIM_ICCID_RET=-1 SIM_IMSI_RET=-1 SIM_IMEI=
+run identity_init_failed 300 SIM_TIME_SCALE=60 SIM_PING_OK=1 SIM_CEREG=1 SIM_SIM_INIT_RET=-1
 
 # ---- AG35 双卡(需 AG35=1 重新编译:slot_mgr.c 整文件 #ifdef QL_MODULE_PLATFORM_AG35,
 #      不加宏编出来是 0 个函数的空 TU,[SLOT] 一条都不会有)----
-if [ "${AG35:-0}" = "1" ]; then
+if [ "${AG35:-0}" = "1" ] && [ "${SIM_IDENTITY_ONLY:-0}" != "1" ]; then
   echo
   echo "════ AG35 双卡场景(driver 须用 AG35=1 make 重编)════"
   run ag35_cold_select   600  SIM_TIME_SCALE=100 SIM_PING_OK=1 SIM_CEREG=1 SIM_CSQ=20

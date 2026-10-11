@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ql_oe.h>
+#include "nanomsg_process_cinterface.h"
 
 static int sim_int(const char* name, int fallback) {
     const char* s = getenv(name);
@@ -133,20 +134,32 @@ E_QL_ERROR_CODE_T QL_MCM_SIM_GetCardStatus(sim_client_handle_type h_sim, E_QL_MC
 
 E_QL_ERROR_CODE_T QL_MCM_SIM_GetICCID(sim_client_handle_type h_sim, E_QL_MCM_SIM_SLOT_ID_TYPE_T simId, char* iccid,
                                       size_t iccidLen) {
+    int ret = sim_int("SIM_ICCID_RET", 0);
+    if (ret) return (E_QL_ERROR_CODE_T)ret;
+    if (!iccid || !iccidLen) return (E_QL_ERROR_CODE_T)-1;
+    const char* value = getenv("SIM_ICCID");
+    snprintf(iccid, iccidLen, "%s", value ? value : "89860012345678901234");
     return 0;
 }
 
 E_QL_ERROR_CODE_T QL_MCM_SIM_GetIMSI(sim_client_handle_type h_sim, QL_SIM_APP_ID_INFO_T* pt_info, char* imsi,
                                      size_t imsiLen) {
+    int ret = sim_int("SIM_IMSI_RET", 0);
+    if (ret) return (E_QL_ERROR_CODE_T)ret;
+    if (!imsi || !imsiLen) return (E_QL_ERROR_CODE_T)-1;
+    const char* value = getenv("SIM_IMSI");
+    snprintf(imsi, imsiLen, "%s", value ? value : "460001234567890");
     return 0;
 }
 
-/* 头里没有声明的,按调用点补 */
-void set_eg25_iccid(const char* s) {
+/* This driver omits the IPC handler; keep the real C wrapper signatures. */
+void set_eg25_iccid(NanoReqHandlerWrapper* wrapper, const char* s) {
+    (void)wrapper;
     (void)s;
 }
 
-void set_eg25_imsi(const char* s) {
+void set_eg25_imsi(NanoReqHandlerWrapper* wrapper, const char* s) {
+    (void)wrapper;
     (void)s;
 }
 

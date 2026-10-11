@@ -1382,6 +1382,7 @@ struct HeartbeatFields {
     std::string_view tempImx, failTitle, failLower, failImx, rxUpper, rxLower;
     std::string_view rsrpUpper, rsrpLower, rsrqUpper, rsrqLower;
     std::string_view snrUpper, snrLower, rssiUpper, rssiLower;
+    std::string_view sinr, sinrRaw, lteSource;
     std::string_view srv, rat, deny, oper, cell, pci, tac, servingCell, trafficValid, sampleAge, sampleMs;
     std::string_view atTimeout, atProbe, detailedAtTimeout, detailedAtStage;
 };
@@ -1427,6 +1428,12 @@ static HeartbeatFields heartbeatFields(const std::string& msg) {
             f.snrUpper = v;
         else if (k == "snr")
             f.snrLower = v;
+        else if (k == "SINR")
+            f.sinr = v;
+        else if (k == "SINR_RAW")
+            f.sinrRaw = v;
+        else if (k == "LTE_SRC")
+            f.lteSource = v;
         else if (k == "RSSI")
             f.rssiUpper = v;
         else if (k == "rssi")
@@ -1523,6 +1530,8 @@ static bool parseImxSnr10(std::string_view text, int& value) {
     }
 
     if (text.substr(pos) != "dB")
+        return false;
+    if (whole > 3276)
         return false;
     const long long scaled = whole * 10 + tenth;
     const long long signedScaled = negative ? -scaled : scaled;
@@ -1843,7 +1852,7 @@ static void updateImxServingCell(std::string_view value, CellState& state) {
 // Quectel +QENG servingcell 的 LTE/WCDMA/GSM/NR5G-SA 形态都把 Cell ID 放在
 // 第 7 个 CSV 字段。LTE 的 PCI/TAC 分别位于第 8/13 个字段，NR5G-SA 的 TAC
 // 位于第 9 个字段。这里只接纳明确的 servingcell 证据，不从邻区或数字位置猜测。
-static bool qengCellState(const std::string& message, long long sampleTime, CellState& state) {
+static bool qengCellState(const std::string& message, long long sampleTime, CellState& state, bool sinrIsDb) {
     const size_t marker = message.find("+QENG:");
     if (marker == std::string::npos)
         return false;
@@ -1896,7 +1905,7 @@ static bool qengCellState(const std::string& message, long long sampleTime, Cell
             state.rsrq = static_cast<int>(signal);
         if (parseLong(fields[15], signal, true) && signal < 0 && signal >= INT_MIN)
             state.rssi = static_cast<int>(signal);
-        if (parseLong(fields[16], signal, true) && signal >= -3276 && signal <= 3276)
+        if (sinrIsDb && parseLong(fields[16], signal, true) && signal >= -3276 && signal <= 3276)
             state.snr10 = static_cast<int>(signal * 10);
         state.signalT = sampleTime;
     }
@@ -1932,7 +1941,7 @@ static void updateCellState(const LogLine& line, CellState& state) {
             state.setId(changed);
     }
 
-    if (qengCellState(line.msg, line.t, state))
+    if (qengCellState(line.msg, line.t, state, line.fmt != FMT_SEAS))
         return;
     if (line.tagText() == "DIAG") {
         const HeartbeatFields fields = heartbeatFields(line.msg);
@@ -2029,6 +2038,10 @@ template <typename Lines> static std::vector<MetricRow> buildMetricsImpl(const L
         }
 
         assignView(m.rat, f.rat);
+        // artery e4930fd 只在完整 LTE QENG 回复后打印该来源标记。
+        // 保留原始 RAT:N/A；信号的制式证据不能替代 SDK 注册状态。
+        m.lteFromQeng = l.fmt == FMT_SEAS && f.lteSource == "QENG" &&
+                        (f.state == "roamlink_starting" || f.state == "roamlink_active");
         assignView(m.oper, f.oper);
         const std::string_view explicitCell = f.cell;
         if (!explicitCell.empty() && usableCell(explicitCell)) {
@@ -2185,20 +2198,30 @@ template <typename Lines> static std::vector<MetricRow> buildMetricsImpl(const L
                 m.snr10 = snr10;
         } else if (parseLong(firstOf(f.snrUpper, f.snrLower), number, true) && number >= -32768 && number <= 32767)
             m.snr10 = (int)number;
-        if (parseLong(firstOf(f.rssiUpper, f.rssiLower), number, true) && number >= INT_MIN && number < 0)
+        int sinr10 = 0;
+        if (l.fmt == FMT_SD && f.ch == "ROAMLINK" && f.rat == "LTE" && parseImxSnr10(f.sinr, sinr10) &&
+            sinr10 >= -200 && sinr10 <= 300)
+            m.sinr10 = static_cast<std::int16_t>(sinr10);
+        if (m.lteFromQeng && parseLong(f.sinrRaw, number, true) && number >= -20 && number <= 250)
+            m.sinrRaw = static_cast<std::int16_t>(number);
+        std::string_view rssi = firstOf(f.rssiUpper, f.rssiLower);
+        if (rssi.size() >= 3 && rssi.substr(rssi.size() - 3) == "dBm")
+            rssi.remove_suffix(3);
+        if (parseLong(rssi, number, true) && number >= INT_MIN && number < 0)
             m.rssiVal = (int)number;
 
         // 1.31.15 等旧固件的普通心跳不带完整 LTE 四元组，但紧邻的 QENG 已提供；
         // 只有心跳字段缺失时才继承，绝不覆盖新版固件的明确值。
         const bool adjacentQeng =
             currentCell.signalT > 0 && m.t >= currentCell.signalT && m.t - currentCell.signalT <= 2;
-        if (adjacentQeng && m.rsrp >= 0 && currentCell.rsrp < 0)
+        if (adjacentQeng && f.rsrpUpper.empty() && f.rsrpLower.empty() && m.rsrp >= 0 && currentCell.rsrp < 0)
             m.rsrp = currentCell.rsrp;
-        if (adjacentQeng && m.rsrq >= 0 && currentCell.rsrq < 0)
+        if (adjacentQeng && f.rsrqUpper.empty() && f.rsrqLower.empty() && m.rsrq >= 0 && currentCell.rsrq < 0)
             m.rsrq = currentCell.rsrq;
-        if (adjacentQeng && m.rssiVal >= 0 && currentCell.rssi < 0)
+        if (adjacentQeng && f.rssiUpper.empty() && f.rssiLower.empty() && m.rssiVal >= 0 && currentCell.rssi < 0)
             m.rssiVal = currentCell.rssi;
-        if (adjacentQeng && m.snr10 == 100000 && currentCell.snr10 != 100000)
+        if (adjacentQeng && f.snrUpper.empty() && f.snrLower.empty() && f.sinr.empty() && !m.lteFromQeng &&
+            m.snr10 == 100000 && currentCell.snr10 != 100000)
             m.snr10 = currentCell.snr10;
         if (parseLong(f.srv, number, true) && number >= 0 && number <= 2)
             m.srvVal = (int)number;
@@ -2581,7 +2604,7 @@ static CellAnalysis analyzeCellsImpl(const Lines& lines, const std::vector<Metri
         }
 
         summary.rssi.add(metric.rssiVal);
-        const bool lteReference = usesLteEngineeringReference(metric.rat);
+        const bool lteReference = usesLteEngineeringReference(metric);
         if (lteReference && metric.csqVal >= 0) {
             accumulator.csqSum += metric.csqVal;
             summary.csqSamples++;
@@ -2906,6 +2929,10 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
         evRkSelectionFailed, evRkSelectionVerified, evRkEg912Cycle;
     std::vector<const LogLine*> evTrafficSkipped;
     std::vector<const LogLine*> evNetInterfaceNone, evNetTxWithoutRx;
+    // rtms_sdk 015c62c: these notices describe identity acquisition, not
+    // registration or business connectivity. Keep each field's evidence apart.
+    std::array<std::vector<const LogLine*>, 4> evIdentityExhausted;
+    std::array<std::vector<const LogLine*>, 2> evIdentityFilled;
     std::map<std::string, size_t> appStopReasons, unsolicitedReasons;
     std::set<std::string> historicalCpInventories;
     std::map<std::uint16_t, std::pair<long long, long long>> sourceBounds;
@@ -2926,6 +2953,24 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
         const bool rkSource = sourcePlatformAt(rkSourcePlatforms, l) == PLAT_RK3506J;
         if (modemTrafficSkipped(l))
             evTrafficSkipped.push_back(&l);
+        if (l.fmt == FMT_SD && l.tagText() == "SIM") {
+            static const char* exhausted[] = {
+                "SIM initialization failed after 5 attempts; waiting for a new SIM session",
+                "IMEI query failed after 5 attempts; waiting for a new SIM session",
+                "ICCID query failed after 5 attempts; waiting for a new SIM session",
+                "IMSI query failed after 5 attempts; waiting for a new SIM session"};
+            for (size_t i = 0; i < evIdentityExhausted.size(); ++i)
+                if (l.msg == exhausted[i])
+                    evIdentityExhausted[i].push_back(&l);
+            if (l.msg == "ICCID failed after 5 attempts; waiting for SIM reinitialization")
+                evIdentityExhausted[2].push_back(&l);
+            if (l.msg == "IMSI failed after 5 attempts; waiting for SIM reinitialization")
+                evIdentityExhausted[3].push_back(&l);
+            if (l.msg == "ICCID cached" || l.msg == "status filled missing ICCID via AT")
+                evIdentityFilled[0].push_back(&l);
+            if (l.msg == "IMSI cached" || l.msg == "status filled missing IMSI via AT")
+                evIdentityFilled[1].push_back(&l);
+        }
         if (isProgramStartBanner(l.msg))
             evProgramStart.push_back(&l);
         if (isCpCrashEvidence(l.msg))
@@ -3902,6 +3947,39 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
         "【源码直证】SIM 客户端未初始化或 MCM 查询返回错误；此时没有可靠卡状态，不能推断未插卡或账户异常。",
         "检查 SIM 客户端初始化及 SDK 返回码，再获取有效卡状态。");
 
+    auto addIdentityFinding = [&](const std::vector<const LogLine*>& ev, int severity,
+                                  const char* title, const char* detail, const char* advice) {
+        if (ev.empty())
+            return;
+        Finding f;
+        f.severity = severity;
+        f.title = title;
+        f.detail = std::string(detail) + " 相关日志 " + std::to_string(ev.size()) +
+                   " 条；日志条数不等于查询次数或 SIM 会话数。";
+        f.advice = advice;
+        for (size_t i = 0; i < ev.size() && i < 3; ++i)
+            f.ev.push_back(mkEv(*ev[i]));
+        fs.push_back(std::move(f));
+    };
+    addIdentityFinding(evIdentityExhausted[0], 1, "SIM 服务初始化重试耗尽",
+        "【源码直证】SIM 服务初始化累计尝试 5 次仍失败，等待新的 SIM 会话后重试；不能据此认定未插卡。",
+        "检查 SIM SDK 服务、初始化返回码和前序卡状态；保留新的 SIM 会话及后续重试日志。");
+    addIdentityFinding(evIdentityExhausted[1], 1, "IMEI 读取重试耗尽",
+        "【源码直证】IMEI 查询累计尝试 5 次仍未取得有效的 15 位数字；不等同于 SIM 或数据业务故障。",
+        "检查 AT 通道、IMEI 原始应答和格式；结合心跳与业务探测确认实际联网状态。");
+    addIdentityFinding(evIdentityExhausted[2], 1, "ICCID 读取重试耗尽",
+        "【源码直证】ICCID 查询累计尝试 5 次仍未取得有效的 19–20 位数字，等待 SIM 会话重新初始化；不能据此认定未插卡或欠费。",
+        "核对卡 READY 状态、SDK 或 AT 原始响应和 ICCID 长度；检查 APN 匹配及状态接口是否随后补齐。");
+    addIdentityFinding(evIdentityExhausted[3], 1, "IMSI 读取重试耗尽",
+        "【源码直证】IMSI 查询累计尝试 5 次仍未取得有效的 6–15 位数字，等待 SIM 会话重新初始化；不能据此认定未插卡或欠费。",
+        "核对卡 READY 状态、SDK 或 AT 原始响应和 IMSI 长度；账户状态应另查注册拒绝原码或运营商记录。");
+    addIdentityFinding(evIdentityFilled[0], 0, "ICCID 信息已补齐",
+        "【源码直证】此前缺失的 ICCID 已取得有效值并缓存；这不是业务联网或注册恢复的证明。",
+        "结合同一 SIM 会话的 APN、注册状态和连通性结果确认后续行为。");
+    addIdentityFinding(evIdentityFilled[1], 0, "IMSI 信息已补齐",
+        "【源码直证】此前缺失的 IMSI 已取得有效值并缓存；这不是业务联网或注册恢复的证明。",
+        "结合同一 SIM 会话的 APN、注册状态和连通性结果确认后续行为。");
+
     // ---- 3. 模组 CP 崩溃 ----
     /* 数据服务未就绪的**独立结论**(不依附于断网事件)。
      * 【实证】真代码模拟 datacall_init_fail 场景:进程从启动就卡在 data_call_init 重试,
@@ -4232,7 +4310,7 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
                 const auto& m = *it;
                 if (!metsTimeSorted && (m.t < lo || m.t > hi))
                     continue;
-                const bool lteReference = usesLteEngineeringReference(m.rat);
+                const bool lteReference = usesLteEngineeringReference(m);
                 if (lteReference && m.csqVal >= 0 && m.csqVal < minCsq) {
                     minCsq = m.csqVal;
                     mWeak = &m;
@@ -4572,7 +4650,7 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
         int n = 0, worst = 9999;
         const MetricRow* mWorst = nullptr;
         for (const auto& m : mets) {
-            if (usesLteEngineeringReference(m.rat) && m.rsrp < 0) {
+            if (usesLteEngineeringReference(m) && m.rsrp < 0) {
                 sum += m.rsrp;
                 n++;
                 if (m.rsrp < worst) {
@@ -4612,7 +4690,7 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
         int n = 0, nonPositive = 0, worst = 100000;
         const MetricRow* mWorst = nullptr;
         for (const auto& m : mets) {
-            if (!usesLteEngineeringReference(m.rat) || m.snr10 == 100000)
+            if (!usesLteEngineeringReference(m) || m.snr10 == 100000)
                 continue;
             sum += m.snr10;
             n++;

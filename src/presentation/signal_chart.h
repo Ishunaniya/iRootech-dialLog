@@ -8,7 +8,7 @@
 
 namespace dl {
 struct SignalChartSeries {
-    ChartSeries csq, rsrp, rsrq, snr10, rssi;
+    ChartSeries csq, rsrp, rsrq, snr10, rssi, sinr10;
 };
 
 // Both the screen and the report consume the current metric view. Unknown CSQ
@@ -16,7 +16,7 @@ struct SignalChartSeries {
 inline SignalChartSeries reportedSignalSeries(const MetricView& metrics) {
     SignalChartSeries result;
     for (const auto* row : metrics) {
-        if (usesLteEngineeringReference(row->rat)) {
+        if (usesLteEngineeringReference(*row)) {
             if (row->csqVal >= 0 && row->csqVal <= 31)
                 result.csq.emplace_back(row->t, row->csqVal);
             if (row->rsrp < 0)
@@ -25,11 +25,13 @@ inline SignalChartSeries reportedSignalSeries(const MetricView& metrics) {
                 result.rsrq.emplace_back(row->t, row->rsrq);
             if (row->snr10 != 100000)
                 result.snr10.emplace_back(row->t, row->snr10);
+            if (row->sinr10 != INT16_MIN)
+                result.sinr10.emplace_back(row->t, row->sinr10);
         }
         if (row->rssiVal < 0)
             result.rssi.emplace_back(row->t, row->rssiVal);
     }
-    for (auto* series : {&result.csq, &result.rsrp, &result.rsrq, &result.snr10, &result.rssi})
+    for (auto* series : {&result.csq, &result.rsrp, &result.rsrq, &result.snr10, &result.rssi, &result.sinr10})
         sortChartSeriesByTime(*series);
     return result;
 }

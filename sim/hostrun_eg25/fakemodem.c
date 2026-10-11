@@ -77,12 +77,17 @@ static void* modem_thread(void* arg) {
                      envs("SIM_APN", "internet"));
         else if (strstr(low, "cops"))
             snprintf(out, sizeof out, "\r\n+COPS: 0,2,\"%s\",7\r\n\r\nOK\r\n", envs("SIM_PLMN", "46000"));
+        else if (strstr(low, "qeng") && atoi(envs("SIM_QENG_DROP", "0")))
+            continue;
+        else if (strstr(low, "qeng") && atoi(envs("SIM_QENG_ERROR", "0")))
+            snprintf(out, sizeof out, "\r\nERROR\r\n");
         else if (strstr(low, "qeng"))
             snprintf(out, sizeof out,
                      "\r\n+QENG: "
-                     "\"servingcell\",\"NOCONN\",\"LTE\",\"FDD\",460,00,D17C148,496,1850,3,5,5,272D,%s,-6,-75,23,"
+                     "\"servingcell\",\"NOCONN\",\"LTE\",\"FDD\",460,00,D17C148,496,1850,3,5,5,272D,%s,%s,%s,%s,"
                      "18\r\n\r\nOK\r\n",
-                     envs("SIM_RSRP", "-101"));
+                     envs("SIM_RSRP", "-101"), envs("SIM_QENG_RSRQ", "-6"),
+                     envs("SIM_QENG_RSSI", "-75"), envs("SIM_QENG_SINR", "23"));
         else if (strstr(low, "cfun?"))
             snprintf(out, sizeof out, "\r\n+CFUN: %s\r\n\r\nOK\r\n", envs("SIM_CFUN", "1"));
         else if (strstr(low, "qgmr") || strstr(low, "ati") || strstr(low, "cgmr"))

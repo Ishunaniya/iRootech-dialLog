@@ -42,7 +42,7 @@ void validateSession(const WorkspaceSession& s) {
         s.trendStart > s.trendEnd || s.trendStep < 1 || s.trendStep > 366LL * 86400 || s.page < 0 || s.page > 9 ||
         s.workPage < 0 || s.workPage > 4 || s.comparison.metric < 0 || s.comparison.metric > 4 ||
         (s.comparison.viewActive && s.comparison.viewStart > s.comparison.viewEnd) || s.deny < -1 || s.deny > 65535 ||
-        s.columns >= (1u << 22) || !(s.columns & 1))
+        s.columns > kAllMetricColumns || !(s.columns & 1))
         throw std::invalid_argument("Invalid session settings");
 }
 
@@ -165,7 +165,7 @@ WorkspaceSession decodeSession(const std::string& bytes) {
 
     const auto page = j.at("page").num(), work = j.at("work_page").num(), columns = j.at("columns").num(),
                metric = j.at("metric").num();
-    if (page < 0 || page > 9 || work < 0 || work > 4 || columns < 0 || columns >= (1LL << 22) || metric < 0 ||
+    if (page < 0 || page > 9 || work < 0 || work > 4 || columns < 0 || columns > kAllMetricColumns || metric < 0 ||
         metric > 4)
         throw std::invalid_argument("Invalid session selectors");
     s.page = int(page);

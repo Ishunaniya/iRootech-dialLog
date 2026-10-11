@@ -113,6 +113,7 @@ int ql_sim_get_card_info(QL_SIM_SLOT_E, ql_sim_card_info_t* p_info) {
     *p_info = ql_sim_card_info_t{};  // 真类型,尺寸由编译器算
     if (envi("SIM_CARD_ABSENT", 0))
         return -1;                                        // 模拟拔卡 → 真代码自己决定怎么办
+    p_info->state = QL_SIM_CARD_STATE_PRESENT;
     p_info->app_3gpp.app_state = QL_SIM_APP_STATE_READY;  // 卡在位且就绪
     return 0;
 }
@@ -293,7 +294,7 @@ int ql_sim_switch_slot(QL_SIM_SLOT_E log_slot, QL_SIM_PHY_SLOT_E phy_slot) {
     const char* f = getenv("SIM_SLOT_SWITCH_FAIL");
     if (f && atoi(f))
         return -1;  // 切卡失败 → 真代码自己决定怎么办
-    setenv("SIM_ACTIVE_PHY", (int)phy_slot == 2 ? "2" : "1", 1);
+    setenv("SIM_ACTIVE_PHY", phy_slot == QL_SIM_PHY_SLOT_2 ? "2" : "1", 1);
     return 0;
 }
 
@@ -303,8 +304,8 @@ int ql_sim_get_active_slots(ql_sim_active_slots_t* p) {
     *p = ql_sim_active_slots_t{};  // 真类型,尺寸由编译器算
     const char* v = getenv("SIM_ACTIVE_PHY");
     int phy = v ? atoi(v) : 1;
-    /* 首个逻辑槽映射到当前物理槽;字段名以 AG35 SDK 头为准 */
-    memcpy(p, &phy, sizeof(int));
+    p->active_slots_len = 1;
+    p->active_slots[0] = phy == 2 ? QL_SIM_PHY_SLOT_2 : QL_SIM_PHY_SLOT_1;
     return 0;
 }
 

@@ -4,7 +4,27 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <unistd.h>
+#include "dial.h"
+#include "nw.h"
 extern int artery_product_main(int argc, char** argv);
+extern void* __real_dial_task(void* arg);
+extern volatile sig_atomic_t g_dial_shutdown_requested;
+
+/* 专用心跳场景替换拨号线程的状态推进，仍执行未经修改的产品 main。
+ * 默认场景继续执行真实 dial_task；本模式不证明 Roamlink 拨号/许可流程。 */
+void* __wrap_dial_task(void* arg) {
+    if (!getenv("SIM_HEARTBEAT_ROAMLINK"))
+        return __real_dial_task(arg);
+    dial_mng_t* m = arg;
+    if (getenv("SIM_HEARTBEAT_MCM_READY")) {
+        nw_client_handle_type handle;
+        nw_client_init(&handle);
+    }
+    m->dial_st = dial_stat_roamlink_active;
+    while (!g_dial_shutdown_requested)
+        sleep(1);
+    return NULL;
+}
 
 static void* run_product_main(void* unused) {
     (void)unused;

@@ -4,6 +4,7 @@
 #include "log_parser.h"
 #include "log_analysis.h"
 #include "log_time.h"
+#include "tablemodel.h"
 #include <climits>
 #include <cstdio>
 #include <fstream>
@@ -23,6 +24,77 @@ static void save(const char* name, const std::string& text) {
 }
 
 int main() {
+    {
+        const std::string eg = "[2026-10-11 22:00:00] [HEARTBEAT] CH:ROAMLINK | SIM:N/A | "
+                               "SRV:N/A RAT:LTE DENY:N/A CELL_STATE:NOCONN | "
+                               "RSRP:-95dBm RSRQ:-10dB SINR:11dB RSSI:-65dBm | CSQ:18 | RX_PKT:100";
+        const std::string artery = "2026-10-11 22:00:30.000 [INFO] main (main.c:489) - [HEARTBEAT] "
+                                  "state=roamlink_active csq=18 SRV:N/A RAT:N/A DENY:N/A "
+                                  "RSRP:-101 RSRQ:-6 SNR:N/A RSSI:-75 SINR_RAW:210 LTE_SRC:QENG tcp_fail=0 rl_fail=0";
+        std::vector<LogLine> lines;
+        std::vector<std::string> sessions;
+        parseLines({eg, artery}, lines, sessions);
+        const auto metrics = buildMetrics(lines);
+        ok(metrics.size() == 2 && metrics[0].sinr10 == 110 && metrics[0].snr10 == 100000 &&
+               metrics[0].rssiVal == -65 && metrics[0].rsrp == -95 && metrics[0].rsrq == -10 &&
+               metrics[0].srvVal == -1 && metrics[0].denyVal == -1,
+           "EG25 dB SINR and dBm RSSI retain exact units without inventing SDK SNR/registration");
+        ok(metrics.size() == 2 && metrics[1].lteFromQeng && metrics[1].rat == "N/A" &&
+               metrics[1].sinrRaw == 210 && metrics[1].sinr10 == INT16_MIN && metrics[1].snr10 == 100000,
+           "artery QENG raw SINR keeps firmware encoding and original RAT:N/A");
+        if (metrics.size() == 2) {
+            const auto series = reportedSignalSeries({&metrics[0], &metrics[1]});
+            ok(series.rsrp.size() == 2 && series.rsrq.size() == 2 && series.sinr10.size() == 1 &&
+                   series.sinr10[0].second == 110 && series.snr10.empty() && series.rssi.size() == 2,
+               "QENG LTE evidence enables valid RSRP/RSRQ charts; SINR_RAW never becomes dB");
+            ok(metricCellText(metrics[0], 22) == "11.0" && metricCellText(metrics[0], 24) == "QENG" &&
+                   metricCsvCellText(metrics[1], 23) == "210" && metricCellText(metrics[1], 24) == "QENG",
+               "new table/CSV columns expose known dB SINR, raw SINR and signal source separately");
+        }
+        const std::vector<std::pair<std::string, int>> sinrCases{
+            {"-20dB", -200}, {"30dB", 300}, {"0dB", 0}, {"+11dB", 110},
+            {"11", INT16_MIN}, {"N/A", INT16_MIN}, {"31dB", INT16_MIN}, {"-21dB", INT16_MIN},
+            {"11dBm", INT16_MIN}, {"11dBjunk", INT16_MIN}, {"9223372036854775807dB", INT16_MIN}};
+        for (const auto& entry : sinrCases) {
+            std::string row = eg;
+            row.replace(row.find("11dB"), 4, entry.first);
+            parseLines({row}, lines, sessions);
+            const auto values = buildMetrics(lines);
+            ok(values.size() == 1 && values[0].sinr10 == entry.second && values[0].snr10 == 100000,
+               ("SINR unit/range boundary " + entry.first).c_str());
+        }
+        for (const std::string raw : {"-20", "250", "N/A", "251", "-21", "210dB", "210junk"}) {
+            std::string row = artery;
+            row.replace(row.find("210"), 3, raw);
+            parseLines({row}, lines, sessions);
+            const auto values = buildMetrics(lines);
+            const int expected = raw == "-20" ? -20 : raw == "250" ? 250 : INT16_MIN;
+            ok(values.size() == 1 && values[0].sinrRaw == expected && values[0].sinr10 == INT16_MIN,
+               ("SINR_RAW strict integer/range " + raw).c_str());
+        }
+        std::string invalid = artery;
+        invalid.replace(invalid.find("LTE_SRC:QENG"), 12, "LTE_SRC:OTHER");
+        parseLines({invalid}, lines, sessions);
+        auto values = buildMetrics(lines);
+        ok(values.size() == 1 && !values[0].lteFromQeng && values[0].sinrRaw == INT16_MIN &&
+               reportedSignalSeries({&values[0]}).rsrp.empty(), "unknown signal source does not imply LTE");
+        invalid = artery;
+        invalid.replace(invalid.find("RAT:N/A"), 7, "RAT:NR");
+        parseLines({invalid}, lines, sessions);
+        values = buildMetrics(lines);
+        ok(values.size() == 1 && reportedSignalSeries({&values[0]}).rsrp.empty(),
+           "explicit non-LTE RAT remains excluded even with a QENG source marker");
+        const std::string qeng = "[2026-10-11 21:59:59] [CELL] Init: +QENG: "
+                                 "\"servingcell\",\"NOCONN\",\"LTE\",\"FDD\",460,00,D17C148,496,1850,3,5,5,272D,-101,-6,-75,23,18";
+        parseLines({qeng, "[2026-10-11 22:00:00] [HEARTBEAT] CH:ROAMLINK | RAT:LTE | "
+                          "RSRP:N/A RSRQ:N/A SNR:N/A SINR:N/A RSSI:N/A | SIM:N/A | CSQ:99"}, lines, sessions);
+        values = buildMetrics(lines);
+        ok(values.size() == 1 && values[0].rsrp == 1 && values[0].rsrq == 1 && values[0].rssiVal == 1 &&
+               values[0].snr10 == 100000 && values[0].sinr10 == INT16_MIN,
+           "explicit N/A heartbeat cannot inherit stale adjacent QENG signal");
+        parseLines({eg, artery}, lines, sessions);
+        ok(collectOutages(lines).empty(), "SIM:N/A and QENG fallback alone never fabricate outages");
+    }
     MetricRow a, b, c, d;
     a.t = 30;
     a.csqVal = 99;

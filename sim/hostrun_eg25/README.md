@@ -45,3 +45,15 @@ make && ./run_scenario.sh      # → ../../samples/sim/hostrun_eg25/*.log
 ## 边界
 
 同前两份:能抓"我读错源码",**抓不到"真设备超出源码字面"**。真机日志不可替代。
+
+跟进 `015c62c` 后，构建使用本目录的 `fakeinc/`、`logging/logger_sd.c`
+和完整 cJSON，不再加入上游 `eg25/json_old`。SIM SDK 桩填入有效 ICCID/IMSI，
+错误可由 `SIM_ICCID_RET`、`SIM_IMSI_RET` 注入。驱动提供真实 `main.c` 的退出标志。
+本驱动未编入 nanomsg 请求处理器，状态接口触发的 AT 补查日志由合成回归覆盖，
+不把拨号线程模拟当作 cellular 请求补查的执行验证。
+
+## 2026-10-11 心跳补充验证
+
+`bash ./run_heartbeat.sh` 执行真实 AT 取值、LTE 解析和心跳格式器，生成有效
+SINR、AT ERROR 和 AT 超时三个场景。它不执行完整 Roamlink 拨号/许可流程。
+SINR 使用 `SIM_QENG_SINR` 注入，ERROR/超时分别用 `SIM_QENG_ERROR` / `SIM_QENG_DROP`。

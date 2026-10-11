@@ -2513,5 +2513,100 @@
     "id": "diag_0502",
     "zh": "当前区间汇总",
     "en": "Selected-range summary"
+  },
+  {
+    "id": "rtms_identity_00",
+    "zh": "SIM 服务初始化重试耗尽",
+    "en": "SIM service initialization attempts exhausted"
+  },
+  {
+    "id": "rtms_identity_01",
+    "zh": "IMEI 读取重试耗尽",
+    "en": "IMEI query attempts exhausted"
+  },
+  {
+    "id": "rtms_identity_02",
+    "zh": "ICCID 读取重试耗尽",
+    "en": "ICCID query attempts exhausted"
+  },
+  {
+    "id": "rtms_identity_03",
+    "zh": "IMSI 读取重试耗尽",
+    "en": "IMSI query attempts exhausted"
+  },
+  {
+    "id": "rtms_identity_04",
+    "zh": "ICCID 信息已补齐",
+    "en": "ICCID information filled"
+  },
+  {
+    "id": "rtms_identity_05",
+    "zh": "IMSI 信息已补齐",
+    "en": "IMSI information filled"
+  },
+  {
+    "id": "rtms_identity_06",
+    "zh": "【源码直证】SIM 服务初始化累计尝试 5 次仍失败，等待新的 SIM 会话后重试；不能据此认定未插卡。",
+    "en": "[Source evidence] SIM service initialization failed after five attempts and awaits a new SIM session. This does not establish that the card is absent."
+  },
+  {
+    "id": "rtms_identity_07",
+    "zh": "检查 SIM SDK 服务、初始化返回码和前序卡状态；保留新的 SIM 会话及后续重试日志。",
+    "en": "Check the SIM SDK service, initialization return codes and preceding card states. Retain the new SIM session and subsequent retry logs."
+  },
+  {
+    "id": "rtms_identity_08",
+    "zh": "【源码直证】IMEI 查询累计尝试 5 次仍未取得有效的 15 位数字；不等同于 SIM 或数据业务故障。",
+    "en": "[Source evidence] Five IMEI queries did not yield a valid 15-digit value. This does not establish a SIM or data service failure."
+  },
+  {
+    "id": "rtms_identity_09",
+    "zh": "检查 AT 通道、IMEI 原始应答和格式；结合心跳与业务探测确认实际联网状态。",
+    "en": "Check the AT channel and raw IMEI response and format. Use heartbeats and service probes to establish connectivity."
+  },
+  {
+    "id": "rtms_identity_10",
+    "zh": "【源码直证】ICCID 查询累计尝试 5 次仍未取得有效的 19–20 位数字，等待 SIM 会话重新初始化；不能据此认定未插卡或欠费。",
+    "en": "[Source evidence] Five ICCID queries did not yield a valid 19-20-digit value and await SIM session reinitialization. This does not establish an absent card or unpaid account."
+  },
+  {
+    "id": "rtms_identity_11",
+    "zh": "核对卡 READY 状态、SDK 或 AT 原始响应和 ICCID 长度；检查 APN 匹配及状态接口是否随后补齐。",
+    "en": "Check card READY status, raw SDK or AT responses and ICCID length. Check APN matching and whether the status interface later fills the field."
+  },
+  {
+    "id": "rtms_identity_12",
+    "zh": "【源码直证】IMSI 查询累计尝试 5 次仍未取得有效的 6–15 位数字，等待 SIM 会话重新初始化；不能据此认定未插卡或欠费。",
+    "en": "[Source evidence] Five IMSI queries did not yield a valid 6-15-digit value and await SIM session reinitialization. This does not establish an absent card or unpaid account."
+  },
+  {
+    "id": "rtms_identity_13",
+    "zh": "核对卡 READY 状态、SDK 或 AT 原始响应和 IMSI 长度；账户状态应另查注册拒绝原码或运营商记录。",
+    "en": "Check card READY status, raw SDK or AT responses and IMSI length. Establish account status separately from registration rejection codes or carrier records."
+  },
+  {
+    "id": "rtms_identity_14",
+    "zh": "【源码直证】此前缺失的 ICCID 已取得有效值并缓存；这不是业务联网或注册恢复的证明。",
+    "en": "[Source evidence] The previously missing ICCID has been obtained and cached as a valid value. This does not establish service connectivity or registration recovery."
+  },
+  {
+    "id": "rtms_identity_15",
+    "zh": "【源码直证】此前缺失的 IMSI 已取得有效值并缓存；这不是业务联网或注册恢复的证明。",
+    "en": "[Source evidence] The previously missing IMSI has been obtained and cached as a valid value. This does not establish service connectivity or registration recovery."
+  },
+  {
+    "id": "rtms_identity_16",
+    "zh": "结合同一 SIM 会话的 APN、注册状态和连通性结果确认后续行为。",
+    "en": "Check subsequent behavior using APN, registration and connectivity results from the same SIM session."
+  },
+  {
+    "id": "rtms_identity_17",
+    "zh": " 相关日志 ",
+    "en": " Related log lines: "
+  },
+  {
+    "id": "rtms_identity_18",
+    "zh": " 条；日志条数不等于查询次数或 SIM 会话数。",
+    "en": ". Log line counts are not query or SIM session counts."
   }
 ]

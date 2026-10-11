@@ -9,7 +9,7 @@
 /media/sdcard not exists 
 /media/sdcard not exists 
  /media/sdcard does not exist or free space < 1GB
-2026-08-18 22:30:21.443 [INFO] [0martery_product_main (main.c:189) - DIAL Version: 1.29.16
+2026-10-11 22:02:38.296 [INFO] [0martery_product_main (main.c:270) - DIAL Version: dial_eg25_1.29.18
 
 >> Read response urc, len = 6, content : 
 OK
@@ -22,1238 +22,325 @@ EG25GGBR07A08M2G_OCPU_30.200.30.200
 
 OK
 
-2026-08-18 22:30:21.449 [INFO] [0mroamlink_read_policy (roamlink.c:312) - roamlink: /usrdata/network.ini not found, use default policy 4
-2026-08-18 22:30:21.466 [INFO] [0mroamlink_is_master_running (roamlink.c:391) - roamlink: RBMaster process not found in /proc
-2026-08-18 22:30:21.466 [ERROR] [0mroamlink_probe (roamlink.c:68) - roamlink: RBMaster not found at /usrdata/roamlink/RBMaster -> NO_PACKAGE
-2026-08-18 22:30:21.470 [INFO] [0mprint_init_info (main.c:142) - [INIT] policy=4
->> Read response urc, len = 25, content : 
-867929069681908
-
-OK
-
-2026-08-18 22:30:21.471 [INFO] [0mprint_init_info (main.c:149) - [INIT] IMEI: 867929069681908
->> Read response urc, len = 45, content : 
-EG25GGBR07A08M2G_OCPU_30.200.30.200
-
-OK
-
-2026-08-18 22:30:21.475 [INFO] [0mprint_init_info (main.c:153) - [INIT] FW: EG25GGBR07A08M2G_OCPU_30.200.30.200
+2026-10-11 22:02:38.299 [INFO] [0mroamlink_read_policy (roamlink.c:509) - roamlink: /usrdata/network.ini not found, use default policy 4
+2026-10-11 22:02:38.299 [INFO] [0mroamlink_is_master_running (roamlink.c:588) - roamlink: RBMaster process not found in /proc
+2026-10-11 22:02:38.299 [ERROR] [0mroamlink_probe (roamlink.c:149) - roamlink: RBMaster not found at /usrdata/roamlink/RBMaster -> NO_PACKAGE
+2026-10-11 22:02:38.299 [INFO] [0mprint_init_info (main.c:222) - [INIT] policy=4
+2026-10-11 22:02:38.299 [INFO] [0mprint_init_info (main.c:229) - [INIT] IMEI: 867929069681908
+2026-10-11 22:02:38.300 [INFO] [0mprint_init_info (main.c:233) - [INIT] FW: EG25GGBR07A08M2G_OCPU_30.200.30.200
+2026-10-11 22:02:38.300 [INFO] [0mprint_init_info (main.c:251) - [INIT] COPS: +COPS: 0,2,"46000",7 (mode=0 auto) | CEREG: +CEREG: 0,1
+2026-10-11 22:02:38.300 [INFO] [0mdial_task (dial.c:1008) - state: (start) -> none
+2026-10-11 22:02:38.300 [INFO] [0mdial_task (dial.c:1071) - dial: policy=4, initial channel: physical SIM
+2026-10-11 22:02:38.310 [INFO] [0mdial_task (dial.c:1008) - state: none -> init
+2026-10-11 22:02:38.321 [INFO] [0mdial_task (dial.c:1008) - state: init -> sim_init
+2026-10-11 22:02:38.331 [INFO] [0mdial_task (dial.c:1008) - state: sim_init -> sim_check
+2026-10-11 22:02:38.342 [INFO] [0mdial_task (dial.c:1008) - state: sim_check -> sim_op
+2026-10-11 22:02:38.342 [INFO] [0msim_op_handler (sim.c:314) - ICCID: 
+2026-10-11 22:02:38.342 [INFO] [0msim_op_handler (sim.c:325) - IMSI: 
+2026-10-11 22:02:38.352 [INFO] [0mdial_task (dial.c:1008) - state: sim_op -> reg_check
+2026-10-11 22:02:38.362 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:02:38.373 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:02:38.384 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:02:38.384 [ERROR] [0mapn_scan_from_json (apn.c:117) - fp is NULL
+2026-10-11 22:02:38.384 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:02:38.384 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:02:38.405 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:02:38.415 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:02:38.605 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:02:38.911 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:04:18.017 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:04:18.017 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
+2026-10-11 22:04:18.018 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
++COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:30:21.481 [INFO] [0mprint_init_info (main.c:171) - [INIT] COPS: +COPS: 0,2,"46000",7 (mode=0 auto) | CEREG: +CEREG: 0,1
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:30:21.530 [INFO] [0mdial_task (dial.c:918) - state: (start) -> none
-2026-08-18 22:30:21.530 [INFO] [0mdial_task (dial.c:981) - dial: policy=4, initial channel: physical SIM
-2026-08-18 22:30:21.541 [INFO] [0mdial_task (dial.c:918) - state: none -> init
-2026-08-18 22:30:21.551 [INFO] [0mdial_task (dial.c:918) - state: init -> sim_init
-2026-08-18 22:30:21.566 [INFO] [0mdial_task (dial.c:918) - state: sim_init -> sim_check
-2026-08-18 22:30:21.578 [INFO] [0mdial_task (dial.c:918) - state: sim_check -> sim_op
-2026-08-18 22:30:21.578 [INFO] [0msim_op_handler (sim.c:210) - ICCID: 
-2026-08-18 22:30:21.578 [INFO] [0msim_op_handler (sim.c:221) - IMSI: 
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:30:21.594 [INFO] [0mdial_task (dial.c:918) - state: sim_op -> reg_check
-2026-08-18 22:30:21.605 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
-2026-08-18 22:30:21.618 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
-2026-08-18 22:30:21.628 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:30:21.628 [ERROR] [0mapn_scan_from_json (apn.c:117) - fp is NULL
-2026-08-18 22:30:21.628 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:30:21.628 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:30:21.649 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
-2026-08-18 22:30:21.660 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
->> Read response urc, len = 22, content : 
-+CPIN: READY
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:32:01.101 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:32:01.268 [INFO] [0mdail_stop_data_call (dial.c:364) - the profile index 1 stop data call success
+2026-10-11 22:04:18.018 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:04:18.028 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:04:18.038 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:04:18.049 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:04:18.060 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:04:18.060 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:04:18.060 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:04:18.081 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:04:18.091 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:04:18.215 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:04:18.517 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:04:18.695 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:04:18.695 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:32:01.272 [INFO] [0mdial_task (dial.c:1290) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
+2026-10-11 22:04:18.696 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:32:01.272 [ERROR] [0mdial_task (dial.c:1295) - dial time out, redial from :reg check
-2026-08-18 22:32:01.282 [INFO] [0mdial_task (dial.c:918) - state: wait_for_connect -> reg_check
-2026-08-18 22:32:01.300 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:32:01.311 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
-2026-08-18 22:32:01.322 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:32:01.323 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:32:01.323 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
-2026-08-18 22:32:01.344 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
-2026-08-18 22:32:01.354 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:32:01.738 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:32:01.968 [INFO] [0mdail_stop_data_call (dial.c:364) - the profile index 1 stop data call success
+2026-10-11 22:04:18.696 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:04:18.706 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:04:18.717 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:04:18.727 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:04:18.738 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:04:18.738 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:04:18.738 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:04:18.759 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:04:18.769 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:04:18.820 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:05:58.123 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:05:58.372 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:05:58.372 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:32:01.969 [INFO] [0mdial_task (dial.c:1290) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
+2026-10-11 22:05:58.372 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:32:01.969 [ERROR] [0mdial_task (dial.c:1295) - dial time out, redial from :reg check
-2026-08-18 22:32:01.980 [INFO] [0mdial_task (dial.c:918) - state: wait_for_connect -> reg_check
-2026-08-18 22:32:01.990 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:33:41.002 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
-2026-08-18 22:33:41.014 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:33:41.014 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:33:41.014 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:33:41.058 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
-2026-08-18 22:33:41.069 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:33:41.369 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:33:41.660 [INFO] [0mdail_stop_data_call (dial.c:364) - the profile index 1 stop data call success
+2026-10-11 22:05:58.372 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:05:58.383 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:05:58.393 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:05:58.404 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:05:58.414 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:05:58.414 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:05:58.414 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:05:58.425 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=start_call csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:05:58.435 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:05:58.445 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:05:58.729 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:07:38.048 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:07:38.065 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:07:38.065 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:33:41.663 [INFO] [0mdial_task (dial.c:1290) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
+2026-10-11 22:07:38.066 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:33:41.663 [ERROR] [0mdial_task (dial.c:1295) - dial time out, redial from :reg check
-2026-08-18 22:33:41.674 [INFO] [0mdial_task (dial.c:918) - state: wait_for_connect -> reg_check
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:33:41.684 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
-2026-08-18 22:33:41.699 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
-2026-08-18 22:33:41.710 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:33:41.710 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:33:41.710 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:33:41.734 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
-2026-08-18 22:33:41.745 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:33:41.998 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:35:21.352 [INFO] [0mdail_stop_data_call (dial.c:364) - the profile index 1 stop data call success
+2026-10-11 22:07:38.066 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:07:38.076 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:07:38.086 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:07:38.097 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:07:38.107 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:07:38.107 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:07:38.107 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:07:38.128 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:07:38.138 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:07:38.300 [INFO] [0martery_product_main (main.c:513) - [HEARTBEAT] OPER:SIMNET 46000 cereg=1 cellid=D17C148 pci=496 tac=272D rsrp=-101dBm rsrq=-6dB ifname=(none) ip=0.0.0.0 rx_packets=0
+2026-10-11 22:07:38.351 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:07:38.654 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:07:38.743 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:07:38.743 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:35:21.352 [INFO] [0mdial_task (dial.c:1290) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
+2026-10-11 22:07:38.744 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:35:21.352 [ERROR] [0mdial_task (dial.c:1295) - dial time out, redial from :reg check
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:35:21.365 [INFO] [0mdial_task (dial.c:918) - state: wait_for_connect -> reg_check
-2026-08-18 22:35:21.376 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
-2026-08-18 22:35:21.387 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
-2026-08-18 22:35:21.398 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:35:21.399 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:35:21.399 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:35:21.429 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
-2026-08-18 22:35:21.439 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
->> Read response urc, len = 104, content : 
-+QENG: "servingcell","NOCONN","LTE","FDD",460,00,D17C148,496,1850,3,5,5,272D,-101,-6,-75,23,18
-
-OK
-
-2026-08-18 22:35:21.536 [INFO] [0martery_product_main (main.c:398) - [HEARTBEAT] OPER:SIMNET 46000 cereg=1 cellid=D17C148 pci=496 tac=272D rsrp=-101dBm rsrq=-6dB ifname=(none) ip=0.0.0.0 rx_packets=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:35:21.640 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:37:01.048 [INFO] [0mdail_stop_data_call (dial.c:364) - the profile index 1 stop data call success
+2026-10-11 22:07:38.744 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:07:38.755 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:07:38.765 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:07:38.775 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:07:38.786 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:07:38.786 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:07:38.786 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:07:38.807 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:07:38.818 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:07:38.957 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:09:18.261 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:09:18.426 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:09:18.426 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:37:01.050 [INFO] [0mdial_task (dial.c:1290) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
+2026-10-11 22:09:18.426 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:37:01.050 [ERROR] [0mdial_task (dial.c:1295) - dial time out, redial from :reg check
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:37:01.061 [INFO] [0mdial_task (dial.c:918) - state: wait_for_connect -> reg_check
-2026-08-18 22:37:01.071 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
-2026-08-18 22:37:01.084 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
-2026-08-18 22:37:01.097 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:37:01.097 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:37:01.097 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:37:01.118 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
-2026-08-18 22:37:01.128 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:37:01.267 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:37:01.737 [INFO] [0mdail_stop_data_call (dial.c:364) - the profile index 1 stop data call success
+2026-10-11 22:09:18.426 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:09:18.437 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:09:18.448 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:09:18.458 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:09:18.469 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:09:18.469 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:09:18.469 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:09:18.490 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:09:18.500 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:09:18.568 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:09:18.871 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:10:58.103 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:10:58.103 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:37:01.738 [INFO] [0mdial_task (dial.c:1290) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
+2026-10-11 22:10:58.104 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:37:01.738 [ERROR] [0mdial_task (dial.c:1295) - dial time out, redial from :reg check
-2026-08-18 22:37:01.748 [INFO] [0mdial_task (dial.c:918) - state: wait_for_connect -> reg_check
-2026-08-18 22:37:01.759 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
-2026-08-18 22:37:01.773 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:37:01.783 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:37:01.783 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:37:01.783 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
-2026-08-18 22:37:01.820 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:37:01.831 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:37:01.883 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:38:41.436 [INFO] [0mdail_stop_data_call (dial.c:364) - the profile index 1 stop data call success
+2026-10-11 22:10:58.104 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:10:58.114 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:10:58.124 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:10:58.135 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:10:58.145 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:10:58.146 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:10:58.146 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:10:58.166 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:10:58.174 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:10:58.176 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:10:58.477 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:10:58.778 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:10:58.778 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:38:41.440 [INFO] [0mdial_task (dial.c:1290) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
+2026-10-11 22:10:58.778 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:38:41.440 [ERROR] [0mdial_task (dial.c:1295) - dial time out, redial from :reg check
-2026-08-18 22:38:41.450 [INFO] [0mdial_task (dial.c:918) - state: wait_for_connect -> reg_check
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:38:41.461 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
-2026-08-18 22:38:41.476 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
-2026-08-18 22:38:41.486 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:38:41.487 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:38:41.487 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
-2026-08-18 22:38:41.508 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:38:41.513 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
-2026-08-18 22:38:41.518 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:40:21.129 [INFO] [0mdail_stop_data_call (dial.c:364) - the profile index 1 stop data call success
+2026-10-11 22:10:58.778 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:10:58.780 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=reg_check csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:10:58.789 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:10:58.799 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:10:58.809 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:10:58.820 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:10:58.820 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:10:58.820 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:10:58.841 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:10:58.851 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:12:38.082 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:12:38.336 [INFO] [0martery_product_main (main.c:513) - [HEARTBEAT] OPER:SIMNET 46000 cereg=1 cellid=D17C148 pci=496 tac=272D rsrp=-101dBm rsrq=-6dB ifname=(none) ip=0.0.0.0 rx_packets=0
+2026-10-11 22:12:38.386 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:12:38.455 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:12:38.455 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:40:21.137 [INFO] [0mdial_task (dial.c:1290) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
+2026-10-11 22:12:38.455 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:40:21.137 [ERROR] [0mdial_task (dial.c:1295) - dial time out, redial from :reg check
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:40:21.147 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=reg_check csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
-2026-08-18 22:40:21.148 [INFO] [0mdial_task (dial.c:918) - state: wait_for_connect -> reg_check
-2026-08-18 22:40:21.161 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
-2026-08-18 22:40:21.174 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
-2026-08-18 22:40:21.185 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:40:21.185 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:40:21.185 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:40:21.205 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
-2026-08-18 22:40:21.216 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
->> Read response urc, len = 104, content : 
-+QENG: "servingcell","NOCONN","LTE","FDD",460,00,D17C148,496,1850,3,5,5,272D,-101,-6,-75,23,18
-
-OK
-
-2026-08-18 22:40:21.567 [INFO] [0martery_product_main (main.c:398) - [HEARTBEAT] OPER:SIMNET 46000 cereg=1 cellid=D17C148 pci=496 tac=272D rsrp=-101dBm rsrq=-6dB ifname=(none) ip=0.0.0.0 rx_packets=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:40:21.778 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:40:21.832 [INFO] [0mdail_stop_data_call (dial.c:364) - the profile index 1 stop data call success
+2026-10-11 22:12:38.455 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:12:38.466 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:12:38.476 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:12:38.487 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:12:38.497 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:12:38.497 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:12:38.497 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:12:38.518 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:12:38.529 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:12:38.693 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:12:38.996 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:14:18.129 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:14:18.129 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:40:21.837 [INFO] [0mdial_task (dial.c:1290) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
+2026-10-11 22:14:18.129 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:40:21.837 [ERROR] [0mdial_task (dial.c:1295) - dial time out, redial from :reg check
-2026-08-18 22:40:21.847 [INFO] [0mdial_task (dial.c:918) - state: wait_for_connect -> reg_check
-2026-08-18 22:40:21.860 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
-2026-08-18 22:40:21.879 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:40:21.890 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:40:21.890 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:40:21.890 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
-2026-08-18 22:40:21.912 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
-2026-08-18 22:40:21.923 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:42:01.408 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:42:01.545 [INFO] [0mdail_stop_data_call (dial.c:364) - the profile index 1 stop data call success
+2026-10-11 22:14:18.129 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:14:18.140 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:14:18.150 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:14:18.160 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:14:18.171 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:14:18.171 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:14:18.171 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:14:18.191 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:14:18.202 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:14:18.299 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:14:18.604 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:14:18.805 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:14:18.805 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:42:01.548 [INFO] [0mdial_task (dial.c:1290) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
+2026-10-11 22:14:18.806 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:42:01.548 [ERROR] [0mdial_task (dial.c:1295) - dial time out, redial from :reg check
-2026-08-18 22:42:01.566 [INFO] [0mdial_task (dial.c:918) - state: wait_for_connect -> reg_check
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:42:01.576 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
-2026-08-18 22:42:01.614 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:42:01.630 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:42:01.630 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:42:01.630 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
-2026-08-18 22:42:01.658 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
-2026-08-18 22:42:01.668 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:43:41.048 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:43:41.272 [INFO] [0mdail_stop_data_call (dial.c:364) - the profile index 1 stop data call success
+2026-10-11 22:14:18.806 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:14:18.817 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:14:18.827 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:14:18.838 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:14:18.848 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:14:18.848 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:14:18.848 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:14:18.869 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:14:18.879 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:14:18.907 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:15:58.226 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:15:58.489 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:15:58.489 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:43:41.274 [INFO] [0mdial_task (dial.c:1290) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
+2026-10-11 22:15:58.490 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:43:41.274 [ERROR] [0mdial_task (dial.c:1295) - dial time out, redial from :reg check
-2026-08-18 22:43:41.285 [INFO] [0mdial_task (dial.c:918) - state: wait_for_connect -> reg_check
-2026-08-18 22:43:41.296 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
-2026-08-18 22:43:41.308 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:43:41.320 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:43:41.320 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:43:41.320 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
-2026-08-18 22:43:41.343 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
-2026-08-18 22:43:41.355 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:43:41.684 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:43:41.962 [INFO] [0mdail_stop_data_call (dial.c:364) - the profile index 1 stop data call success
+2026-10-11 22:15:58.490 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:15:58.500 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:15:58.511 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check
+2026-10-11 22:15:58.521 [INFO] [0mdial_task (dial.c:1008) - state: cereg_check -> precondition_check
+2026-10-11 22:15:58.528 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=pre_start_call csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:15:58.531 [INFO] [0mdial_task (dial.c:1008) - state: precondition_check -> pre_start_call
+2026-10-11 22:15:58.531 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
+2026-10-11 22:15:58.531 [INFO] [0mdial_task (dial.c:1222) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
+2026-10-11 22:15:58.552 [INFO] [0mdial_task (dial.c:1008) - state: pre_start_call -> start_call
+2026-10-11 22:15:58.563 [INFO] [0mdial_task (dial.c:1008) - state: start_call -> wait_for_connect
+2026-10-11 22:15:58.831 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:17:38.136 [INFO] [0martery_product_main (main.c:488) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:17:38.169 [INFO] [0mdail_stop_data_call (dial.c:444) - [SDK] DataCall stop requested | reason=START_CALL_TIMEOUT profile=1
+2026-10-11 22:17:38.169 [INFO] [0mdail_stop_data_call (dial.c:448) - the profile index 1 stop data call success
 >> Read response urc, len = 30, content : 
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:43:41.963 [INFO] [0mdial_task (dial.c:1290) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
+2026-10-11 22:17:38.170 [INFO] [0mdial_task (dial.c:1386) - [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:
 +COPS: 0,2,"46000",7
 
 OK
 
-2026-08-18 22:43:41.966 [ERROR] [0mdial_task (dial.c:1295) - dial time out, redial from :reg check
-2026-08-18 22:43:41.976 [INFO] [0mdial_task (dial.c:918) - state: wait_for_connect -> reg_check
-2026-08-18 22:43:41.987 [INFO] [0mdial_task (dial.c:918) - state: reg_check -> cereg_check
->> Read response urc, len = 21, content : 
-+CEREG: 0,1
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:43:41.998 [INFO] [0mdial_task (dial.c:918) - state: cereg_check -> precondition_check
-2026-08-18 22:45:21.008 [INFO] [0mdial_task (dial.c:918) - state: precondition_check -> pre_start_call
-2026-08-18 22:45:21.008 [INFO] [0mapn_set (apn.c:246) - apn set with profile_idx: 1, apn_name: , username: , password: 
-2026-08-18 22:45:21.008 [INFO] [0mdial_task (dial.c:1126) - [APN] selected: apn="(empty=网络默认)" profile=1 is_oper_select=0 (iccid-match="(none/default)")
-2026-08-18 22:45:21.029 [INFO] [0mdial_task (dial.c:918) - state: pre_start_call -> start_call
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:45:21.049 [INFO] [0mdial_task (dial.c:918) - state: start_call -> wait_for_connect
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
->> Read response urc, len = 20, content : 
-+CSQ: 3,99
-
-OK
-
-2026-08-18 22:45:21.321 [INFO] [0martery_product_main (main.c:371) - [HEARTBEAT] state=wait_for_connect csq=3 SRV:2 RAT:LTE DENY:0 RSRP:-115 RSRQ:-19 SNR:-20 RSSI:-100 tcp_fail=0 rl_fail=0
+2026-10-11 22:17:38.171 [ERROR] [0mdial_task (dial.c:1391) - dial time out, redial from :reg check
+2026-10-11 22:17:38.181 [INFO] [0mdial_task (dial.c:1008) - state: wait_for_connect -> reg_check
+2026-10-11 22:17:38.192 [INFO] [0mdial_task (dial.c:1008) - state: reg_check -> cereg_check

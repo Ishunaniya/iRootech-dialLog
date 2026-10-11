@@ -31,6 +31,7 @@ struct Case {
     std::vector<std::string> expect;  // 结论里**必须**出现的子串
     std::vector<std::string> forbid;  // **不得**出现的子串(假阳性守卫)
     Platform plat = PLAT_UNKNOWN;     // 期望平台(PLAT_UNKNOWN=不检查)
+    bool required = false;
 };
 
 static std::vector<Case> cases() {
@@ -52,6 +53,12 @@ static std::vector<Case> cases() {
          {"CP dump", "从未成功联网", "L3 已触发"},
          PLAT_EC200A},  // 正常设备:零严重结论
         {"samples/sim/hostrun/reg_down.log", {"SDK DENY", "疑似 SIM 账户/订阅异常"}, {"CP dump"}, PLAT_EC200A},
+        {"samples/sim/hostrun/identity_filled.log", {"ICCID 信息已补齐", "IMSI 信息已补齐"},
+         {"读取重试耗尽", "未插入", "疑似 SIM 账户"}, PLAT_EC200A, true},
+        {"samples/sim/hostrun/identity_exhausted.log", {"IMEI 读取重试耗尽", "ICCID 读取重试耗尽", "IMSI 读取重试耗尽"},
+         {"信息已补齐", "未插入", "疑似 SIM 账户"}, PLAT_EC200A, true},
+        {"samples/sim/hostrun/identity_init_failed.log", {"SIM 服务初始化重试耗尽"},
+         {"ICCID 信息已补齐", "IMSI 信息已补齐", "未插入", "疑似 SIM 账户"}, PLAT_EC200A, true},
 
         // ── AG35 双卡(须 AG35=1 重编 driver,否则 slot_mgr 是空 TU、[SLOT] 一条都没有)──
         {"samples/sim/hostrun/ag35_cold_select.log", {}, {"CP dump"}, PLAT_AG35},
@@ -102,6 +109,7 @@ int main() {
         std::ifstream in(c.file, std::ios::binary);
         if (!in) {
             std::printf("── %-52s ⚠ 缺日志(先跑对应 run_scenario.sh)\n", c.file.c_str());
+            if (c.required) ++fail;
             skip++;
             continue;
         }
@@ -140,6 +148,30 @@ int main() {
                 std::printf("   ✗ 假阳性:%s\n", f.c_str());
                 ok = false;
             }
+        if (c.file.find("/identity_") != std::string::npos) {
+            size_t identities = 0;
+            for (const auto& f : fs) {
+                if (f.title.find("重试耗尽") == std::string::npos &&
+                    f.title.find("信息已补齐") == std::string::npos) continue;
+                ++identities;
+                if (f.detail.find("相关日志 1 条") == std::string::npos || f.ev.size() != 1 ||
+                    f.ev[0].lineNo == 0 || f.ev[0].lineNo > raw.size() ||
+                    raw[f.ev[0].lineNo - 1].find(f.ev[0].text) == std::string::npos ||
+                    f.severity != (f.title.find("信息已补齐") != std::string::npos ? 0 : 1)) {
+                    std::printf("   ✗ 身份诊断条数、级别或原文证据不符\n");
+                    ok = false;
+                }
+                if (f.title.find("重试耗尽") != std::string::npos &&
+                    !evidenceHas({f}, "failed after 5 attempts; waiting for a new SIM session")) {
+                    std::printf("   ✗ 耗尽诊断未保留次数 5 和会话等待证据\n");
+                    ok = false;
+                }
+            }
+            if (identities != c.expect.size() || !outs.empty()) {
+                std::printf("   ✗ 身份诊断数量不符或把身份查询算成断网\n");
+                ok = false;
+            }
+        }
         if (c.file.find("eg25_datacall_init_fail.log") != std::string::npos) {
             if (!evidenceHas(fs, "ret=-77")) {
                 std::printf("   ✗ 初始化失败结论未保留 SDK 原始返回值 ret=-77\n");
@@ -183,6 +215,53 @@ int main() {
     };
 
     int metricFail = 0;
+    // 新心跳由真实格式器/真实产品 main 打印；这些必需夹具缺失时直接失败。
+    const struct { const char* file; int kind; } heartbeatCases[] = {
+        {"samples/sim/hostrun_eg25/eg25_roamlink_sinr.log", 1},
+        {"samples/sim/hostrun_eg25/eg25_roamlink_query_failed.log", 0},
+        {"samples/sim/hostrun_eg25/eg25_roamlink_query_timeout.log", 0},
+        {"samples/sim/hostrun_artery/artery_qeng_uninitialized.log", 2},
+        {"samples/sim/hostrun_artery/artery_qeng_invalid_lte.log", 3},
+        {"samples/sim/hostrun_artery/artery_qeng_mcm_failed.log", 3},
+        {"samples/sim/hostrun_artery/artery_roamlink_mcm_valid.log", 4},
+        {"samples/sim/hostrun_artery/artery_qeng_error.log", 0},
+        {"samples/sim/hostrun_artery/artery_qeng_timeout.log", 0},
+    };
+    for (const auto& item : heartbeatCases) {
+        std::ifstream input(item.file);
+        std::vector<std::string> raw;
+        std::string row;
+        while (std::getline(input, row)) raw.push_back(row);
+        std::vector<LogLine> lines;
+        std::vector<std::string> sessions;
+        parseLines(raw, lines, sessions);
+        const auto metrics = buildMetrics(lines);
+        size_t matched = 0;
+        bool valid = !raw.empty();
+        for (const auto& m : metrics) {
+            if (m.ch != "ROAMLINK") continue;
+            const auto& text = raw[m.lineNo - 1];
+            if (text.find("state=") == std::string::npos && text.find("CH:") == std::string::npos) continue;
+            bool exact = false;
+            if (item.kind == 0)
+                exact = m.rsrp == 1 && m.rsrq == 1 && m.rssiVal == 1 && m.snr10 == 100000 &&
+                        m.sinr10 == INT16_MIN && m.sinrRaw == INT16_MIN && !m.lteFromQeng;
+            else if (item.kind == 1)
+                exact = m.rsrp == -101 && m.rsrq == -6 && m.rssiVal == -75 && m.sinr10 == 110 &&
+                        m.snr10 == 100000 && m.srvVal == -1 && text.find("SIM:N/A") != std::string::npos;
+            else if (item.kind == 2 || item.kind == 3)
+                exact = m.rsrp == -101 && m.rsrq == -6 && m.rssiVal == -75 && m.lteFromQeng &&
+                        m.sinrRaw == (item.kind == 2 ? 210 : 23) && m.snr10 == 100000 && m.sinr10 == INT16_MIN;
+            else
+                exact = m.rsrp == -88 && m.rsrq == -10 && m.rssiVal == -65 && m.snr10 == 180 &&
+                        m.sinrRaw == INT16_MIN && m.sinr10 == INT16_MIN && !m.lteFromQeng;
+            ++matched;
+            valid &= exact;
+        }
+        valid &= matched >= 2 && collectOutages(lines).empty();
+        std::printf("── 新心跳 %-48s %s (%zu samples)\n", item.file, valid ? "✓" : "✗", matched);
+        if (!valid) { ++fail; ++metricFail; }
+    }
     for (const auto& x : mex) {
         std::ifstream in(x.file, std::ios::binary);
         if (!in) {

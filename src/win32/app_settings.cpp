@@ -89,7 +89,7 @@ void LoadAppSettings() {
     g_settings.english = ReadDword(key, L"English", 0) == 1;
     g_settings.compactTables = ReadDword(key, L"CompactTables", 0) == 1;
     SetEnglish(g_settings.english);
-    g_settings.metricColumns = ReadDword(key, L"MetricColumns", (1u << 22) - 1) & ((1u << 22) - 1);
+    g_settings.metricColumns = ReadDword(key, L"MetricColumns", kAllMetricColumns) & kAllMetricColumns;
     g_settings.metricColumns |= 1u;  // Timestamp is mandatory.
 
     // 筛选是一次分析的临时范围，跨会话恢复会把新日志静默筛成空页，故不再读取旧值。

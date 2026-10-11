@@ -1,0 +1,8 @@
+[2026-10-11 22:07:08] [ROAMLINK] /usrdata/network.ini not found, use default policy 4
+[2026-10-11 22:07:08] [ROAMLINK] RBMaster not found at /usrdata/roamlink/RBMaster → NO_PACKAGE
+[2026-10-11 22:07:08] [ROAMLINK] probe NO_PACKAGE: RBMaster missing, force SIM
+[2026-10-11 22:07:08] [ROAMLINK] RBMaster process not found in /proc
+[2026-10-11 22:07:28] [HEARTBEAT] CH:ROAMLINK | SIM:N/A | SRV:N/A RAT:N/A DENY:N/A CELL_STATE:N/A | RSRP:N/A RSRQ:N/A SINR:N/A RSSI:N/A | CSQ:18 | Temp:40,35,35 | DownTime:0s | ConsecFail:0 | RX_PKT:0
+[2026-10-11 22:08:28] [HEARTBEAT] CH:ROAMLINK | SIM:N/A | SRV:N/A RAT:N/A DENY:N/A CELL_STATE:N/A | RSRP:N/A RSRQ:N/A SINR:N/A RSSI:N/A | CSQ:18 | Temp:40,35,35 | DownTime:0s | ConsecFail:0 | RX_PKT:0
+[2026-10-11 22:09:28] [HEARTBEAT] CH:ROAMLINK | SIM:N/A | SRV:N/A RAT:N/A DENY:N/A CELL_STATE:N/A | RSRP:N/A RSRQ:N/A SINR:N/A RSSI:N/A | CSQ:18 | Temp:40,35,35 | DownTime:0s | ConsecFail:0 | RX_PKT:0
+[2026-10-11 22:10:28] [HEARTBEAT] CH:ROAMLINK | SIM:N/A | SRV:N/A RAT:N/A DENY:N/A CELL_STATE:N/A | RSRP:N/A RSRQ:N/A SINR:N/A RSSI:N/A | CSQ:18 | Temp:40,35,35 | DownTime:0s | ConsecFail:0 | RX_PKT:0

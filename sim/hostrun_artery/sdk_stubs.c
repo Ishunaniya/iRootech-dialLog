@@ -4,6 +4,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <ql_oe.h>
+#include <mcm_client.h>
+#include <mcm_nw_v01.h>
 
 static int sim_int(const char* name, int fallback) {
     const char* s = getenv(name);
@@ -103,6 +105,50 @@ E_QL_ERROR_CODE_T QL_MCM_NW_GetOperatorName(nw_client_handle_type h_nw, QL_MCM_N
     snprintf(pt_info->mcc, sizeof(pt_info->mcc), "%s", "460");
     snprintf(pt_info->mnc, sizeof(pt_info->mnc), "%s", "00");
     return (E_QL_ERROR_CODE_T)0;
+}
+
+/* e4930fd: 真头的带超时 MCM 接口。只模拟 SDK 响应，不直接生成产品日志。 */
+uint32 mcm_client_execute_command_sync_ex(mcm_client_handle_type hndl, int msg_id,
+                                         void *request, int request_len,
+                                         void *response, int response_len, uint32 timeout) {
+    (void)hndl;
+    if (!request || !response || timeout != 1000 || sim_int("SIM_MCM_QUERY_RET", 0))
+        return 1;
+    if (msg_id == MCM_NW_GET_SIGNAL_STRENGTH_REQ_V01) {
+        mcm_nw_get_signal_strength_resp_msg_v01 *r = response;
+        QL_MCM_NW_SIGNAL_STRENGTH_INFO_T info;
+        if (request_len != sizeof(mcm_nw_get_signal_strength_req_msg_v01) || response_len != sizeof(*r)) return 1;
+        memset(r, 0, sizeof(*r));
+        QL_MCM_NW_GetSignalStrength(hndl, &info);
+        r->lte_sig_info_valid = info.lte_sig_info_valid;
+        r->lte_sig_info.rsrp = info.lte_sig_info.rsrp;
+        r->lte_sig_info.rsrq = info.lte_sig_info.rsrq;
+        r->lte_sig_info.snr = info.lte_sig_info.snr;
+        r->lte_sig_info.rssi = info.lte_sig_info.rssi;
+    } else if (msg_id == MCM_NW_GET_REGISTRATION_STATUS_REQ_V01) {
+        mcm_nw_get_registration_status_resp_msg_v01 *r = response;
+        QL_MCM_NW_REG_STATUS_INFO_T info;
+        if (request_len != sizeof(mcm_nw_get_registration_status_req_msg_v01) || response_len != sizeof(*r)) return 1;
+        memset(r, 0, sizeof(*r));
+        QL_MCM_NW_GetRegStatus(hndl, &info);
+        r->data_registration_valid = !sim_int("SIM_MCM_REG_INVALID", 0);
+        r->data_registration.radio_tech = (mcm_nw_radio_tech_t_v01)info.data_registration.radio_tech;
+        r->data_registration.registration_state = (mcm_nw_service_t_v01)info.data_registration.registration_state;
+        r->data_registration.deny_reason = (mcm_nw_deny_reason_t_v01)info.data_registration.deny_reason;
+    } else if (msg_id == MCM_NW_GET_OPERATOR_NAME_REQ_V01) {
+        mcm_nw_get_operator_name_resp_msg_v01 *r = response;
+        if (request_len != sizeof(mcm_nw_get_operator_name_req_msg_v01) || response_len != sizeof(*r)) return 1;
+        memset(r, 0, sizeof(*r));
+        r->operator_name_valid = 1;
+        snprintf(r->operator_name.short_eons, sizeof(r->operator_name.short_eons), "%s",
+                 getenv("SIM_OPERATOR") ? getenv("SIM_OPERATOR") : "SIMNET");
+        snprintf(r->operator_name.mcc, sizeof(r->operator_name.mcc), "460");
+        snprintf(r->operator_name.mnc, sizeof(r->operator_name.mnc), "00");
+    } else {
+        return 1;
+    }
+    /* MCM_SUCCESS_V01 和 MCM_RESULT_SUCCESS_V01 在 SDK 真头中均为 0。 */
+    return 0;
 }
 
 int QL_MCM_SIM_Client_Deinit(sim_client_handle_type h_sim) {

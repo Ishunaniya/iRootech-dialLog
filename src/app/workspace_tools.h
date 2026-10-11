@@ -1,6 +1,7 @@
 #pragma once
 #include "document_state.h"
 #include "incidentmodel.h"
+#include "columnmodel.h"
 
 namespace dl {
 struct ComparisonSelection {
@@ -19,7 +20,7 @@ struct WorkspaceSession {
     bool rangeActive = false;
     long long start = 0, end = 0;
     int page = 9, workPage = 1;
-    unsigned columns = (1u << 22) - 1;
+    unsigned columns = kAllMetricColumns;
     ComparisonSelection comparison;
     std::string boardScope, boardQuery;
     int boardStatus = -1, boardSort = 0;

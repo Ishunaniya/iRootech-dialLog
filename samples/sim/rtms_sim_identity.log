@@ -1,0 +1,13 @@
+[2026-10-10 23:00:00] [SIM] SIM initialization failed after 5 attempts; waiting for a new SIM session
+[2026-10-10 23:00:00] [SIM] IMEI query failed after 5 attempts; waiting for a new SIM session
+[2026-10-10 23:00:00] [SIM] ICCID query failed after 5 attempts; waiting for a new SIM session
+[2026-10-10 23:00:00] [SIM] IMSI query failed after 5 attempts; waiting for a new SIM session
+[2026-10-10 23:00:00] [SIM] ICCID failed after 5 attempts; waiting for SIM reinitialization
+[2026-10-10 23:00:00] [SIM] IMSI failed after 5 attempts; waiting for SIM reinitialization
+[2026-10-10 23:00:00] [SIM] ICCID cached
+[2026-10-10 23:00:00] [SIM] IMSI cached
+[2026-10-10 23:00:00] [SIM] status filled missing ICCID via AT
+[2026-10-10 23:00:00] [SIM] status filled missing IMSI via AT
+[2026-10-10 23:00:00] [SIM] ICCID query failed after 5 attempts; waiting for a new SIM session
+[2026-10-10 23:00:00] [SIM] ICCID query failed after 5 attempts; waiting for a new SIM session
+[2026-10-10 23:00:00] [SIM] ICCID query failed after 5 attempts; waiting for a new SIM session

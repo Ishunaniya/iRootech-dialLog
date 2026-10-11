@@ -1,0 +1,331 @@
+product	channel	api	dynamic	ref	path	line	format	severity
+artery	console	fprintf	0	feature/dual_channel_switch	src/opt_iniparser/iniparser.c	846	-> %s\n	
+artery	console	fprintf	0	feature/dual_channel_switch	src/opt_iniparser/iniparser.c	715	iniparser: cannot open %s\n	
+artery	console	fprintf	0	feature/dual_channel_switch	src/opt_iniparser/iniparser.c	747	iniparser: input line too long in %s (%d)\n	
+artery	console	fprintf	0	feature/dual_channel_switch	src/opt_iniparser/iniparser.c	578	iniparser: memory alloc error\n	
+artery	console	fprintf	0	feature/dual_channel_switch	src/opt_iniparser/iniparser.c	859	iniparser: memory allocation failure\n	
+artery	console	fprintf	0	feature/dual_channel_switch	src/opt_iniparser/iniparser.c	789	iniparser: out of mem\n	
+artery	console	fprintf	0	feature/dual_channel_switch	src/opt_iniparser/iniparser.c	843	iniparser: syntax error in %s (%d):\n	
+artery	console	perror	0	feature/dual_channel_switch	src/tz/tz.c	38	CONF.INI OPEN ERROR	
+artery	console	perror	0	feature/dual_channel_switch	main.c	146	statvfs /media/sdcard	
+artery	console	print	1	feature/dual_channel_switch	src/json/cJSON.c	1274	<dynamic:item>	
+artery	console	printf	0	feature/dual_channel_switch	main.c	157	 /media/sdcard does not exist or free space < 1GB\n	
+artery	console	printf	0	feature/dual_channel_switch	main.c	154	 /media/sdcard exists and free space >= 1GB\n	
+artery	console	printf	0	feature/dual_channel_switch	src/opt_iniparser/iniparser.c	256	%-30s = %s\n	
+artery	console	printf	0	feature/dual_channel_switch	src/seas_log/seas_log.c	303	%s	
+artery	console	printf	0	feature/dual_channel_switch	src/tz/tz.c	70	%s\r\n	
+artery	console	printf	0	feature/dual_channel_switch	src/nw/nw.c	844	%s %s (%d)	
+artery	console	printf	0	feature/dual_channel_switch	main.c	149	/media/sdcard not exists \n	
+artery	console	printf	0	feature/dual_channel_switch	src/at/at.c	210	>> Read response urc, len = %d, content : %s\r\n	
+artery	console	printf	0	feature/dual_channel_switch	src/apn/apn.c	98	APN List:%d,%s\r\n	
+artery	console	printf	0	feature/dual_channel_switch	src/apn/apn.c	89	Get APN list failure\r\n	
+artery	console	printf	0	feature/dual_channel_switch	src/nw/nw.c	863	address: <%s>\n	
+artery	console	printf	0	feature/dual_channel_switch	src/opt_iniparser/dictionary.c	372	allocating...\n	
+artery	console	printf	0	feature/dual_channel_switch	src/opt_iniparser/dictionary.c	386	cannot get value for key [%s]\n	
+artery	console	printf	0	feature/dual_channel_switch	src/opt_iniparser/dictionary.c	397	deallocating...\n	
+artery	console	printf	0	feature/dual_channel_switch	src/opt_iniparser/dictionary.c	395	error deleting values\n	
+artery	console	printf	0	feature/dual_channel_switch	main.c	139	free bytes size:%llu\n	
+artery	console	printf	0	feature/dual_channel_switch	src/opt_iniparser/dictionary.c	381	getting %d values...\n	
+artery	console	printf	0	feature/dual_channel_switch	src/tz/tz.c	22	iniparser load ini file failed.\r\n	
+artery	console	printf	0	feature/dual_channel_switch	src/opt_iniparser/dictionary.c	376	setting %d values...\n	
+artery	console	printf	0	feature/dual_channel_switch	src/opt_iniparser/dictionary.c	389	unsetting %d values...\n	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	633	AT+QLTS Ret Success:%s	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	1170	Dial_st: dial_stat_cereg_check success	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	1081	Dial_st: dial_stat_init success	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	1194	Dial_st: dial_stat_precondition_check success	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	1141	Dial_st: dial_stat_reg_check success	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	1105	Dial_st: dial_stat_sim_check success	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	1093	Dial_st: dial_stat_sim_init success	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	1122	Dial_st: dial_stat_sim_op success	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	1228	Dial_st: get profile index:%d	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/apn/apn.c	214	No Oper Info	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/apn/apn.c	224	No is_oper_select	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	1574	Request cops info	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	1639	oper %d: %s	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	1626	oper size: %d	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	1206	start to get apn obj	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/apn/apn.c	175	supplier: %s: 	
+artery	seas	SEAS_LOG_DEBUG	0	feature/dual_channel_switch	src/dial/dial.c	421	the profile index %d start data call success	
+artery	seas	SEAS_LOG_ERROR	0	master	src/dial/dial.c	641	AT+COPS=0 Ret:%s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1579	AT+COPS=? Ret:%s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	629	AT+QLTS Ret Failed:%s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	608	Add Oper Number: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	398	DataCall initialization failed; shutting down dial-owned RBMaster before exit(0)	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	400	DataCall initialization failure: exiting dial with status 0 for supervisor restart	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1174	Dial_st: dial_stat_cereg_check failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1085	Dial_st: dial_stat_init failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1198	Dial_st: dial_stat_precondition_check failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1149	Dial_st: dial_stat_reg_check failed	
+artery	seas	SEAS_LOG_ERROR	0	master	src/dial/dial.c	536	Dial_st: dial_stat_sim_check failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1097	Dial_st: dial_stat_sim_init error	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1134	Dial_st: dial_stat_sim_op failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/apn/apn.c	276	Get APN list failure	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/nw/nw.c	784	Get Connect status: %d with failure: errno:0x%x	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	564	Oper Info: %s scanf ret:%d	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	614	Parse: %s Error	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1580	Request cops info failed with retry:%d	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	2008	Roamlink biz layer dead (no data %lds), treating as failure	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1811	Roamlink connect timeout (%ds)	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1994	Roamlink tcp OK but no rx_packets growth (no data for %lds / %ds, rx=%llu)	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	2078	Roamlink tcp test failed, count: %d / %d	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1381	[OPER] !is_oper_select dial timeout: AT+COPS=0 failed, Ret:%s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	main.c	289	at_init failed (smd_fd<0): AT port unavailable, modem control will not work	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/at/at.c	278	at_init: open %s failed, errno=%d	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1180	cereg_check timeout (%ds), policy=%d	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1398	connection lost	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1391	dial time out, redial from :%s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	main.c	282	dial_mng_new failed (out of memory?), aborting	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	108	dial_mng_new: calloc failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	117	dial_mng_new: calloc sim_mng failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1763	dial_stat_start_cfun	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/status/status.c	84	dial_status: fopen %s failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/status/status.c	173	dial_status: rename failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	main.c	84	fchmod %s failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	main.c	93	fdopen %s failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/apn/apn.c	117	fp is NULL	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/apn/apn.c	132	fread error	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/nw/nw.c	888	getifaddrs error	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/nw/nw.c	905	getnameinfo() failed: %s\n	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/apn/apn.c	151	json_apn_array error	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/apn/apn.c	145	json_root is NULL	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	937	license download timeout (%ds)! Giving up. Device will run in FORCE_SIM mode until next reboot.	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1502	license pending: SIM TCP failed, redialing SIM (Roamlink switch suppressed)	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/apn/apn.c	126	malloc failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	main.c	79	mkstemp %s failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1562	no data rx on net if, redial	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/nw/nw.c	937	nw_get_if_statistics_rx_packets: if_name is NULL	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/nw/nw.c	1094	nw_get_rmnet_rx_packets_sum: opendir failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/nw/nw.c	945	open statistics file: %s failed\n	
+artery	seas	SEAS_LOG_ERROR	0	master	src/apn/apn.c	345	p_apn_obj is NULL	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	604	parse_oper_list_info: add_last failed, drop oper %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	596	parse_oper_list_info: calloc failed, skip oper %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/apn/apn.c	299	password error with set password:%s, module password:%s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/apn/apn.c	304	pdp_type error with set pdp_type:%d, module pdp_type:%d	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	2019	policy=%d: Roamlink biz dead, switching to SIM	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	2097	policy=%d: Roamlink failed, switching to SIM	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1826	policy=%d: Roamlink timeout, switching to SIM	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1522	policy=%d: SIM failed, switching to Roamlink	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	2125	policy=force_roamlink: Roamlink failed, restarting	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	2047	policy=force_roamlink: biz dead, restarting	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1853	policy=force_roamlink: timeout, restarting Roamlink	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1545	policy=force_sim: SIM failed, redialing	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	main.c	299	pthread_create(dial_task) failed: %s; exiting before dial loop starts	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	2208	reg timeout: AT+COPS=0 unlock failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	2187	reg timeout: policy=%d, cfun reset and retry	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	2166	reg timeout: policy=%d, switching to Roamlink	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1157	reg_check timeout (%ds), policy=%d	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	main.c	118	rename %s to %s failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	294	roamlink: FORCE_ROAMLINK: license missing and no backup, cannot recover via SIM, waiting for manual intervention	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	209	roamlink: NO PACKAGE on this device! policy=%d overridden to FORCE_SIM.	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	149	roamlink: RBMaster not found at %s -> NO_PACKAGE	
+artery	seas	SEAS_LOG_ERROR	0	master	src/roamlink/roamlink.c	37	roamlink: RBMaster not found at %s → NO_PACKAGE	
+artery	seas	SEAS_LOG_ERROR	0	master	src/roamlink/roamlink.c	369	roamlink: RBMaster process exists in /proc but port %d not reachable → likely zombie, will restart	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	279	roamlink: backup restore succeeded but probe still failed (result=%d), falling back to FORCE_SIM	
+artery	seas	SEAS_LOG_ERROR	0	master	src/dial/dial.c	105	roamlink: backup restore succeeded but probe still failed, treating as NO_PACKAGE	
+artery	seas	SEAS_LOG_ERROR	0	master	src/roamlink/roamlink.c	185	roamlink: backup write failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	272	roamlink: conf.ini disappeared during backup restore, falling back to FORCE_SIM	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	164	roamlink: conf.ini not found at %s (factoryApp not yet run) -> CONF_MISSING	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	232	roamlink: conf.ini not ready (factoryApp pending)! policy=%d overridden to FORCE_SIM until conf.ini appears.	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	517	roamlink: failed to parse %s, use default policy %d	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	683	roamlink: fork() failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	250	roamlink: fsync failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1053	roamlink: guard triggered in dial_stat_none! roamlink not available, forcing SIM path.	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	529	roamlink: invalid policy %d in %s, use default %d	
+artery	seas	SEAS_LOG_ERROR	0	master	src/roamlink/roamlink.c	332	roamlink: is_running port check: socket() failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	479	roamlink: license backup failed; reboot postponed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	300	roamlink: license missing and no backup. Entering license download wait mode. SIM will be used for connectivity while RBMaster downloads license. Timeout: %d seconds.	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	173	roamlink: license missing or empty at %s -> LICENSE_MISSING	
+artery	seas	SEAS_LOG_ERROR	0	master	src/roamlink/roamlink.c	45	roamlink: license missing or empty at %s → LICENSE_MISSING	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	841	roamlink: open %s failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	220	roamlink: open backup failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	master	src/roamlink/roamlink.c	176	roamlink: open backup path for write failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	master	src/roamlink/roamlink.c	169	roamlink: open license for backup failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	229	roamlink: open license path for write failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	559	roamlink: opendir /proc failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	111	roamlink: shutdown pid=%d SIGKILL failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	75	roamlink: shutdown pid=%d SIGTERM failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	128	roamlink: shutdown pid=%d waitpid after SIGKILL failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	100	roamlink: shutdown pid=%d waitpid failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	239	roamlink: write license failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	355	roamlink: write_backup: chmod temp failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	424	roamlink: write_backup: close temp failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	350	roamlink: write_backup: create temp failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	446	roamlink: write_backup: fsync backup directory failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	419	roamlink: write_backup: fsync temp failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	440	roamlink: write_backup: open backup directory failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	324	roamlink: write_backup: open source failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	372	roamlink: write_backup: read source failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	432	roamlink: write_backup: rename failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	404	roamlink: write_backup: restat source failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	335	roamlink: write_backup: source is not a non-empty regular file	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	399	roamlink: write_backup: source size changed while copying	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	330	roamlink: write_backup: stat source failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	343	roamlink: write_backup: temporary path is too long	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	384	roamlink: write_backup: write failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	389	roamlink: write_backup: write made no progress	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	795	roamlink_send_cmd: connect failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	776	roamlink_send_cmd: connect() failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	757	roamlink_send_cmd: fcntl() failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	788	roamlink_send_cmd: select() timeout or error (ret=%d)	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	808	roamlink_send_cmd: send() failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	749	roamlink_send_cmd: socket() failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	868	roamlink_start: AT+COPS=0 failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	880	roamlink_start: send RBstartServiceMaster failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/roamlink/roamlink.c	901	roamlink_stop: send RBstopServiceMaster failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/apn/apn.c	336	set apn failed	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1115	sim card check failed, redial	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	1474	tcp test failed, count: %d / %d	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/nw/nw.c	1051	tcp_test: connect failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/nw/nw.c	1029	tcp_test: connect() failed immediately: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/nw/nw.c	1004	tcp_test: fcntl() failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/nw/nw.c	1014	tcp_test: inet_pton() failed for %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/nw/nw.c	1043	tcp_test: select() timeout or error (ret=%d)	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/nw/nw.c	996	tcp_test: socket() failed: %s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	427	the profile index %d start data call failure: 0x%x	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/dial/dial.c	454	the profile index %d stop data call failure: 0x%x	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	src/apn/apn.c	294	usr_name error with set usr_name:%s, module usr_name:%s	
+artery	seas	SEAS_LOG_ERROR	0	feature/dual_channel_switch	main.c	111	write %s failed	
+artery	seas	SEAS_LOG_INFO	0	master	src/dial/dial.c	817	%s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/tz/tz.c	80	%s\r\n	
+artery	seas	SEAS_LOG_INFO	0	master	src/dial/dial.c	823	%s Ret:%s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/apn/apn.c	71	ADD APN :%s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/apn/apn.c	74	ADD APN list with ret:%d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/apn/apn.c	285	APN List Count:%d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/apn/apn.c	288	APN List:%d, apn_name: %s, set apn_name:%s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1727	After CC DEQUE Size:%d	
+artery	seas	SEAS_LOG_INFO	0	master	main.c	99	CSQ: %d\r\n	
+artery	seas	SEAS_LOG_INFO	0	origin	main.c	91	DIAL Version TEST2: %d.%02d.%02d\r\n	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	270	DIAL Version: 	
+artery	seas	SEAS_LOG_INFO	0	master	main.c	91	DIAL Version: %d.%02d.%02d\r\n	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	354	Gateway address:     %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	346	IP family %s 	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	353	IPv4 address:        %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	362	IPv6 address:          %s	
+artery	seas	SEAS_LOG_INFO	0	master	src/dial/dial.c	202	Initialization data call failure	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	369	Interface Name:  %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/tz/tz.c	27	Loaded Tz:%d, Set Tz:%d	
+artery	seas	SEAS_LOG_INFO	0	master	src/nw/nw.c	74	MCM_SIM_GetCardStatus failed with ret: 0x%04x	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	349	Net Connected\n	
+artery	seas	SEAS_LOG_INFO	0	master	src/dial/dial.c	188	Net disconnected, and reason code 0x%x	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1722	Pre CC DEQUE Size:%d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	355	Primary DNS address: %s	
+artery	seas	SEAS_LOG_INFO	0	master	src/dial/dial.c	829	Retry failed, remove oper:%s	
+artery	seas	SEAS_LOG_INFO	0	master	src/dial/dial.c	832	Retry failed, remove oper:%s success	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1977	Roamlink biz OK: rx_packets %llu -> %llu (summary, interval %lds)	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	2070	Roamlink biz check: no rmnet_data iface found, skip no-data detection	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1798	Roamlink connected, entering active state	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1872	Roamlink not yet connected, waited %lds / %ds	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1894	Roamlink recovered after %d failures	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1349	SIM connected, starting RBMaster for license download	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	356	Second DNS address:  %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/apn/apn.c	332	Set APN	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/tz/tz.c	83	TZ:%d\r\n	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1222	[APN] selected: apn="%s" profile=%d is_oper_select=%d (iccid-match="%s")	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1335	[COPS] connected: %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	513	[HEARTBEAT] %s cereg=%d %s ifname=%s ip=%s rx_packets=%llu	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	488	[HEARTBEAT] state=%s csq=%d %s %s tcp_fail=%d rl_fail=%d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	251	[INIT] COPS: %s | CEREG: %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	233	[INIT] FW: %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	229	[INIT] IMEI: %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	222	[INIT] policy=%d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	412	[INIT][SIM-ACCOUNT] SIM=SIM1 NETWORK REJECTED: SIM READY, REG=%d, CSQ=%d. Possible suspended/inactive SIM, roaming or operator restriction; confirm with carrier. Evidence: %s | %s | %s | %s | %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	432	[INIT][SIM-ACCOUNT] SIM=SIM1 SUSPECTED subscription issue: SIM READY, CSQ>=%d and REG=0 continuously for >=%ds; confirm with carrier. Evidence: %s | %s | %s | %s | %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	370	[INIT][SIM-REG] SIM=SIM1 CEREG query/parse failed; registration state is unknown. Raw: %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	423	[INIT][SIM-REG] SIM=SIM1 LIMITED SERVICE: SIM READY, REG=%d, CSQ=%d. Evidence: %s | %s | %s | %s | %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1386	[OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto), Ret:%s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1691	[OPER] %s failed, rsp="%s"	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1653	[OPER] Candidate list (%d): %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1662	[OPER] No candidate operator from AT+COPS=?, back to reg_check	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1697	[OPER] Remove operator %s after retry failure	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1700	[OPER] Remove operator %s success	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1720	[OPER] Selected operator %s, response: %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1680	[OPER] Try operator %s (%s)	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1734	[OPER] select_oper entered with no candidate operator (deque empty)	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	861	[OUTAGE] Network outage started | state=%s channel=%s clock=monotonic	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	871	[OUTAGE] Network recovered after %lds | state=%s channel=%s clock=monotonic	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	378	[SDK] DataCall disconnected | initiator=APP_STOP reason=%s err=0x%x	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	381	[SDK] DataCall disconnected | initiator=SDK_URC reason=UNSOLICITED err=0x%x	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	444	[SDK] DataCall stop requested | reason=%s profile=%d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/apn/apn.c	385	apn found for iccid: %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/apn/apn.c	246	apn set with profile_idx: %d, apn_name: %s, username: %s, password: %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/apn/apn.c	226	apn: %s, iccid: %s, usrname: %s, pwd: %s	
+artery	seas	SEAS_LOG_INFO	0	master	src/nw/nw.c	127	cereg_n: %d, stat_cereg:%d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1784	cfun start response: %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1758	cfun stop response: %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	401	dial: exiting now (reason=QL_Data_Call_Init failure, status=0)	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1036	dial: license pending — SIM path first, RBMaster will start after SIM connected	
+artery	seas	SEAS_LOG_INFO	0	master	src/dial/dial.c	462	dial: license pending — starting RBMaster for download, SIM path for connectivity	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1062	dial: policy=%d, initial channel: Roamlink	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1071	dial: policy=%d, initial channel: physical SIM	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	143	dial_mng_new: policy=%d (SIM), stopping Roamlink service first	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1740	dial_stat_stop_cfun	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	2224	dial_task: shutdown requested, exiting state machine	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/apn/apn.c	317	found apn %d name: %s, user name: %s, password: %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/nw/nw.c	912	get ifaddrs with name: %s\n	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/nw/nw.c	859	getnameinfo() failed: %s\n	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/apn/apn.c	165	iccid read from json:%s, iccid:%s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/nw/nw.c	827	ifaddrs	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	924	license appeared! backing up and rebooting...	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	929	license not yet downloaded, waited %lds / %ds	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	526	main: shutdown cleanup complete	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	main.c	523	main: shutdown requested, waiting for dial_task	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1249	net connected	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1453	policy=1: SIM fallback stable %lds, attempting Roamlink recovery	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1917	policy=2: Roamlink fallback stable %lds, attempting SIM recovery	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	345	profile id %d 	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	2212	reg timeout: AT+COPS=0 unlock OK, back to auto operator	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/apn/apn.c	309	restore apn settings	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1937	roamlink->SIM recovery: full init	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1932	roamlink->SIM recovery: reuse NW client	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1847	roamlink->SIM: first time, full init from dial_stat_init	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	2040	roamlink->SIM: full init	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	2035	roamlink->SIM: reuse NW client	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1841	roamlink->SIM: reuse NW client, restart from sim_init	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	509	roamlink: %s not found, use default policy %d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	674	roamlink: RBMaster already running, skip	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	719	roamlink: RBMaster forked (pid=%d), waiting 3s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	588	roamlink: RBMaster process not found in /proc	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	582	roamlink: RBMaster running (found in /proc)	
+artery	seas	SEAS_LOG_INFO	0	master	src/roamlink/roamlink.c	376	roamlink: RBMaster running and port %d ready	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	246	roamlink: backup license restored to %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	194	roamlink: backup written (was missing)	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	647	roamlink: kill_master: SIGKILL pid=%d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	621	roamlink: kill_master: SIGTERM pid=%d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	654	roamlink: kill_master: done, killed %d process(es)	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	452	roamlink: license atomically backed up to %s	
+artery	seas	SEAS_LOG_INFO	0	master	src/roamlink/roamlink.c	192	roamlink: license backed up to %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	476	roamlink: license downloaded! backing up and rebooting...	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	290	roamlink: license file still being written (%lld -> %lld bytes), waiting...	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	263	roamlink: license restored from backup, available	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	534	roamlink: network_select = %d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	212	roamlink: no valid backup license at %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	178	roamlink: probe OK (RBMaster + conf.ini + license valid, size=%lld bytes)	
+artery	seas	SEAS_LOG_INFO	0	master	src/roamlink/roamlink.c	50	roamlink: probe OK (RBMaster + license valid, size=%lld bytes)	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	41	roamlink: reaped RBMaster child pid=%d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	485	roamlink: rebooting now	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	80	roamlink: shutdown pid=%d SIGTERM sent	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	97	roamlink: shutdown pid=%d already reaped	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	124	roamlink: shutdown pid=%d reaped after SIGKILL	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	89	roamlink: shutdown pid=%d reaped after SIGTERM	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	64	roamlink: shutdown skipped: no dial-owned RBMaster (reason=%s)	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	69	roamlink: shutting down dial-owned RBMaster pid=%d (reason=%s)	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	678	roamlink: starting RBMaster...	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	813	roamlink_send_cmd: sent "%s" to %s:%d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	873	roamlink_start: AT+COPS=0 OK	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	885	roamlink_start: Roamlink service started, network_type=2	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/roamlink/roamlink.c	905	roamlink_stop: Roamlink service stopped	
+artery	seas	SEAS_LOG_INFO	0	master	src/dial/dial.c	958	roamlink→SIM: first time, full init from dial_stat_init	
+artery	seas	SEAS_LOG_INFO	0	master	src/dial/dial.c	952	roamlink→SIM: reuse NW client, restart from sim_init	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/nw/nw.c	884	search ip: %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/nw/nw.c	350	stat_cereg:%d	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1008	state: %s -> %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	1429	tcp test recovered after %d failures	
+artery	seas	SEAS_LOG_INFO	0	master	src/nw/nw.c	468	tcp_test: %s:%d → %s	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/dial/dial.c	448	the profile index %d stop data call success	
+artery	seas	SEAS_LOG_INFO	0	feature/dual_channel_switch	src/nw/nw.c	869	tx_packets = %10u; rx_packets = %10u; tx_bytes   = %10u; rx_bytes   = %10u\n	
+artery	seas	SEAS_LOG_WARNING	0	feature/dual_channel_switch	src/dial/dial.c	1127	Dial_st: dial_stat_sim_op get imsi failed (non-fatal)	
+artery	seas	SEAS_LOG_WARNING	0	feature/dual_channel_switch	src/nw/nw.c	443	[CELL INVALID] servingcell placeholder ignored	
+artery	seas	SEAS_LOG_WARNING	0	feature/dual_channel_switch	src/dial/dial.c	958	[ROAMLINK] license failed, shutting down dial-owned RBMaster to free SIM channel and redial	
+artery	seas	SEAS_LOG_WARNING	0	feature/dual_channel_switch	src/dial/dial.c	196	roamlink: backup write failed (non-fatal)	
+artery	seas	SEAS_LOG_WARNING	0	feature/dual_channel_switch	src/roamlink/roamlink.c	107	roamlink: shutdown pid=%d SIGTERM timeout, sending SIGKILL	
+artery	seas	SEAS_LOG_WARNING	0	feature/dual_channel_switch	src/roamlink/roamlink.c	413	roamlink: write_backup: source changed while copying	

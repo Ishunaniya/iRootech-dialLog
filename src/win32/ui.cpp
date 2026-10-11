@@ -1307,7 +1307,10 @@ LRESULT CALLBACK WndProc(HWND hwnd, UINT message, WPARAM wparam, LPARAM lparam) 
                                     {UiText(TextId::ui_0194), 155},
                                     {UiText(TextId::ui_0195), 88},
                                     {UiText(TextId::ui_0196), 76},
-                                    {UiText(TextId::ui_0197), 112}},
+                                    {UiText(TextId::ui_0197), 112},
+                                    {L"SINR (dB)", 94},
+                                    {L"SINR_RAW", 100},
+                                    {L"LTE_SRC", 100}},
                                    true);
         App().hTags = CreateList(
             IDC_TAGS, {{UiText(TextId::ui_0173), 150}, {UiText(TextId::ui_0198), 80}, {UiText(TextId::ui_0199), 600}});

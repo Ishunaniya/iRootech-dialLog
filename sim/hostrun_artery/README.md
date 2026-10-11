@@ -37,4 +37,11 @@ make && ./run_scenario.sh    # → ../../samples/sim/hostrun_artery/*.log
 
 ## 边界
 
+2026-10-11 已适配 `e4930fd` 的带超时 MCM 查询接口，使用 SDK 真头的响应结构，
+并跟踪头文件依赖。新增六个 Roamlink 心跳专用场景，可用
+`SIM_HEARTBEAT_ONLY=1 bash ./run_scenario.sh` 单独生成。
+这些专用场景通过链接包装控制拨号线程状态，仍执行真实产品 main 的采集和日志；
+它们不证明 Roamlink 拨号/许可流程。SDK 缺失/错误、QENG 原始 SINR、AT ERROR/超时
+的具体断言见 `tests/regression/hostruntest.cpp`。
+
 同前三份:能抓"我读错源码",**抓不到"真设备超出源码字面"**。真机日志不可替代。

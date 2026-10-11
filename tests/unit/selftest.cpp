@@ -256,6 +256,7 @@ int main(int argc, char** argv) {
                a.atBasicProbe == b.atBasicProbe && a.detailedAtTimeout == b.detailedAtTimeout &&
                a.detailedAtStage == b.detailedAtStage && a.rx == b.rx && a.drx == b.drx && a.rat == b.rat &&
                a.oper == b.oper && a.csqVal == b.csqVal && a.rsrp == b.rsrp && a.rsrq == b.rsrq && a.snr10 == b.snr10 &&
+               a.sinr10 == b.sinr10 && a.sinrRaw == b.sinrRaw && a.lteFromQeng == b.lteFromQeng &&
                a.rssiVal == b.rssiVal && a.srvVal == b.srvVal && a.denyVal == b.denyVal && a.lineNo == b.lineNo;
     };
     for (size_t i = 0; same && i < rows.size(); ++i)

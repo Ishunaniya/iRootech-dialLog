@@ -124,11 +124,11 @@ int main() {
                                                       "较差 · RSRP/SNR",
                                                       "是",
                                                       "失败",
-                                                      "serving_cell"};
+                                                      "serving_cell", "-", "-", "-"};
     bool metricCells = true;
     for (size_t i = 0; i < kMetricColumnCount; ++i)
         metricCells = metricCells && metricCellText(m, i) == expected[i];
-    ok(metricCells, "22 列文本逐列精确一致（含 LTE 工程参考与 IMX AT 健康字段）");
+    ok(metricCells, "25 列文本逐列精确一致（含 LTE 工程参考与 IMX AT 健康字段）");
     m.inferredTime = true;
     ok(metricCellText(m, 0) == "~2026-06-30 00:00:00" && metricCsvCellText(m, 0) == "=\"~2026-06-30 00:00:00\"",
        "推定年月日在指标表和 CSV 中保留 ~ 标记");

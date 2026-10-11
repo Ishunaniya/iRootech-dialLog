@@ -162,6 +162,42 @@ int main() {
            restored.columns == 33,
        "session round trip preserves filters, selectors and plot view");
     const auto sessionJson = parseJson(encodeSession(session));
+    ok(WorkspaceSession{}.columns == 33554431u, "new sessions default to all 25 metric columns");
+    const unsigned presetMasks[] = {29629991u, 29637693u, 245767u, 963u, 3670017u, 33554431u};
+    for (int preset = 0; preset < 6; ++preset) {
+        auto withColumns = session;
+        withColumns.columns = metricColumnMask(static_cast<MetricColumnPreset>(preset));
+        ok(withColumns.columns == presetMasks[preset], "each preset has the exact expected 25-column mask");
+        bool preserved = false;
+        try {
+            preserved = decodeSession(encodeSession(withColumns)).columns == presetMasks[preset];
+        } catch (const std::exception&) {
+        }
+        ok(preserved, "all six presets survive session encode/decode");
+        auto independent = sessionJson;
+        independent.object["columns"] = Json(static_cast<long long>(presetMasks[preset]));
+        preserved = false;
+        try {
+            preserved = decodeSession(writeJson(independent)).columns == presetMasks[preset];
+        } catch (const std::exception&) {
+        }
+        ok(preserved, "session decoder accepts independently supplied preset masks");
+    }
+    for (unsigned mask : {4194303u, 1u | (1u << 22), 1u | (1u << 23), 1u | (1u << 24)}) {
+        auto withColumns = session;
+        withColumns.columns = mask;
+        ok(decodeSession(encodeSession(withColumns)).columns == mask,
+           "legacy 22-column masks and each new individual column remain compatible");
+    }
+    for (unsigned mask : {0u, 2u, 1u | (1u << 25), 1u | (1u << 31)}) {
+        auto invalid = session;
+        invalid.columns = mask;
+        ok(rejects([&] { encodeSession(invalid); }), "session encoder rejects unsupported bits or missing timestamp");
+        auto invalidJson = sessionJson;
+        invalidJson.object["columns"] = Json(static_cast<long long>(mask));
+        ok(rejects([&] { decodeSession(writeJson(invalidJson)); }),
+           "session decoder rejects unsupported bits or missing timestamp");
+    }
     for (const auto* field : {"page", "work_page", "columns", "metric", "board_status", "board_sort", "deny"}) {
         auto bad = sessionJson;
         bad.object[field] = Json(LLONG_MAX);
@@ -331,6 +367,16 @@ int main() {
        "full session package restores original bytes and all user selections");
     std::ofstream("build/tests/unit/workspace-session.zip", std::ios::binary)
         .write(sessionBytes.data(), sessionBytes.size());
+    for (int preset = 0; preset < 6; ++preset) {
+        auto withColumns = packageSession;
+        withColumns.columns = presetMasks[preset];
+        auto bytes = buildWorkspaceSessionZip(context, withColumns);
+        const auto restoredPackage = readEvidencePackage(bytes);
+        ok(restoredPackage.hasSession && restoredPackage.session.columns == presetMasks[preset],
+           "all six presets survive actual workspace ZIP save and restore");
+        std::ofstream("build/tests/unit/workspace-session-columns-" + std::to_string(preset) + ".zip", std::ios::binary)
+            .write(bytes.data(), bytes.size());
+    }
     ok(hasEvidencePackageIndex(sessionBytes) && !hasEvidencePackageIndex("ordinary log"),
        "package recognition reads the ZIP index before generic archive limits");
     IncidentExportContext boundaryContext;

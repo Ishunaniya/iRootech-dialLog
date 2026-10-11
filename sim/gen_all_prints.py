@@ -63,6 +63,8 @@ NON_OUTPUT_SUSPECTS = {
     "ENABLE_AT_DEBUG", "IS_ENABLE_AT_DEBUG", "md_proc_error", "openlog",
     "logSetTag", "log_bad_request", "printTrafficData", "print_array", "print_number",
     "print_object", "print_string", "print_string_ptr", "print_value",
+    # nanomsg_process.hpp: accessor returns the saved error; it emits nothing.
+    "lastError",
 }
 
 
@@ -138,12 +140,12 @@ def in_scope(product: str, path: str) -> bool:
             "src/config/config.c",
         }
     if product == "modem_mng":
-        if path in {"dialer_imx6ull.cpp", "imx_led.hpp"}:
+        if path in {"dialer_imx6ull.cpp", "imx_led.hpp", "eg25/json_old/cJSON.c"}:
             return False
-        return (path.startswith(("ec200a/", "eg25/", "roamlink/", "status/",
+        return (path.startswith(("ec200a/", "ag35/", "eg25/", "roamlink/", "status/", "logging/",
                                  "cc_deque/", "traffic_sql/", "fault_report/")) or
                 path in {"dialer_ec200a.cpp", "dialer_eg25.c", "logger_sd.c",
-                         "nanomsg_process.cpp", "nanomsg_process_wraper.cpp"} or
+                         "nanomsg_process.cpp", "nanomsg_process_wraper.cpp", "quectel_sim_identity.cpp"} or
                 ("/" not in path and Path(path).suffix.lower() in {".h", ".hh", ".hpp", ".hxx"}))
     if product == "artery":
         return path == "main.c" or path.startswith((
@@ -156,7 +158,8 @@ def in_scope(product: str, path: str) -> bool:
 def variants(product: str, path: str) -> list[str]:
     if product != "modem_mng":
         return [product]
-    if path.startswith("ec200a/") or path.startswith("fault_report/") or path == "dialer_ec200a.cpp":
+    if (path.startswith(("ec200a/", "ag35/", "fault_report/")) or
+            path in {"dialer_ec200a.cpp", "quectel_sim_identity.cpp"}):
         return ["modem_ec200a_ag35"]
     if (path.startswith(("eg25/", "roamlink/", "status/", "cc_deque/")) or
             path == "dialer_eg25.c"):
