@@ -654,7 +654,9 @@ template <class Lines> static PlatformInfo detectPlatformImpl(const Lines& lines
         if (!ec200Ev && l.msg.find("SIM_AT:") != std::string::npos && l.msg.find("SIM_CB:") != std::string::npos)
             ec200Ev = &l;
         if (!eg25Ev && (l.tagText() == "ROAMLINK" || l.msg.find("CH:ROAMLINK") != std::string::npos ||
-                        l.msg.find("CH:SIM") != std::string::npos || l.msg.find("RL_FAIL:") != std::string::npos))
+                        l.msg.find("CH:SIM") != std::string::npos ||
+                        (l.msg.find("CH:UNKNOWN") != std::string::npos && l.msg.find("STAGE:") != std::string::npos) ||
+                        l.msg.find("RL_FAIL:") != std::string::npos))
             eg25Ev = &l;
     }
 
@@ -896,7 +898,8 @@ static const char* kEventTags[] = {"STATE", "SDK", "ROAMLINK", "SLOT", "OPER", "
                                    "STATUS", "ALARM", "TZ", "NANOMSG", "SYSTEM", "LOG_E", "LOG_I", "LOG_D",
 
                                    // 以下为本次按源码穷举补齐(此前被静默丢弃)
-                                   "PING", "REG", "ZERO", "CPDUMP", "COPS", "SM", "DIAG",
+                                   "PING", "REG", "ZERO", "CPDUMP", "COPS", "SM", "DIAG", "STARTUP", "NETWORK",
+                                   "SETUP TIMEOUT",
 
                                    // IMX6ULL 状态机：HB30/HB300 是高频指标，不放时间线；其余均为阶段或故障动作。
                                    "FAILURE", "RETRY", "PDP", "NET", "DHCP", "DEVICE", "USB", "POWER", "EXIT",
@@ -963,6 +966,13 @@ bool isEventLine(const LogLine& l) {
     if (isModemMngV2Event(l) || isModemMngV2Failure(l))
         return true;
     if (isImxHeartbeatDiagnostic(l))
+        return true;
+
+    // EG25 1.31.16+ emits cached observer heartbeats with explicit age fields.
+    // Keep only these diagnostic snapshots in the timeline; ordinary heartbeat
+    // rows remain metric-only to avoid flooding event review.
+    if (l.tagText() == "HEARTBEAT" && l.msg.find("STAGE:") != std::string::npos &&
+        (l.msg.find("ProgressAge:") != std::string::npos || l.msg.find("SampleAge:") != std::string::npos))
         return true;
 
     // RK3506J 1.28.1 只在运营商/PLMN 实际变化时输出这条 INIT 记录；它不是
@@ -1366,14 +1376,11 @@ std::vector<Stall> detectRxStall(const std::vector<std::pair<long long, long lon
 }
 
 // 各平台字段名不同(已逐一核对源码,不假设相同),故按候选名依次取:
-//   温度  EC200A/AG35 "TEMP"(大写,ec200a/dial/dial.cpp:1074/1077)
-//         EG25        "Temp"(小写,eg25/diag/diag.c:118)
-//   通道  EG25 "CH"(diag.c:110);AG35 "SLOT"(dial.cpp:1074);artery 由 state 推导
-//   失败数 EG25 "ConsecFail"(diag.c:118);artery "tcp_fail"(main.c:217)
-//   收包  EG25 基础心跳 "RX_PKT"(仅 roamlink 通道,diag.c:130)
-//         EG25 扩展心跳 "rx_packets"(仅 SIM 通道,**等号**赋值,diag.c:157)
-//         artery "rx_packets"(main.c:239)
-//   信号  EG25/EC200A "CSQ";artery "csq"(main.c:217)
+//   温度  EC200A/AG35 "TEMP"(大写);EG25 "Temp"(首字母大写)
+//   通道  EG25 "CH";AG35 "SLOT";artery 由 state 推导
+//   失败数 EG25 "ConsecFail";artery "tcp_fail"
+//   收包  EG25 "RX_PKT"(Roamlink) / "rx_packets"(SIM 扩展心跳，等号赋值);artery "rx_packets"
+//   信号  EG25/EC200A "CSQ";artery "csq"
 // buildMetrics 的热路径不再构造 map/string:只保存原消息里的 string_view,随后立即转成
 // 紧凑数值或三个确需保留原文的字段。公共 hbFields 仍复用同一扫描器保持兼容。
 struct HeartbeatFields {
@@ -1384,6 +1391,7 @@ struct HeartbeatFields {
     std::string_view snrUpper, snrLower, rssiUpper, rssiLower;
     std::string_view sinr, sinrRaw, lteSource;
     std::string_view srv, rat, deny, oper, cell, pci, tac, servingCell, trafficValid, sampleAge, sampleMs;
+    std::string_view eg25SampleAge, eg25ProgressAge, rxValidUpper, rxValidLower;
     std::string_view atTimeout, atProbe, detailedAtTimeout, detailedAtStage;
 };
 
@@ -1416,6 +1424,10 @@ static HeartbeatFields heartbeatFields(const std::string& msg) {
             f.rxUpper = v;
         else if (k == "rx_packets")
             f.rxLower = v;
+        else if (k == "RX_VALID")
+            f.rxValidUpper = v;
+        else if (k == "rx_valid")
+            f.rxValidLower = v;
         else if (k == "RSRP")
             f.rsrpUpper = v;
         else if (k == "rsrp")
@@ -1468,6 +1480,10 @@ static HeartbeatFields heartbeatFields(const std::string& msg) {
         // 令新版 HB300 的 rx_packets 被静默排除在流量分析之外。
         else if (k == "sample_ms")
             f.sampleMs = v;
+        else if (k == "SampleAge")
+            f.eg25SampleAge = v;
+        else if (k == "ProgressAge")
+            f.eg25ProgressAge = v;
         else if (k == "at_timeout")
             f.atTimeout = v;
         else if (k == "at_probe")
@@ -1498,6 +1514,12 @@ static bool parseLong(std::string_view text, long long& value, bool requireWhole
 
     auto result = std::from_chars(first, last, value, 10);
     return result.ptr != first && result.ec == std::errc{} && (!requireWhole || result.ptr == last);
+}
+
+static bool parseSecondsField(std::string_view text, long long& seconds) {
+    if (text.size() < 2 || text.back() != 's')
+        return false;
+    return parseLong(text.substr(0, text.size() - 1), seconds, true) && seconds >= 0;
 }
 
 // IMX 日志把信号以人可读 dB/dBm 输出，例如 SNR:8.4dB；MetricRow 统一用 0.1dB。
@@ -2024,6 +2046,14 @@ template <typename Lines> static std::vector<MetricRow> buildMetricsImpl(const L
         m.t = l.t;
         m.lineNo = l.lineNo;
         m.inferredTime = l.inferredTime;
+        long long eg25SampleAge = 0;
+        if (l.fmt == FMT_SD && parseSecondsField(f.eg25SampleAge, eg25SampleAge) && eg25SampleAge <= l.t) {
+            // The observer prints cached values using the current log timestamp.
+            // Shift stale samples back to their approximate capture time so they
+            // do not look fresh or create artificial RX=0 intervals.
+            m.t -= eg25SampleAge;
+            m.inferredTime = true;
+        }
         if (imxHeartbeat) {
             // HB30/HB300 的 state=CHECK_CONNECTION/SUCCESS 不是数据通道；它们
             // 必须优先显示所属 RTMS 平台，而不能被 artery 的 state→SIM 规则截获。
@@ -2121,17 +2151,14 @@ template <typename Lines> static std::vector<MetricRow> buildMetricsImpl(const L
         if (parseLong(fail, number) && number >= INT_MIN && number <= INT_MAX)
             m.consecFail = (int)number;
 
-        // RX_PKT 与 rx_packets 是**同一个计数器**的两个打印点,故合并为一条序列:
-        // 两者都来自 nw_get_rmnet_rx_packets_sum()(遍历 /sys/.../rmnet_data*/statistics/rx_packets
-        // 求和,eg25/nw/nw.c:404-413)。RX_PKT 仅 roamlink 通道打(diag.c:130,值取自
-        // p_dial_mng->roamlink_rx_packets,由 dial.c:776/788 以“只增不减”的方式更新);
-        // rx_packets 仅 SIM 通道的 5min 扩展心跳打(diag.c:157,瞬时值)。
+        // RX_PKT 与 rx_packets 是同一个 rmnet 接收计数的两个打印点，两者都来自
+        // nw_get_rmnet_rx_packets_sum()。RX_PKT 仅 Roamlink 通道输出，使用状态机缓存值；
+        // rx_packets 仅 SIM 通道的 5min 扩展心跳输出，记录当次读取值。
         // 合并的意义:此前只认 RX_PKT,SIM 通道整段没有 RX 样本,于是相邻两个 roamlink 样本
         // 会跨越整个 SIM 通道时段被误判成一大段“假死”(真实日志上曾误报 13m34s 一段,
         // 补入 rx_packets 样本后该段被真实数据拆成 4m31s+3m30s)。
-        // 注意(仅源码推断,未经实证):切通道时 roamlink_rx_packets 会被清零
-        // (dial.c:1857/1875),故切换点附近可能出现一次负增量;负增量不等于 0,
-        // 不会被 drxZero 误判为假死。
+        // 切通道或 rmnet 计数回退时可能出现负增量；它不等于 0，不会被 drxZero
+        // 误判为假死，但也不能当成真实流量增长证据。
         // HB300 的诊断快照可能是数分钟前的缓存。它仍可说明当时的信号/小区，
         // 但把陈旧 rx_packets 当“当前采样”会制造假的 ΔRX=0 数据停滞。仅接收
         // traffic_valid=1 且快照不超过一个 HB30 周期(45s)的 IMX 流量计数。
@@ -2148,7 +2175,13 @@ template <typename Lines> static std::vector<MetricRow> buildMetricsImpl(const L
                               parseLong(freshness, sampleAge, true) && sampleAge >= 0 && sampleAge <= 45000;
         }
 
-        bool haveRx = imxFreshTraffic && parseLong(firstOf(f.rxUpper, f.rxLower), m.rx);
+        bool rxSampleValid = true;
+        const std::string_view rxValid = firstOf(f.rxValidUpper, f.rxValidLower);
+        if (!rxValid.empty()) {
+            long long valid = 0;
+            rxSampleValid = parseLong(rxValid, valid, true) && valid == 1;
+        }
+        bool haveRx = imxFreshTraffic && rxSampleValid && parseLong(firstOf(f.rxUpper, f.rxLower), m.rx);
         if (haveRx && haveLastRx) {
             const bool overflow =
                 (lastRx > 0 && m.rx < LLONG_MIN + lastRx) || (lastRx < 0 && m.rx > LLONG_MAX + lastRx);
@@ -2933,6 +2966,9 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
     // registration or business connectivity. Keep each field's evidence apart.
     std::array<std::vector<const LogLine*>, 4> evIdentityExhausted;
     std::array<std::vector<const LogLine*>, 2> evIdentityFilled;
+    std::vector<const LogLine*> evEg25SetupTimeout;
+    const LogLine* eg25ProgressStallEvidence = nullptr;
+    long long eg25MaxProgressAge = 0;
     std::map<std::string, size_t> appStopReasons, unsolicitedReasons;
     std::set<std::string> historicalCpInventories;
     std::map<std::uint16_t, std::pair<long long, long long>> sourceBounds;
@@ -2951,6 +2987,17 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
     for (const auto& item : lines) {
         const LogLine& l = lineRef(item);
         const bool rkSource = sourcePlatformAt(rkSourcePlatforms, l) == PLAT_RK3506J;
+        if (l.fmt == FMT_SD && l.tagText() == "SETUP TIMEOUT")
+            evEg25SetupTimeout.push_back(&l);
+        if (l.fmt == FMT_SD && l.tagText() == "HEARTBEAT") {
+            const HeartbeatFields heartbeat = heartbeatFields(l.msg);
+            long long progressAge = 0;
+            if (parseSecondsField(heartbeat.eg25ProgressAge, progressAge) && progressAge >= 120 &&
+                progressAge > eg25MaxProgressAge) {
+                eg25MaxProgressAge = progressAge;
+                eg25ProgressStallEvidence = &l;
+            }
+        }
         if (modemTrafficSkipped(l))
             evTrafficSkipped.push_back(&l);
         if (l.fmt == FMT_SD && l.tagText() == "SIM") {
@@ -2966,9 +3013,11 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
                 evIdentityExhausted[2].push_back(&l);
             if (l.msg == "IMSI failed after 5 attempts; waiting for SIM reinitialization")
                 evIdentityExhausted[3].push_back(&l);
-            if (l.msg == "ICCID cached" || l.msg == "status filled missing ICCID via AT")
+            if (l.msg == "ICCID cached" || l.msg == "status filled missing ICCID via AT" ||
+                l.msg == "filled missing ICCID via AT")
                 evIdentityFilled[0].push_back(&l);
-            if (l.msg == "IMSI cached" || l.msg == "status filled missing IMSI via AT")
+        if (l.msg == "IMSI cached" || l.msg == "status filled missing IMSI via AT" ||
+                l.msg == "filled missing IMSI via AT")
                 evIdentityFilled[1].push_back(&l);
         }
         if (isProgramStartBanner(l.msg))
@@ -3979,6 +4028,27 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
     addIdentityFinding(evIdentityFilled[1], 0, "IMSI 信息已补齐",
         "【源码直证】此前缺失的 IMSI 已取得有效值并缓存；这不是业务联网或注册恢复的证明。",
         "结合同一 SIM 会话的 APN、注册状态和连通性结果确认后续行为。");
+
+    if (!evEg25SetupTimeout.empty()) {
+        Finding f;
+        f.severity = 1;
+        f.title = "EG25 拨号准备阶段超时";
+        f.detail = "【日志直证】拨号准备阶段超过 120 秒，转入网络策略恢复。超时阶段见证据行；这本身不能证明 SIM、注册或账户故障。";
+        f.advice = "检查证据行中的阶段及其前序 SIM、注册、APN、profile 状态和 SDK 回调；准备超时不等于拨号失败的单一根因。";
+        for (size_t i = 0; i < evEg25SetupTimeout.size() && i < 3; ++i)
+            f.ev.push_back(mkEv(*evEg25SetupTimeout[i]));
+        fs.push_back(std::move(f));
+    }
+
+    if (eg25ProgressStallEvidence) {
+        Finding f;
+        f.severity = 1;
+        f.title = "EG25 拨号工作阶段长时间未更新";
+        f.detail = "【日志直证】独立心跳报告 ProgressAge 至少 120 秒，拨号线程未更新当前阶段。可能正在等待较长操作或阻塞；这不是业务断网的直接证据。";
+        f.advice = "查看证据行的 STAGE 与相邻 AT、SDK、ping 和恢复日志，确定线程停在什么操作；不要仅凭心跳阶段年龄推断 SIM 或网络故障。";
+        f.ev.push_back(mkEv(*eg25ProgressStallEvidence));
+        fs.push_back(std::move(f));
+    }
 
     // ---- 3. 模组 CP 崩溃 ----
     /* 数据服务未就绪的**独立结论**(不依附于断网事件)。

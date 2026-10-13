@@ -1286,4 +1286,10 @@ namespace dl { enum class TextId {
     rtms_identity_16,
     rtms_identity_17,
     rtms_identity_18,
+    rtms_eg25_00,
+    rtms_eg25_01,
+    rtms_eg25_02,
+    rtms_eg25_03,
+    rtms_eg25_04,
+    rtms_eg25_05,
 }; }

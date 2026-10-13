@@ -100,11 +100,12 @@
 //           宽窄复核布局、原文预览与表格密度，统一导航与文字样式。
 //   1.12.4  恢复左侧导航图标的分类配色，保留蓝色选中态与现有布局。
 //   1.12.5  跟进 rtms_sdk 015c62c 的 SIM 身份查询日志、源码审计与主机模拟。
+//   1.12.6  跟进 rtms_sdk ea5dbea 的 EG25 独立心跳、陈旧采样、启动/超时与 SIM 文案。
 #pragma once
 
 #define DL_VER_MAJOR 1
 #define DL_VER_MINOR 12
-#define DL_VER_PATCH 5
+#define DL_VER_PATCH 6
 
 #define DL_STRINGIFY2(x) #x
 #define DL_STRINGIFY(x) DL_STRINGIFY2(x)

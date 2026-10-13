@@ -286,7 +286,9 @@ static int identityDiagnosticsTest() {
         {"ICCID cached", "ICCID 信息已补齐", 0},
         {"IMSI cached", "IMSI 信息已补齐", 0},
         {"status filled missing ICCID via AT", "ICCID 信息已补齐", 0},
-        {"status filled missing IMSI via AT", "IMSI 信息已补齐", 0}};
+        {"status filled missing IMSI via AT", "IMSI 信息已补齐", 0},
+        {"filled missing ICCID via AT", "ICCID 信息已补齐", 0},
+        {"filled missing IMSI via AT", "IMSI 信息已补齐", 0}};
     int failures = 0;
     auto check = [&](bool value, const char* what) {
         if (!value) { std::printf("   ✗ SIM identity: %s\n", what); ++failures; }
@@ -331,11 +333,11 @@ static int identityDiagnosticsTest() {
     // three; retain separate exhaustion/fill groups, without pairing sessions.
     for (int i = 0; i < 3; ++i) combined.push_back(combined[2]);
     auto grouped = run(combined);
-    check(grouped.size() == 6, "six groups for ten forms plus repeats");
+    check(grouped.size() == 6, "six groups for twelve forms plus repeats");
     for (const auto& f : grouped) {
         if (f.title == "ICCID 读取重试耗尽")
             check(f.detail.find("相关日志 5 条") != std::string::npos && f.ev.size() == 3 &&
-                  f.ev[0].lineNo == 3 && f.ev[1].lineNo == 5 && f.ev[2].lineNo == 11,
+                  f.ev[0].lineNo == 3 && f.ev[1].lineNo == 5 && f.ev[2].lineNo == 13,
                   "five notices, three original evidence lines");
         check(f.severity < 2, "no severe card/account/connectivity diagnosis");
     }
@@ -358,7 +360,7 @@ static int identityDiagnosticsTest() {
     ParseAudit audit;
     parseLines({"2026-10-10 23:00:00.000 [INFO] f (dial.c:1) - [SIM] ICCID cached"}, seas, sessions, &audit);
     check(analyze(seas, {}, {}, detectPlatform(seas), audit).empty(), "another product's SEAS envelope");
-    std::printf("── SIM identity: 10 concrete forms, counts, evidence, views and negative guards (%d failures)\n", failures);
+    std::printf("── SIM identity: 12 concrete forms, counts, evidence, views and negative guards (%d failures)\n", failures);
     return failures;
 }
 

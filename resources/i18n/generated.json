@@ -2608,5 +2608,35 @@
     "id": "rtms_identity_18",
     "zh": " 条；日志条数不等于查询次数或 SIM 会话数。",
     "en": ". Log line counts are not query or SIM session counts."
+  },
+  {
+    "id": "rtms_eg25_00",
+    "zh": "EG25 拨号准备阶段超时",
+    "en": "EG25 dial preparation timed out"
+  },
+  {
+    "id": "rtms_eg25_01",
+    "zh": "【日志直证】拨号准备阶段超过 120 秒，转入网络策略恢复。超时阶段见证据行；这本身不能证明 SIM、注册或账户故障。",
+    "en": "[Log evidence] Dial preparation exceeded 120 seconds and entered network policy recovery. See the evidence line for the timed out stage; this alone does not prove a SIM, registration or account fault."
+  },
+  {
+    "id": "rtms_eg25_02",
+    "zh": "检查证据行中的阶段及其前序 SIM、注册、APN、profile 状态和 SDK 回调；准备超时不等于拨号失败的单一根因。",
+    "en": "Check the stage in the evidence line and preceding SIM, registration, APN, profile-state and SDK-callback records. A preparation timeout does not identify a single dial failure cause."
+  },
+  {
+    "id": "rtms_eg25_03",
+    "zh": "EG25 拨号工作阶段长时间未更新",
+    "en": "EG25 dial stage has not updated for a long time"
+  },
+  {
+    "id": "rtms_eg25_04",
+    "zh": "【日志直证】独立心跳报告 ProgressAge 至少 120 秒，拨号线程未更新当前阶段。可能正在等待较长操作或阻塞；这不是业务断网的直接证据。",
+    "en": "[Log evidence] The independent heartbeat reports a ProgressAge of at least 120 seconds, so the dial thread has not updated its current stage. It may be waiting on a long operation or blocked; this is not direct evidence of a service outage."
+  },
+  {
+    "id": "rtms_eg25_05",
+    "zh": "查看证据行的 STAGE 与相邻 AT、SDK、ping 和恢复日志，确定线程停在什么操作；不要仅凭心跳阶段年龄推断 SIM 或网络故障。",
+    "en": "Review STAGE and nearby AT, SDK, ping and recovery records to identify the operation where the thread stopped progressing. Do not infer a SIM or network fault from heartbeat stage age alone."
   }
 ]

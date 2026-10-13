@@ -1155,6 +1155,37 @@ static void t23_snapshot_formats_and_cp_evidence() {
        "仅含 Down:N 的恢复记录明确标为设备自报时长");
 }
 
+static void t24_rtms_eg25_heartbeat_age_and_validity() {
+    std::printf("== T24 RTMS EG25 年龄心跳、无效流量与准备超时 ==\n");
+    const auto raw = L({"[2026-10-13 10:00:00] [HEARTBEAT] CH:UNKNOWN | STAGE:REG_CHECK | "
+                       "ProgressAge:125s | SampleAge:5s | RX_PKT:42 | RX_VALID=0",
+                       "[2026-10-13 10:00:10] [SETUP TIMEOUT] stage=VALUE, retry through policy recovery"});
+    std::vector<LogLine> lines;
+    std::vector<std::string> sessions;
+    ParseAudit audit;
+    parseLines(raw, lines, sessions, &audit);
+    const auto platform = detectPlatform(lines);
+    const auto metrics = buildMetrics(lines);
+    const auto outages = collectOutages(lines);
+    const auto findings = analyze(lines, outages, metrics, platform, audit);
+    bool timeout = false, stalled = false, falseGate = false;
+    for (const Finding& finding : findings) {
+        timeout = timeout || (finding.title == "EG25 拨号准备阶段超时" && !finding.ev.empty() &&
+                              finding.ev[0].text.find("stage=VALUE") != std::string::npos);
+        stalled = stalled || (finding.title == "EG25 拨号工作阶段长时间未更新" &&
+                               finding.detail.find("不是业务断网的直接证据") != std::string::npos);
+        falseGate = falseGate || finding.detail.find("本日志的策略/通道不满足") != std::string::npos;
+    }
+    ok(audit.unparsed == 0 && lines.size() == 2 && platform.plat == PLAT_EG25 && isEventLine(lines[0]) &&
+           isEventLine(lines[1]),
+       "CH:UNKNOWN 阶段心跳识别为 EG25，带年龄心跳和 SETUP TIMEOUT 均进入时间线");
+    ok(metrics.size() == 1 && metrics[0].t == lines[0].t - 5 && metrics[0].inferredTime &&
+           metrics[0].rx == LLONG_MIN && metrics[0].drx == LLONG_MIN,
+       "SampleAge 回拨指标时间并标为推断，RX_VALID=0 不产生流量样本");
+    ok(timeout && stalled && !falseGate && outages.empty(),
+       "超时和 ProgressAge 独立给出审慎结论，未知通道不被描述成不满足策略门控");
+}
+
 int main() {
     t1_cross_file_continuation();
     t2_intra_file_continuation_still_works();
@@ -1182,6 +1213,7 @@ int main() {
     t21_imx6ull_1251_recovery_and_at_health();
     t22_rk3506j_state_machine();
     t23_snapshot_formats_and_cp_evidence();
+    t24_rtms_eg25_heartbeat_age_and_validity();
     std::printf("\n%s 失败 %d 项\n", g_fail ? "**" : "==", g_fail);
     return g_fail ? 1 : 0;
 }

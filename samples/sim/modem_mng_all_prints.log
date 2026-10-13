@@ -567,339 +567,340 @@ DYNAMIC OUTPUT (format determined at runtime)
 [2026-07-17 00:09:20] [NANOMSG] recv failed 1 times (VALUE), reconnecting...
 [2026-07-17 00:09:21] [NANOMSG] status served OK, 1 replies since last log
 [2026-07-17 00:09:22] [NANOMSG] unknown exception while handling request
-[2026-07-17 00:09:23] [NetCheck] Error: Timeout waiting for interface 'VALUE' after 1s.
-[2026-07-17 00:09:24] [NetCheck] Interface 'VALUE' is ready!
-[2026-07-17 00:09:25] [NetCheck] Interface 'VALUE' not found yet... (1/1s)
-[2026-07-17 00:09:26] [NetCheck] Waiting for network interface 'VALUE' (Wait max 1s)...
-[2026-07-17 00:09:27] [OPER] CFUN=0 after select, ret=1
-[2026-07-17 00:09:28] [OPER] CFUN=1, ret=1, waiting 10s for registration
-[2026-07-17 00:09:29] [OPER] COPS=1 VALUE VALUE (ret=1 rsp=VALUE)
-[2026-07-17 00:09:30] [OPER] all 1 tries failed, COPS=0 to clear manual residue, ret=1
-[2026-07-17 00:09:31] [OPER] connection stable 10min, restoring automatic selection (COPS=0)
-[2026-07-17 00:09:32] [OPER] data call restart after round, ret=1
-[2026-07-17 00:09:33] [OPER] data call restart after scan failure, ret=1
-[2026-07-17 00:09:34] [OPER] data call stop before scan/select, ret=1
-[2026-07-17 00:09:35] [OPER] init failed (atc/nw service), operator-select disabled this run
-[2026-07-17 00:09:36] [OPER] late/unexpected scan callback dropped (async_index=1, round=1)
-[2026-07-17 00:09:37] [OPER] network scan start (timeout 1s)
-[2026-07-17 00:09:38] [OPER] network scan timeout after 1s
-[2026-07-17 00:09:39] [OPER] never-connected 1s with oper-select on, bypass gate, start selection round. REG=1
-[2026-07-17 00:09:40] [OPER] operator-select enabled (dualsim.json oper_select=1)
-[2026-07-17 00:09:41] [OPER] overseas operator-select (dualsim.json oper_select): 1
-[2026-07-17 00:09:42] [OPER] plmn queue stale (age>1s), clear and rescan
-[2026-07-17 00:09:43] [OPER] ql_atc_init failed, ret=1
-[2026-07-17 00:09:44] [OPER] ql_nw_init failed, ret=1
-[2026-07-17 00:09:45] [OPER] ql_nw_network_scan failed, ret=1
-[2026-07-17 00:09:46] [OPER] restore COPS=0, ret=1 rsp=VALUE
-[2026-07-17 00:09:47] [OPER] restore thread create failed
-[2026-07-17 00:09:48] [OPER] restore: AT+COPS? failed ret=1, skip
-[2026-07-17 00:09:49] [OPER] restore: mode=1, already automatic or unknown, no action
-[2026-07-17 00:09:50] [OPER] round done: VALUE
-[2026-07-17 00:09:51] [OPER] scan callback accepted (async_index=1, round=1)
-[2026-07-17 00:09:52] [OPER] scan done: 1 entries, 1 queued
-[2026-07-17 00:09:53] [OPER] scan issued, async_id=1 (round=1)
-[2026-07-17 00:09:54] [OPER] scan[1]: VALUE "VALUE" status=1 rat=1
-[2026-07-17 00:09:55] [OPER] selected VALUE
-[2026-07-17 00:09:56] [OPER] selection round end: VALUE (queue left=1)
-[2026-07-17 00:09:57] [OPER] selection round start (queue=1)
-[2026-07-17 00:09:58] [OPER] selection round stuck >35min (likely atc hang), feature halted until process restart
-[2026-07-17 00:09:59] [OPER] trying VALUE ...
-[2026-07-17 00:10:00] [OPER] worker thread create failed
-[2026-07-17 00:10:01] [PING] Ping 8.8.8.8 OK
-[2026-07-17 00:10:02] [RECOVERY L1] Restarting Data Call...
-[2026-07-17 00:10:03] [RECOVERY L1] Start OK. Waiting for reconnect.
-[2026-07-17 00:10:04] [RECOVERY L1] Start failed: 1 (REG:1)
-[2026-07-17 00:10:05] [RECOVERY L1] Stopping Data Call... REG=1
-[2026-07-17 00:10:06] [RECOVERY L2] Already connected (SDK auto-reconnected).
-[2026-07-17 00:10:07] [RECOVERY L2] RF ON. Waiting 10s for registration...
-[2026-07-17 00:10:08] [RECOVERY L2] Restarting Data Call...
-[2026-07-17 00:10:09] [RECOVERY L2] Start OK. Waiting for reconnect.
-[2026-07-17 00:10:10] [RECOVERY L2] Start failed: 1
-[2026-07-17 00:10:11] [RECOVERY L2] Toggling RF (Airplane Mode)... REG=1
-[2026-07-17 00:10:12] [RECOVERY L3] FATAL: Network down 35mins. Exiting for watchdog/init to reinitialize.
-[2026-07-17 00:10:13] [RECOVERY] LastErr: VALUE
-[2026-07-17 00:10:14] [RECOVERY] PDP state: VALUE
-[2026-07-17 00:10:15] [SIM] VALUE failed after 1 attempts; waiting for SIM reinitialization
-[2026-07-17 00:10:16] [SIM] VALUE failed after 1 attempts; waiting for a new SIM session
-[2026-07-17 00:10:17] [SIM] ICCID cached
-[2026-07-17 00:10:18] [SIM] IMSI cached
-[2026-07-17 00:10:19] [SIM] status filled missing VALUE via AT
-[2026-07-17 00:10:20] [SLOT] active now VALUE (card READY)
-[2026-07-17 00:10:21] [SLOT] cold probe VALUE: score=1
-[2026-07-17 00:10:22] [SLOT] cold select result: best=VALUE (score=1) -> drive VALUE
-[2026-07-17 00:10:23] [SLOT] cold select: probing both physical slots (data-verified)
-[2026-07-17 00:10:24] [SLOT] config: 1 missing key(s) merged into dualsim.json
-[2026-07-17 00:10:25] [SLOT] config: VALUE absent -> seeded defaults (enable=1)
-[2026-07-17 00:10:26] [SLOT] config: VALUE parse fail, use defaults
-[2026-07-17 00:10:27] [SLOT] config: loaded VALUE
-[2026-07-17 00:10:28] [SLOT] config: no VALUE, seed write failed, use built-in defaults
-[2026-07-17 00:10:29] [SLOT] cur ICCID: VALUE (VALUE)
-[2026-07-17 00:10:30] [SLOT] data start OK
-[2026-07-17 00:10:31] [SLOT] data start fail ret=1
-[2026-07-17 00:10:32] [SLOT] data start: already connected (SDK auto)
-[2026-07-17 00:10:33] [SLOT] fast-boot: HIT VALUE (ping ok), skip other slot
-[2026-07-17 00:10:34] [SLOT] fast-boot: PDP not up in 1s, fall back to cold select
-[2026-07-17 00:10:35] [SLOT] fast-boot: last-good VALUE not ready, fall back
-[2026-07-17 00:10:36] [SLOT] fast-boot: no valid last-good, fall back to cold select
-[2026-07-17 00:10:37] [SLOT] fast-boot: ping never ok in 1s, fall back to cold select
-[2026-07-17 00:10:38] [SLOT] fast-boot: try last-good VALUE
-[2026-07-17 00:10:39] [SLOT] init: enable=1 primary_phy=1(VALUE) switch_after=1s denied_after=1s(0=follow) cooldown=1s budget=1 fast_boot=1 last_good_ttl=1s data_dead_settle=1s weak_csq=1 probe_back=1s(0=off)
-[2026-07-17 00:10:40] [SLOT] last-good VALUE expired/invalid (age=1s, ttl=1s), ignore
-[2026-07-17 00:10:41] [SLOT] mark last-good VALUE
-[2026-07-17 00:10:42] [SLOT] mark last-good VALUE FAILED: VALUE (next boots fall back to cold select)
-[2026-07-17 00:10:43] [SLOT] new card not READY (ABSENT/empty?) VALUE
-[2026-07-17 00:10:44] [SLOT] param_alloc failed, start without config
-[2026-07-17 00:10:45] [SLOT] probe VALUE: no card/not ready, skip
-[2026-07-17 00:10:46] [SLOT] probe RAT=1 (+1)
-[2026-07-17 00:10:47] [SLOT] probe score: REG=1 CSQ=1 -> score=1
-[2026-07-17 00:10:48] [SLOT] probe-back(VALUE): current VALUE score=1, probing VALUE
-[2026-07-17 00:10:49] [SLOT] probe-back: VALUE not ready, switch back
-[2026-07-17 00:10:50] [SLOT] probe-back: VALUE rejected (score 1 vs 1VALUE), switch back
-[2026-07-17 00:10:51] [SLOT] probe-back: VALUE wins (1 > 1VALUE), migrate
-[2026-07-17 00:10:52] [SLOT] probe-back: switch back FAILED, leave to recovery
-[2026-07-17 00:10:53] [SLOT] residency=fallback (forced switch), last-good kept unchanged
-[2026-07-17 00:10:54] [SLOT] slot select done, Fast-Fail timer rebased.
-[2026-07-17 00:10:55] [SLOT] switch failed r=1 (keep start_fail_ts for L3)
-[2026-07-17 00:10:56] [SLOT] switch failed ret=1, budget still consumed
-[2026-07-17 00:10:57] [SLOT] switch to VALUE
-[2026-07-17 00:10:58] [SLOT] switch_slot FAIL ret=1
-[2026-07-17 00:10:59] [SLOT] switching to role=VALUE (VALUE)
-[2026-07-17 00:11:00] [SLOT] trigger(VALUE): down 1s REG=1 CSQ=1 count=1/1 -> switch card
-[2026-07-17 00:11:01] [TRAFFIC] sample/persist skipped count=1 reason=VALUE
-[2026-07-17 00:11:02] [TZ] Failed to parse timezone from date -R response
-[2026-07-17 00:11:03] [TZ] Parsed timezone: tz=1 (saved to VALUE)
-[2026-07-17 00:11:04] [TZ] date -R response: 
+[2026-07-17 00:09:23] [NETWORK] PDP address cache update failed: VALUE
+[2026-07-17 00:09:24] [NetCheck] Error: Timeout waiting for interface 'VALUE' after 1s.
+[2026-07-17 00:09:25] [NetCheck] Interface 'VALUE' is ready!
+[2026-07-17 00:09:26] [NetCheck] Interface 'VALUE' not found yet... (1/1s)
+[2026-07-17 00:09:27] [NetCheck] Waiting for network interface 'VALUE' (Wait max 1s)...
+[2026-07-17 00:09:28] [OPER] CFUN=0 after select, ret=1
+[2026-07-17 00:09:29] [OPER] CFUN=1, ret=1, waiting 10s for registration
+[2026-07-17 00:09:30] [OPER] COPS=1 VALUE VALUE (ret=1 rsp=VALUE)
+[2026-07-17 00:09:31] [OPER] all 1 tries failed, COPS=0 to clear manual residue, ret=1
+[2026-07-17 00:09:32] [OPER] connection stable 10min, restoring automatic selection (COPS=0)
+[2026-07-17 00:09:33] [OPER] data call restart after round, ret=1
+[2026-07-17 00:09:34] [OPER] data call restart after scan failure, ret=1
+[2026-07-17 00:09:35] [OPER] data call stop before scan/select, ret=1
+[2026-07-17 00:09:36] [OPER] init failed (atc/nw service), operator-select disabled this run
+[2026-07-17 00:09:37] [OPER] late/unexpected scan callback dropped (async_index=1, round=1)
+[2026-07-17 00:09:38] [OPER] network scan start (timeout 1s)
+[2026-07-17 00:09:39] [OPER] network scan timeout after 1s
+[2026-07-17 00:09:40] [OPER] never-connected 1s with oper-select on, bypass gate, start selection round. REG=1
+[2026-07-17 00:09:41] [OPER] operator-select enabled (dualsim.json oper_select=1)
+[2026-07-17 00:09:42] [OPER] overseas operator-select (dualsim.json oper_select): 1
+[2026-07-17 00:09:43] [OPER] plmn queue stale (age>1s), clear and rescan
+[2026-07-17 00:09:44] [OPER] ql_atc_init failed, ret=1
+[2026-07-17 00:09:45] [OPER] ql_nw_init failed, ret=1
+[2026-07-17 00:09:46] [OPER] ql_nw_network_scan failed, ret=1
+[2026-07-17 00:09:47] [OPER] restore COPS=0, ret=1 rsp=VALUE
+[2026-07-17 00:09:48] [OPER] restore thread create failed
+[2026-07-17 00:09:49] [OPER] restore: AT+COPS? failed ret=1, skip
+[2026-07-17 00:09:50] [OPER] restore: mode=1, already automatic or unknown, no action
+[2026-07-17 00:09:51] [OPER] round done: VALUE
+[2026-07-17 00:09:52] [OPER] scan callback accepted (async_index=1, round=1)
+[2026-07-17 00:09:53] [OPER] scan done: 1 entries, 1 queued
+[2026-07-17 00:09:54] [OPER] scan issued, async_id=1 (round=1)
+[2026-07-17 00:09:55] [OPER] scan[1]: VALUE "VALUE" status=1 rat=1
+[2026-07-17 00:09:56] [OPER] selected VALUE
+[2026-07-17 00:09:57] [OPER] selection round end: VALUE (queue left=1)
+[2026-07-17 00:09:58] [OPER] selection round start (queue=1)
+[2026-07-17 00:09:59] [OPER] selection round stuck >35min (likely atc hang), feature halted until process restart
+[2026-07-17 00:10:00] [OPER] trying VALUE ...
+[2026-07-17 00:10:01] [OPER] worker thread create failed
+[2026-07-17 00:10:02] [PING] Ping 8.8.8.8 OK
+[2026-07-17 00:10:03] [RECOVERY L1] Restarting Data Call...
+[2026-07-17 00:10:04] [RECOVERY L1] Start OK. Waiting for reconnect.
+[2026-07-17 00:10:05] [RECOVERY L1] Start failed: 1 (REG:1)
+[2026-07-17 00:10:06] [RECOVERY L1] Stopping Data Call... REG=1
+[2026-07-17 00:10:07] [RECOVERY L2] Already connected (SDK auto-reconnected).
+[2026-07-17 00:10:08] [RECOVERY L2] RF ON. Waiting 10s for registration...
+[2026-07-17 00:10:09] [RECOVERY L2] Restarting Data Call...
+[2026-07-17 00:10:10] [RECOVERY L2] Start OK. Waiting for reconnect.
+[2026-07-17 00:10:11] [RECOVERY L2] Start failed: 1
+[2026-07-17 00:10:12] [RECOVERY L2] Toggling RF (Airplane Mode)... REG=1
+[2026-07-17 00:10:13] [RECOVERY L3] FATAL: Network down 35mins. Exiting for watchdog/init to reinitialize.
+[2026-07-17 00:10:14] [RECOVERY] LastErr: VALUE
+[2026-07-17 00:10:15] [RECOVERY] PDP state: VALUE
+[2026-07-17 00:10:16] [SIM] VALUE failed after 1 attempts; waiting for SIM reinitialization
+[2026-07-17 00:10:17] [SIM] VALUE failed after 1 attempts; waiting for a new SIM session
+[2026-07-17 00:10:18] [SIM] ICCID cached
+[2026-07-17 00:10:19] [SIM] IMSI cached
+[2026-07-17 00:10:20] [SIM] filled missing VALUE via AT
+[2026-07-17 00:10:21] [SLOT] active now VALUE (card READY)
+[2026-07-17 00:10:22] [SLOT] cold probe VALUE: score=1
+[2026-07-17 00:10:23] [SLOT] cold select result: best=VALUE (score=1) -> drive VALUE
+[2026-07-17 00:10:24] [SLOT] cold select: probing both physical slots (data-verified)
+[2026-07-17 00:10:25] [SLOT] config: 1 missing key(s) merged into dualsim.json
+[2026-07-17 00:10:26] [SLOT] config: VALUE absent -> seeded defaults (enable=1)
+[2026-07-17 00:10:27] [SLOT] config: VALUE parse fail, use defaults
+[2026-07-17 00:10:28] [SLOT] config: loaded VALUE
+[2026-07-17 00:10:29] [SLOT] config: no VALUE, seed write failed, use built-in defaults
+[2026-07-17 00:10:30] [SLOT] cur ICCID: VALUE (VALUE)
+[2026-07-17 00:10:31] [SLOT] data start OK
+[2026-07-17 00:10:32] [SLOT] data start fail ret=1
+[2026-07-17 00:10:33] [SLOT] data start: already connected (SDK auto)
+[2026-07-17 00:10:34] [SLOT] fast-boot: HIT VALUE (ping ok), skip other slot
+[2026-07-17 00:10:35] [SLOT] fast-boot: PDP not up in 1s, fall back to cold select
+[2026-07-17 00:10:36] [SLOT] fast-boot: last-good VALUE not ready, fall back
+[2026-07-17 00:10:37] [SLOT] fast-boot: no valid last-good, fall back to cold select
+[2026-07-17 00:10:38] [SLOT] fast-boot: ping never ok in 1s, fall back to cold select
+[2026-07-17 00:10:39] [SLOT] fast-boot: try last-good VALUE
+[2026-07-17 00:10:40] [SLOT] init: enable=1 primary_phy=1(VALUE) switch_after=1s denied_after=1s(0=follow) cooldown=1s budget=1 fast_boot=1 last_good_ttl=1s data_dead_settle=1s weak_csq=1 probe_back=1s(0=off)
+[2026-07-17 00:10:41] [SLOT] last-good VALUE expired/invalid (age=1s, ttl=1s), ignore
+[2026-07-17 00:10:42] [SLOT] mark last-good VALUE
+[2026-07-17 00:10:43] [SLOT] mark last-good VALUE FAILED: VALUE (next boots fall back to cold select)
+[2026-07-17 00:10:44] [SLOT] new card not READY (ABSENT/empty?) VALUE
+[2026-07-17 00:10:45] [SLOT] param_alloc failed, start without config
+[2026-07-17 00:10:46] [SLOT] probe VALUE: no card/not ready, skip
+[2026-07-17 00:10:47] [SLOT] probe RAT=1 (+1)
+[2026-07-17 00:10:48] [SLOT] probe score: REG=1 CSQ=1 -> score=1
+[2026-07-17 00:10:49] [SLOT] probe-back(VALUE): current VALUE score=1, probing VALUE
+[2026-07-17 00:10:50] [SLOT] probe-back: VALUE not ready, switch back
+[2026-07-17 00:10:51] [SLOT] probe-back: VALUE rejected (score 1 vs 1VALUE), switch back
+[2026-07-17 00:10:52] [SLOT] probe-back: VALUE wins (1 > 1VALUE), migrate
+[2026-07-17 00:10:53] [SLOT] probe-back: switch back FAILED, leave to recovery
+[2026-07-17 00:10:54] [SLOT] residency=fallback (forced switch), last-good kept unchanged
+[2026-07-17 00:10:55] [SLOT] slot select done, Fast-Fail timer rebased.
+[2026-07-17 00:10:56] [SLOT] switch failed r=1 (keep start_fail_ts for L3)
+[2026-07-17 00:10:57] [SLOT] switch failed ret=1, budget still consumed
+[2026-07-17 00:10:58] [SLOT] switch to VALUE
+[2026-07-17 00:10:59] [SLOT] switch_slot FAIL ret=1
+[2026-07-17 00:11:00] [SLOT] switching to role=VALUE (VALUE)
+[2026-07-17 00:11:01] [SLOT] trigger(VALUE): down 1s REG=1 CSQ=1 count=1/1 -> switch card
+[2026-07-17 00:11:02] [TRAFFIC] sample/persist skipped count=1 reason=VALUE
+[2026-07-17 00:11:03] [TZ] Failed to parse timezone from date -R response
+[2026-07-17 00:11:04] [TZ] Parsed timezone: tz=1 (saved to VALUE)
+[2026-07-17 00:11:05] [TZ] date -R response: 
 OK
-[2026-07-17 00:11:05] [TZ] date -R returned empty response
-[2026-07-17 00:11:06] [VERSION] Failed to publish VALUE: VALUE
-[2026-07-17 00:11:07] [WARNING] AT+CSQ no response
-[2026-07-17 00:11:08] [WARNING] Parse CSQ failed or no signal (RSSI=1)
-[2026-07-17 00:11:09] [WARNING] Registration Denied! Code 3.
-[2026-07-17 00:11:10] [WARN] NW service init failed, ret=1; heartbeat will keep N/A and retry.
-[2026-07-17 00:11:11] [WARN] apn set failed
-[2026-07-17 00:11:12] [WARN] ql_data_call_param_alloc failed, starting without APN config
-[2026-07-17 00:11:13] [WARN] ql_sim_get_card_info failed, ST_SIM will fall back to AT+CPIN?
-[2026-07-17 00:11:14] [WARN] sim_init failed (ret=1). SIM SDK callback may not work, ST_SIM will fall back to AT+CPIN? polling.
-[2026-07-17 00:11:15] ccinet0 interface is ready. Program continuing...
-[2026-07-17 00:11:16] 重置 CFUN
-2026-07-17 00:11:17.000  1000  1000 I DIAL: is AP mode 
-2026-07-17 00:11:18.000  1000  1000 I DIAL: is STA mode 
-2026-07-17 00:11:19.000  1000  1000 I DIAL: AT+QLTS Ret Success:VALUE
-2026-07-17 00:11:20.000  1000  1000 I DIAL: Dial_st: dial_stat_cereg_check success
-2026-07-17 00:11:21.000  1000  1000 I DIAL: Dial_st: dial_stat_init success
-2026-07-17 00:11:22.000  1000  1000 I DIAL: Dial_st: dial_stat_precondition_check success
-2026-07-17 00:11:23.000  1000  1000 I DIAL: Dial_st: dial_stat_reg_check success
-2026-07-17 00:11:24.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_check success
-2026-07-17 00:11:25.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_init success
-2026-07-17 00:11:26.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_op success
-2026-07-17 00:11:27.000  1000  1000 I DIAL: Dial_st: get profile index:1
-2026-07-17 00:11:28.000  1000  1000 I DIAL: No Oper Info
-2026-07-17 00:11:29.000  1000  1000 I DIAL: No is_oper_select
-2026-07-17 00:11:30.000  1000  1000 I DIAL: Request cops info
-2026-07-17 00:11:31.000  1000  1000 I DIAL: oper 1: VALUE
-2026-07-17 00:11:32.000  1000  1000 I DIAL: oper size: 1
+[2026-07-17 00:11:06] [TZ] date -R returned empty response
+[2026-07-17 00:11:07] [VERSION] Failed to publish VALUE: VALUE
+[2026-07-17 00:11:08] [WARNING] AT+CSQ no response
+[2026-07-17 00:11:09] [WARNING] Parse CSQ failed or no signal (RSSI=1)
+[2026-07-17 00:11:10] [WARNING] Registration Denied! Code 3.
+[2026-07-17 00:11:11] [WARN] NW service init failed, ret=1; heartbeat will keep N/A and retry.
+[2026-07-17 00:11:12] [WARN] apn set failed
+[2026-07-17 00:11:13] [WARN] ql_data_call_param_alloc failed, starting without APN config
+[2026-07-17 00:11:14] [WARN] ql_sim_get_card_info failed, ST_SIM will fall back to AT+CPIN?
+[2026-07-17 00:11:15] [WARN] sim_init failed (ret=1). SIM SDK callback may not work, ST_SIM will fall back to AT+CPIN? polling.
+[2026-07-17 00:11:16] ccinet0 interface is ready. Program continuing...
+[2026-07-17 00:11:17] 重置 CFUN
+2026-07-17 00:11:18.000  1000  1000 I DIAL: is AP mode 
+2026-07-17 00:11:19.000  1000  1000 I DIAL: is STA mode 
+2026-07-17 00:11:20.000  1000  1000 I DIAL: AT+QLTS Ret Success:VALUE
+2026-07-17 00:11:21.000  1000  1000 I DIAL: Dial_st: dial_stat_cereg_check success
+2026-07-17 00:11:22.000  1000  1000 I DIAL: Dial_st: dial_stat_init success
+2026-07-17 00:11:23.000  1000  1000 I DIAL: Dial_st: dial_stat_precondition_check success
+2026-07-17 00:11:24.000  1000  1000 I DIAL: Dial_st: dial_stat_reg_check success
+2026-07-17 00:11:25.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_check success
+2026-07-17 00:11:26.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_init success
+2026-07-17 00:11:27.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_op success
+2026-07-17 00:11:28.000  1000  1000 I DIAL: Dial_st: get profile index:1
+2026-07-17 00:11:29.000  1000  1000 I DIAL: No Oper Info
+2026-07-17 00:11:30.000  1000  1000 I DIAL: No is_oper_select
+2026-07-17 00:11:31.000  1000  1000 I DIAL: Request cops info
+2026-07-17 00:11:32.000  1000  1000 I DIAL: oper 1: VALUE
 2026-07-17 00:11:33.000  1000  1000 I DIAL: oper size: 1
-2026-07-17 00:11:34.000  1000  1000 I DIAL: start to get apn obj
-2026-07-17 00:11:35.000  1000  1000 I DIAL: supplier: VALUE: 
-2026-07-17 00:11:36.000  1000  1000 I DIAL: AT+COPS=? Ret:VALUE
-2026-07-17 00:11:37.000  1000  1000 I DIAL: AT+QLTS Ret Failed:VALUE
-2026-07-17 00:11:38.000  1000  1000 I DIAL: Add Oper Number: VALUE
-2026-07-17 00:11:39.000  1000  1000 I DIAL: Dial_st: dial_stat_cereg_check failed
-2026-07-17 00:11:40.000  1000  1000 I DIAL: Dial_st: dial_stat_init failed
-2026-07-17 00:11:41.000  1000  1000 I DIAL: Dial_st: dial_stat_precondition_check failed
-2026-07-17 00:11:42.000  1000  1000 I DIAL: Dial_st: dial_stat_reg_check failed
-2026-07-17 00:11:43.000  1000  1000 I DIAL: Dial_st: dial_stat_reg_check failed 
-2026-07-17 00:11:44.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_check failed
-2026-07-17 00:11:45.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_init error
-2026-07-17 00:11:46.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_op failed
-2026-07-17 00:11:47.000  1000  1000 I DIAL: Failed to read /proc/uptime
-2026-07-17 00:11:48.000  1000  1000 I DIAL: Module reset skipped. Interval between resets is too short.
-2026-07-17 00:11:49.000  1000  1000 I DIAL: Module reset skipped. System uptime is less than 10 minutes.
-2026-07-17 00:11:50.000  1000  1000 I DIAL: Oper Info: VALUE scanf ret:1
-2026-07-17 00:11:51.000  1000  1000 I DIAL: Parse: VALUE Error
-2026-07-17 00:11:52.000  1000  1000 I DIAL: Request cops info
-2026-07-17 00:11:53.000  1000  1000 I DIAL: Request cops info 
-2026-07-17 00:11:54.000  1000  1000 I DIAL: Request cops info failed with retry 
-2026-07-17 00:11:55.000  1000  1000 I DIAL: Request cops info failed with retry:1
-2026-07-17 00:11:56.000  1000  1000 I DIAL: SIM card init failed
-2026-07-17 00:11:57.000  1000  1000 I DIAL: SIM card init ok 
-2026-07-17 00:11:58.000  1000  1000 I DIAL: Unable to read SIM card number 
-2026-07-17 00:11:59.000  1000  1000 I DIAL: cereg_check timeout (1s), policy=1
-2026-07-17 00:12:00.000  1000  1000 I DIAL: connection lost
-2026-07-17 00:12:01.000  1000  1000 I DIAL: connection lost 
-2026-07-17 00:12:02.000  1000  1000 I DIAL: dial init failed,check radio
-2026-07-17 00:12:03.000  1000  1000 I DIAL: dial time out, redial
-2026-07-17 00:12:04.000  1000  1000 I DIAL: dial time out, redial 
-2026-07-17 00:12:05.000  1000  1000 I DIAL: dial time out, redial from :VALUE
-2026-07-17 00:12:06.000  1000  1000 I DIAL: dial_stat_precondition_check failed 
-2026-07-17 00:12:07.000  1000  1000 I DIAL: dial_stat_start_call failed 
-2026-07-17 00:12:08.000  1000  1000 I DIAL: dial_stat_start_cfun
-2026-07-17 00:12:09.000  1000  1000 I DIAL: dial_stat_start_cfun 
-2026-07-17 00:12:10.000  1000  1000 I DIAL: dial_stat_stop_cfun 
-2026-07-17 00:12:11.000  1000  1000 I DIAL: fp is NULL
-2026-07-17 00:12:12.000  1000  1000 I DIAL: fread error
-2026-07-17 00:12:13.000  1000  1000 I DIAL: json_apn_array error
-2026-07-17 00:12:14.000  1000  1000 I DIAL: json_root is NULL
-2026-07-17 00:12:15.000  1000  1000 I DIAL: no data rx on net if, redial
-2026-07-17 00:12:16.000  1000  1000 I DIAL: no data rx on net if, redial 
-2026-07-17 00:12:17.000  1000  1000 I DIAL: p_apn_obj is NULL
-2026-07-17 00:12:18.000  1000  1000 I DIAL: reg_check timeout (1s), policy=1
-2026-07-17 00:12:19.000  1000  1000 I DIAL: sim card check failed, redial
-2026-07-17 00:12:20.000  1000  1000 I DIAL: the profile index 1 start data call failure: 0x1
-2026-07-17 00:12:21.000  1000  1000 I DIAL: the profile index 1 stop data call failure: 0x1
-2026-07-17 00:12:22.000  1000  1000 I DIAL: VALUE
-2026-07-17 00:12:23.000  1000  1000 I DIAL: VALUE Ret:VALUE
-2026-07-17 00:12:24.000  1000  1000 I DIAL: *************************************
-2026-07-17 00:12:25.000  1000  1000 I DIAL: ------oper size: 1
-2026-07-17 00:12:26.000  1000  1000 I DIAL: DYNAMIC OUTPUT (format determined at runtime)
-2026-07-17 00:12:27.000  1000  1000 I DIAL: AT+QLTS Ret Failed:VALUE
-2026-07-17 00:12:28.000  1000  1000 I DIAL: AT+QLTS Ret Success:VALUE
-2026-07-17 00:12:29.000  1000  1000 I DIAL: After CC DEQUE Size:1
+2026-07-17 00:11:34.000  1000  1000 I DIAL: oper size: 1
+2026-07-17 00:11:35.000  1000  1000 I DIAL: start to get apn obj
+2026-07-17 00:11:36.000  1000  1000 I DIAL: supplier: VALUE: 
+2026-07-17 00:11:37.000  1000  1000 I DIAL: AT+COPS=? Ret:VALUE
+2026-07-17 00:11:38.000  1000  1000 I DIAL: AT+QLTS Ret Failed:VALUE
+2026-07-17 00:11:39.000  1000  1000 I DIAL: Add Oper Number: VALUE
+2026-07-17 00:11:40.000  1000  1000 I DIAL: Dial_st: dial_stat_cereg_check failed
+2026-07-17 00:11:41.000  1000  1000 I DIAL: Dial_st: dial_stat_init failed
+2026-07-17 00:11:42.000  1000  1000 I DIAL: Dial_st: dial_stat_precondition_check failed
+2026-07-17 00:11:43.000  1000  1000 I DIAL: Dial_st: dial_stat_reg_check failed
+2026-07-17 00:11:44.000  1000  1000 I DIAL: Dial_st: dial_stat_reg_check failed 
+2026-07-17 00:11:45.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_check failed
+2026-07-17 00:11:46.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_init error
+2026-07-17 00:11:47.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_op failed
+2026-07-17 00:11:48.000  1000  1000 I DIAL: Failed to read /proc/uptime
+2026-07-17 00:11:49.000  1000  1000 I DIAL: Module reset skipped. Interval between resets is too short.
+2026-07-17 00:11:50.000  1000  1000 I DIAL: Module reset skipped. System uptime is less than 10 minutes.
+2026-07-17 00:11:51.000  1000  1000 I DIAL: Oper Info: VALUE scanf ret:1
+2026-07-17 00:11:52.000  1000  1000 I DIAL: Parse: VALUE Error
+2026-07-17 00:11:53.000  1000  1000 I DIAL: Request cops info
+2026-07-17 00:11:54.000  1000  1000 I DIAL: Request cops info 
+2026-07-17 00:11:55.000  1000  1000 I DIAL: Request cops info failed with retry 
+2026-07-17 00:11:56.000  1000  1000 I DIAL: Request cops info failed with retry:1
+2026-07-17 00:11:57.000  1000  1000 I DIAL: SIM card init failed
+2026-07-17 00:11:58.000  1000  1000 I DIAL: SIM card init ok 
+2026-07-17 00:11:59.000  1000  1000 I DIAL: Unable to read SIM card number 
+2026-07-17 00:12:00.000  1000  1000 I DIAL: cereg_check timeout (1s), policy=1
+2026-07-17 00:12:01.000  1000  1000 I DIAL: connection lost
+2026-07-17 00:12:02.000  1000  1000 I DIAL: connection lost 
+2026-07-17 00:12:03.000  1000  1000 I DIAL: dial init failed,check radio
+2026-07-17 00:12:04.000  1000  1000 I DIAL: dial time out, redial
+2026-07-17 00:12:05.000  1000  1000 I DIAL: dial time out, redial 
+2026-07-17 00:12:06.000  1000  1000 I DIAL: dial time out, redial from :VALUE
+2026-07-17 00:12:07.000  1000  1000 I DIAL: dial_stat_precondition_check failed 
+2026-07-17 00:12:08.000  1000  1000 I DIAL: dial_stat_start_call failed 
+2026-07-17 00:12:09.000  1000  1000 I DIAL: dial_stat_start_cfun
+2026-07-17 00:12:10.000  1000  1000 I DIAL: dial_stat_start_cfun 
+2026-07-17 00:12:11.000  1000  1000 I DIAL: dial_stat_stop_cfun 
+2026-07-17 00:12:12.000  1000  1000 I DIAL: fp is NULL
+2026-07-17 00:12:13.000  1000  1000 I DIAL: fread error
+2026-07-17 00:12:14.000  1000  1000 I DIAL: json_apn_array error
+2026-07-17 00:12:15.000  1000  1000 I DIAL: json_root is NULL
+2026-07-17 00:12:16.000  1000  1000 I DIAL: no data rx on net if, redial
+2026-07-17 00:12:17.000  1000  1000 I DIAL: no data rx on net if, redial 
+2026-07-17 00:12:18.000  1000  1000 I DIAL: p_apn_obj is NULL
+2026-07-17 00:12:19.000  1000  1000 I DIAL: reg_check timeout (1s), policy=1
+2026-07-17 00:12:20.000  1000  1000 I DIAL: sim card check failed, redial
+2026-07-17 00:12:21.000  1000  1000 I DIAL: the profile index 1 start data call failure: 0x1
+2026-07-17 00:12:22.000  1000  1000 I DIAL: the profile index 1 stop data call failure: 0x1
+2026-07-17 00:12:23.000  1000  1000 I DIAL: VALUE
+2026-07-17 00:12:24.000  1000  1000 I DIAL: VALUE Ret:VALUE
+2026-07-17 00:12:25.000  1000  1000 I DIAL: *************************************
+2026-07-17 00:12:26.000  1000  1000 I DIAL: ------oper size: 1
+2026-07-17 00:12:27.000  1000  1000 I DIAL: DYNAMIC OUTPUT (format determined at runtime)
+2026-07-17 00:12:28.000  1000  1000 I DIAL: AT+QLTS Ret Failed:VALUE
+2026-07-17 00:12:29.000  1000  1000 I DIAL: AT+QLTS Ret Success:VALUE
 2026-07-17 00:12:30.000  1000  1000 I DIAL: After CC DEQUE Size:1
-2026-07-17 00:12:31.000  1000  1000 I DIAL: Dial_st: Data_Call_Init_Precondition suc
-2026-07-17 00:12:32.000  1000  1000 I DIAL: Dial_st: dial_stat_init suc
-2026-07-17 00:12:33.000  1000  1000 I DIAL: Dial_st: dial_stat_reg_check suc
-2026-07-17 00:12:34.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_check suc
-2026-07-17 00:12:35.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_init suc
-2026-07-17 00:12:36.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_op suc
-2026-07-17 00:12:37.000  1000  1000 I DIAL: Dial_st: get profile index:1
-2026-07-17 00:12:38.000  1000  1000 I DIAL: Gateway address:     VALUE
-2026-07-17 00:12:39.000  1000  1000 I DIAL: IP family VALUE 
-2026-07-17 00:12:40.000  1000  1000 I DIAL: IPv4 address:        VALUE
-2026-07-17 00:12:41.000  1000  1000 I DIAL: IPv6 address:          VALUE
-2026-07-17 00:12:42.000  1000  1000 I DIAL: Initialization data call failure
-2026-07-17 00:12:43.000  1000  1000 I DIAL: Interface Name:  VALUE
-2026-07-17 00:12:44.000  1000  1000 I DIAL: Module reset requested
-2026-07-17 00:12:45.000  1000  1000 I DIAL: Module reset skipped: reboot is disabled in this build.
-2026-07-17 00:12:46.000  1000  1000 I DIAL: Module reset successful and ATI returned correct version.
-2026-07-17 00:12:47.000  1000  1000 I DIAL: Module reset suppressed by boot guard: uptime=1.0s, threshold=1s
-2026-07-17 00:12:48.000  1000  1000 I DIAL: Module reset suppressed by cooldown: elapsed=1.0s, threshold=1s
-2026-07-17 00:12:49.000  1000  1000 I DIAL: Net Connected
-2026-07-17 00:12:50.000  1000  1000 I DIAL: Net disconnected, and reason code 0x1
-2026-07-17 00:12:51.000  1000  1000 I DIAL: Pre CC DEQUE Size:1
+2026-07-17 00:12:31.000  1000  1000 I DIAL: After CC DEQUE Size:1
+2026-07-17 00:12:32.000  1000  1000 I DIAL: Dial_st: Data_Call_Init_Precondition suc
+2026-07-17 00:12:33.000  1000  1000 I DIAL: Dial_st: dial_stat_init suc
+2026-07-17 00:12:34.000  1000  1000 I DIAL: Dial_st: dial_stat_reg_check suc
+2026-07-17 00:12:35.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_check suc
+2026-07-17 00:12:36.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_init suc
+2026-07-17 00:12:37.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_op suc
+2026-07-17 00:12:38.000  1000  1000 I DIAL: Dial_st: get profile index:1
+2026-07-17 00:12:39.000  1000  1000 I DIAL: Gateway address:     VALUE
+2026-07-17 00:12:40.000  1000  1000 I DIAL: IP family VALUE 
+2026-07-17 00:12:41.000  1000  1000 I DIAL: IPv4 address:        VALUE
+2026-07-17 00:12:42.000  1000  1000 I DIAL: IPv6 address:          VALUE
+2026-07-17 00:12:43.000  1000  1000 I DIAL: Initialization data call failure
+2026-07-17 00:12:44.000  1000  1000 I DIAL: Interface Name:  VALUE
+2026-07-17 00:12:45.000  1000  1000 I DIAL: Module reset requested
+2026-07-17 00:12:46.000  1000  1000 I DIAL: Module reset skipped: reboot is disabled in this build.
+2026-07-17 00:12:47.000  1000  1000 I DIAL: Module reset successful and ATI returned correct version.
+2026-07-17 00:12:48.000  1000  1000 I DIAL: Module reset suppressed by boot guard: uptime=1.0s, threshold=1s
+2026-07-17 00:12:49.000  1000  1000 I DIAL: Module reset suppressed by cooldown: elapsed=1.0s, threshold=1s
+2026-07-17 00:12:50.000  1000  1000 I DIAL: Net Connected
+2026-07-17 00:12:51.000  1000  1000 I DIAL: Net disconnected, and reason code 0x1
 2026-07-17 00:12:52.000  1000  1000 I DIAL: Pre CC DEQUE Size:1
-2026-07-17 00:12:53.000  1000  1000 I DIAL: Primary DNS address: VALUE
-2026-07-17 00:12:54.000  1000  1000 I DIAL: Request cops info failed with retry:1
-2026-07-17 00:12:55.000  1000  1000 I DIAL: Resetting module...
-2026-07-17 00:12:56.000  1000  1000 I DIAL: Retry failed, remove oper:VALUE
-2026-07-17 00:12:57.000  1000  1000 I DIAL: Retry failed, remove oper:VALUE success
-2026-07-17 00:12:58.000  1000  1000 I DIAL: Second DNS address:  VALUE
-2026-07-17 00:12:59.000  1000  1000 I DIAL: apn not found in json, use default apn
-2026-07-17 00:13:00.000  1000  1000 I DIAL: apn: VALUE, iccid: VALUE, usrname: VALUE, pwd: VALUE
-2026-07-17 00:13:01.000  1000  1000 I DIAL: cereg_n: 1, stat_cereg:1
-2026-07-17 00:13:02.000  1000  1000 I DIAL: cfun start response: 
+2026-07-17 00:12:53.000  1000  1000 I DIAL: Pre CC DEQUE Size:1
+2026-07-17 00:12:54.000  1000  1000 I DIAL: Primary DNS address: VALUE
+2026-07-17 00:12:55.000  1000  1000 I DIAL: Request cops info failed with retry:1
+2026-07-17 00:12:56.000  1000  1000 I DIAL: Resetting module...
+2026-07-17 00:12:57.000  1000  1000 I DIAL: Retry failed, remove oper:VALUE
+2026-07-17 00:12:58.000  1000  1000 I DIAL: Retry failed, remove oper:VALUE success
+2026-07-17 00:12:59.000  1000  1000 I DIAL: Second DNS address:  VALUE
+2026-07-17 00:13:00.000  1000  1000 I DIAL: apn not found in json, use default apn
+2026-07-17 00:13:01.000  1000  1000 I DIAL: apn: VALUE, iccid: VALUE, usrname: VALUE, pwd: VALUE
+2026-07-17 00:13:02.000  1000  1000 I DIAL: cereg_n: 1, stat_cereg:1
+2026-07-17 00:13:03.000  1000  1000 I DIAL: cfun start response: 
 OK
-2026-07-17 00:13:03.000  1000  1000 I DIAL: cfun stop response: 
+2026-07-17 00:13:04.000  1000  1000 I DIAL: cfun stop response: 
 OK
-2026-07-17 00:13:04.000  1000  1000 I DIAL: dial_stat_stop_cfun
-2026-07-17 00:13:05.000  1000  1000 I DIAL: iccid read from json:VALUE, iccid:VALUE
-2026-07-17 00:13:06.000  1000  1000 I DIAL: matched APN config: apn=VALUE, iccid=VALUE, username_set=VALUE, password_set=VALUE
-2026-07-17 00:13:07.000  1000  1000 I DIAL: net connected
-2026-07-17 00:13:08.000  1000  1000 I DIAL: nw_get_connect_state ret: 1
-2026-07-17 00:13:09.000  1000  1000 I DIAL: oper 1: VALUE
-2026-07-17 00:13:10.000  1000  1000 I DIAL: oper size: 1
-2026-07-17 00:13:11.000  1000  1000 I DIAL: profile id 1 
-2026-07-17 00:13:12.000  1000  1000 I DIAL: stat_cereg:1
-2026-07-17 00:13:13.000  1000  1000 I DIAL: the profile index 1 start data call failure: 0x1
-2026-07-17 00:13:14.000  1000  1000 I DIAL: the profile index 1 start data call success
-2026-07-17 00:13:15.000  1000  1000 I DIAL: the profile index 1 stop data call success
-2026-07-17 00:13:16.000  1000  1000 I DIAL: AT+COPS=? Ret:VALUE
-2026-07-17 00:13:17.000  1000  1000 I DIAL: Add Oper Number: VALUE
-2026-07-17 00:13:18.000  1000  1000 I DIAL: Dial_st: dial_stat_precondition_check failed
-2026-07-17 00:13:19.000  1000  1000 I DIAL: Dial_st: dial_stat_reg_check failed
-2026-07-17 00:13:20.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_check failed
-2026-07-17 00:13:21.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_init error
-2026-07-17 00:13:22.000  1000  1000 I DIAL: Get Connect status: 1 with failure: errno:0x1
-2026-07-17 00:13:23.000  1000  1000 I DIAL: Oper Info: VALUE scanf ret:1
-2026-07-17 00:13:24.000  1000  1000 I DIAL: Parse: VALUE Error
-2026-07-17 00:13:25.000  1000  1000 I DIAL: QL_MCM_SIM_Client_Init failed with error code: VALUE
-2026-07-17 00:13:26.000  1000  1000 I DIAL: QL_MCM_SIM_GetICCID error: VALUE
-2026-07-17 00:13:27.000  1000  1000 I DIAL: QL_MCM_SIM_GetICCID error:VALUE
-2026-07-17 00:13:28.000  1000  1000 I DIAL: QL_MCM_SIM_GetIMSI error: VALUE
-2026-07-17 00:13:29.000  1000  1000 I DIAL: QL_MCM_SIM_GetIMSI error:VALUE
-2026-07-17 00:13:30.000  1000  1000 I DIAL: Request cops info
-2026-07-17 00:13:31.000  1000  1000 I DIAL: apn add failed
-2026-07-17 00:13:32.000  1000  1000 I DIAL: at_init failed (smd_fd<0): AT port unavailable, modem control will not work
-2026-07-17 00:13:33.000  1000  1000 I DIAL: connection lost
-2026-07-17 00:13:34.000  1000  1000 I DIAL: dial time out, redial
-2026-07-17 00:13:35.000  1000  1000 I DIAL: dial_mng_new failed (out of memory?), aborting
-2026-07-17 00:13:36.000  1000  1000 I DIAL: dial_stat_start_cfun
-2026-07-17 00:13:37.000  1000  1000 I DIAL: getifaddrs error
-2026-07-17 00:13:38.000  1000  1000 I DIAL: getnameinfo() failed: VALUE
-2026-07-17 00:13:39.000  1000  1000 I DIAL: no data rx on net if, redial
-2026-07-17 00:13:40.000  1000  1000 I DIAL: nw_get_if_statistics_rx_packets: if_name is NULL
-2026-07-17 00:13:41.000  1000  1000 I DIAL: nw_get_rmnet_rx_packets_sum: opendir failed: VALUE
-2026-07-17 00:13:42.000  1000  1000 I DIAL: open statistics file: VALUE failed
-2026-07-17 00:13:43.000  1000  1000 I DIAL: the profile index 1 stop data call failure: 0x1
-2026-07-17 00:13:44.000  1000  1000 I DIAL: VALUE
+2026-07-17 00:13:05.000  1000  1000 I DIAL: dial_stat_stop_cfun
+2026-07-17 00:13:06.000  1000  1000 I DIAL: iccid read from json:VALUE, iccid:VALUE
+2026-07-17 00:13:07.000  1000  1000 I DIAL: matched APN config: apn=VALUE, iccid=VALUE, username_set=VALUE, password_set=VALUE
+2026-07-17 00:13:08.000  1000  1000 I DIAL: net connected
+2026-07-17 00:13:09.000  1000  1000 I DIAL: nw_get_connect_state ret: 1
+2026-07-17 00:13:10.000  1000  1000 I DIAL: oper 1: VALUE
+2026-07-17 00:13:11.000  1000  1000 I DIAL: oper size: 1
+2026-07-17 00:13:12.000  1000  1000 I DIAL: profile id 1 
+2026-07-17 00:13:13.000  1000  1000 I DIAL: stat_cereg:1
+2026-07-17 00:13:14.000  1000  1000 I DIAL: the profile index 1 start data call failure: 0x1
+2026-07-17 00:13:15.000  1000  1000 I DIAL: the profile index 1 start data call success
+2026-07-17 00:13:16.000  1000  1000 I DIAL: the profile index 1 stop data call success
+2026-07-17 00:13:17.000  1000  1000 I DIAL: AT+COPS=? Ret:VALUE
+2026-07-17 00:13:18.000  1000  1000 I DIAL: Add Oper Number: VALUE
+2026-07-17 00:13:19.000  1000  1000 I DIAL: Dial_st: dial_stat_precondition_check failed
+2026-07-17 00:13:20.000  1000  1000 I DIAL: Dial_st: dial_stat_reg_check failed
+2026-07-17 00:13:21.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_check failed
+2026-07-17 00:13:22.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_init error
+2026-07-17 00:13:23.000  1000  1000 I DIAL: Get Connect status: 1 with failure: errno:0x1
+2026-07-17 00:13:24.000  1000  1000 I DIAL: Oper Info: VALUE scanf ret:1
+2026-07-17 00:13:25.000  1000  1000 I DIAL: Parse: VALUE Error
+2026-07-17 00:13:26.000  1000  1000 I DIAL: QL_MCM_SIM_Client_Init failed with error code: VALUE
+2026-07-17 00:13:27.000  1000  1000 I DIAL: QL_MCM_SIM_GetICCID error: VALUE
+2026-07-17 00:13:28.000  1000  1000 I DIAL: QL_MCM_SIM_GetICCID error:VALUE
+2026-07-17 00:13:29.000  1000  1000 I DIAL: QL_MCM_SIM_GetIMSI error: VALUE
+2026-07-17 00:13:30.000  1000  1000 I DIAL: QL_MCM_SIM_GetIMSI error:VALUE
+2026-07-17 00:13:31.000  1000  1000 I DIAL: Request cops info
+2026-07-17 00:13:32.000  1000  1000 I DIAL: apn add failed
+2026-07-17 00:13:33.000  1000  1000 I DIAL: at_init failed (smd_fd<0): AT port unavailable, modem control will not work
+2026-07-17 00:13:34.000  1000  1000 I DIAL: connection lost
+2026-07-17 00:13:35.000  1000  1000 I DIAL: dial time out, redial
+2026-07-17 00:13:36.000  1000  1000 I DIAL: dial_mng_new failed (out of memory?), aborting
+2026-07-17 00:13:37.000  1000  1000 I DIAL: dial_stat_start_cfun
+2026-07-17 00:13:38.000  1000  1000 I DIAL: getifaddrs error
+2026-07-17 00:13:39.000  1000  1000 I DIAL: getnameinfo() failed: VALUE
+2026-07-17 00:13:40.000  1000  1000 I DIAL: no data rx on net if, redial
+2026-07-17 00:13:41.000  1000  1000 I DIAL: nw_get_if_statistics_rx_packets: if_name is NULL
+2026-07-17 00:13:42.000  1000  1000 I DIAL: nw_get_rmnet_rx_packets_sum: opendir failed: VALUE
+2026-07-17 00:13:43.000  1000  1000 I DIAL: open statistics file: VALUE failed
+2026-07-17 00:13:44.000  1000  1000 I DIAL: the profile index 1 stop data call failure: 0x1
 2026-07-17 00:13:45.000  1000  1000 I DIAL: VALUE
-2026-07-17 00:13:46.000  1000  1000 I DIAL: VALUE Ret:VALUE
-2026-07-17 00:13:47.000  1000  1000 I DIAL: *************************************
-2026-07-17 00:13:48.000  1000  1000 I DIAL: ------oper size: 1
-2026-07-17 00:13:49.000  1000  1000 I DIAL: < select error >
-2026-07-17 00:13:50.000  1000  1000 I DIAL: < time out >
-2026-07-17 00:13:51.000  1000  1000 I DIAL: DYNAMIC OUTPUT (format determined at runtime)
-2026-07-17 00:13:52.000  1000  1000 I DIAL: ADD APN :VALUE
-2026-07-17 00:13:53.000  1000  1000 I DIAL: ADD APN list with ret:1
-2026-07-17 00:13:54.000  1000  1000 I DIAL: APN List Count:1
-2026-07-17 00:13:55.000  1000  1000 I DIAL: APN List:1,VALUE
-2026-07-17 00:13:56.000  1000  1000 I DIAL: AT+QLTS Ret Failed:VALUE
-2026-07-17 00:13:57.000  1000  1000 I DIAL: AT+QLTS Ret Success:VALUE
-2026-07-17 00:13:58.000  1000  1000 I DIAL: After CC DEQUE Size:1
-2026-07-17 00:13:59.000  1000  1000 I DIAL: Dial_st: Data_Call_Init_Precondition suc
-2026-07-17 00:14:00.000  1000  1000 I DIAL: Dial_st: dial_stat_init suc
-2026-07-17 00:14:01.000  1000  1000 I DIAL: Dial_st: dial_stat_reg_check suc
-2026-07-17 00:14:02.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_check suc
-2026-07-17 00:14:03.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_init suc
-2026-07-17 00:14:04.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_op suc
-2026-07-17 00:14:05.000  1000  1000 I DIAL: Dial_st: get profile index:1
-2026-07-17 00:14:06.000  1000  1000 I DIAL: Gateway address:     VALUE
-2026-07-17 00:14:07.000  1000  1000 I DIAL: Get APN list failure
-2026-07-17 00:14:08.000  1000  1000 I DIAL: IP family VALUE 
-2026-07-17 00:14:09.000  1000  1000 I DIAL: IPv4 address:        VALUE
-2026-07-17 00:14:10.000  1000  1000 I DIAL: IPv6 address:          VALUE
-2026-07-17 00:14:11.000  1000  1000 I DIAL: Initialization data call failure
-2026-07-17 00:14:12.000  1000  1000 I DIAL: Interface Name:  VALUE
-2026-07-17 00:14:13.000  1000  1000 I DIAL: Loaded Tz:1, Set Tz:1
-2026-07-17 00:14:14.000  1000  1000 I DIAL: Net Connected
-2026-07-17 00:14:15.000  1000  1000 I DIAL: Net disconnected, and reason code 0x1
-2026-07-17 00:14:16.000  1000  1000 I DIAL: Pre CC DEQUE Size:1
-2026-07-17 00:14:17.000  1000  1000 I DIAL: Primary DNS address: VALUE
-2026-07-17 00:14:18.000  1000  1000 I DIAL: QL_MCM_SIM_GetCardStatus failed with ret: 0x1
-2026-07-17 00:14:19.000  1000  1000 I DIAL: Request cops info failed with retry:1
-2026-07-17 00:14:20.000  1000  1000 I DIAL: Second DNS address:  VALUE
-2026-07-17 00:14:21.000  1000  1000 I DIAL: Set apn failed
-2026-07-17 00:14:22.000  1000  1000 I DIAL: TZ:1
-2026-07-17 00:14:23.000  1000  1000 I DIAL: Version: 1.1
-2026-07-17 00:14:24.000  1000  1000 I DIAL: Version: VALUE
-2026-07-17 00:14:25.000  1000  1000 I DIAL: apn not found, use default apn with user name: VALUE, pwd: VALUE
-2026-07-17 00:14:26.000  1000  1000 I DIAL: apn parse error
-2026-07-17 00:14:27.000  1000  1000 I DIAL: apn set with profile_idx: 1, apn_name: VALUE, username: VALUE, password: VALUE
-2026-07-17 00:14:28.000  1000  1000 I DIAL: apn: VALUE, iccid: VALUE, usrname: VALUE, pwd: VALUE
-2026-07-17 00:14:29.000  1000  1000 I DIAL: cfun start response: 
+2026-07-17 00:13:46.000  1000  1000 I DIAL: VALUE
+2026-07-17 00:13:47.000  1000  1000 I DIAL: VALUE Ret:VALUE
+2026-07-17 00:13:48.000  1000  1000 I DIAL: *************************************
+2026-07-17 00:13:49.000  1000  1000 I DIAL: ------oper size: 1
+2026-07-17 00:13:50.000  1000  1000 I DIAL: < select error >
+2026-07-17 00:13:51.000  1000  1000 I DIAL: < time out >
+2026-07-17 00:13:52.000  1000  1000 I DIAL: DYNAMIC OUTPUT (format determined at runtime)
+2026-07-17 00:13:53.000  1000  1000 I DIAL: ADD APN :VALUE
+2026-07-17 00:13:54.000  1000  1000 I DIAL: ADD APN list with ret:1
+2026-07-17 00:13:55.000  1000  1000 I DIAL: APN List Count:1
+2026-07-17 00:13:56.000  1000  1000 I DIAL: APN List:1,VALUE
+2026-07-17 00:13:57.000  1000  1000 I DIAL: AT+QLTS Ret Failed:VALUE
+2026-07-17 00:13:58.000  1000  1000 I DIAL: AT+QLTS Ret Success:VALUE
+2026-07-17 00:13:59.000  1000  1000 I DIAL: After CC DEQUE Size:1
+2026-07-17 00:14:00.000  1000  1000 I DIAL: Dial_st: Data_Call_Init_Precondition suc
+2026-07-17 00:14:01.000  1000  1000 I DIAL: Dial_st: dial_stat_init suc
+2026-07-17 00:14:02.000  1000  1000 I DIAL: Dial_st: dial_stat_reg_check suc
+2026-07-17 00:14:03.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_check suc
+2026-07-17 00:14:04.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_init suc
+2026-07-17 00:14:05.000  1000  1000 I DIAL: Dial_st: dial_stat_sim_op suc
+2026-07-17 00:14:06.000  1000  1000 I DIAL: Dial_st: get profile index:1
+2026-07-17 00:14:07.000  1000  1000 I DIAL: Gateway address:     VALUE
+2026-07-17 00:14:08.000  1000  1000 I DIAL: Get APN list failure
+2026-07-17 00:14:09.000  1000  1000 I DIAL: IP family VALUE 
+2026-07-17 00:14:10.000  1000  1000 I DIAL: IPv4 address:        VALUE
+2026-07-17 00:14:11.000  1000  1000 I DIAL: IPv6 address:          VALUE
+2026-07-17 00:14:12.000  1000  1000 I DIAL: Initialization data call failure
+2026-07-17 00:14:13.000  1000  1000 I DIAL: Interface Name:  VALUE
+2026-07-17 00:14:14.000  1000  1000 I DIAL: Loaded Tz:1, Set Tz:1
+2026-07-17 00:14:15.000  1000  1000 I DIAL: Net Connected
+2026-07-17 00:14:16.000  1000  1000 I DIAL: Net disconnected, and reason code 0x1
+2026-07-17 00:14:17.000  1000  1000 I DIAL: Pre CC DEQUE Size:1
+2026-07-17 00:14:18.000  1000  1000 I DIAL: Primary DNS address: VALUE
+2026-07-17 00:14:19.000  1000  1000 I DIAL: QL_MCM_SIM_GetCardStatus failed with ret: 0x1
+2026-07-17 00:14:20.000  1000  1000 I DIAL: Request cops info failed with retry:1
+2026-07-17 00:14:21.000  1000  1000 I DIAL: Second DNS address:  VALUE
+2026-07-17 00:14:22.000  1000  1000 I DIAL: Set apn failed
+2026-07-17 00:14:23.000  1000  1000 I DIAL: TZ:1
+2026-07-17 00:14:24.000  1000  1000 I DIAL: Version: 1.1
+2026-07-17 00:14:25.000  1000  1000 I DIAL: Version: VALUE
+2026-07-17 00:14:26.000  1000  1000 I DIAL: apn not found, use default apn with user name: VALUE, pwd: VALUE
+2026-07-17 00:14:27.000  1000  1000 I DIAL: apn parse error
+2026-07-17 00:14:28.000  1000  1000 I DIAL: apn set with profile_idx: 1, apn_name: VALUE, username: VALUE, password: VALUE
+2026-07-17 00:14:29.000  1000  1000 I DIAL: apn: VALUE, iccid: VALUE, usrname: VALUE, pwd: VALUE
+2026-07-17 00:14:30.000  1000  1000 I DIAL: cfun start response: 
 OK
-2026-07-17 00:14:30.000  1000  1000 I DIAL: cfun stop response: 
+2026-07-17 00:14:31.000  1000  1000 I DIAL: cfun stop response: 
 OK
-2026-07-17 00:14:31.000  1000  1000 I DIAL: dial_stat_stop_cfun
-2026-07-17 00:14:32.000  1000  1000 I DIAL: found apn 1 name: VALUE, user name: VALUE, password: VALUE
-2026-07-17 00:14:33.000  1000  1000 I DIAL: fread
-2026-07-17 00:14:34.000  1000  1000 I DIAL: get ifaddrs with name: VALUE
-2026-07-17 00:14:35.000  1000  1000 I DIAL: getifaddrs
-2026-07-17 00:14:36.000  1000  1000 I DIAL: getnameinfo() failed: VALUE
-2026-07-17 00:14:37.000  1000  1000 I DIAL: iccid compared, src iccid VALUE, apn iccid VALUE
-2026-07-17 00:14:38.000  1000  1000 I DIAL: json parse apn error
-2026-07-17 00:14:39.000  1000  1000 I DIAL: net connected
-2026-07-17 00:14:40.000  1000  1000 I DIAL: nw_get_connect_state ret: 1
-2026-07-17 00:14:41.000  1000  1000 I DIAL: oper 1: VALUE
-2026-07-17 00:14:42.000  1000  1000 I DIAL: oper size: 1
-2026-07-17 00:14:43.000  1000  1000 I DIAL: profile id 1 
-2026-07-17 00:14:44.000  1000  1000 I DIAL: search ip: VALUE
-2026-07-17 00:14:45.000  1000  1000 I DIAL: set default profile failure
-2026-07-17 00:14:46.000  1000  1000 I DIAL: supplier: VALUE: 
-2026-07-17 00:14:47.000  1000  1000 I DIAL: the profile index 1 start data call failure: 0x1
-2026-07-17 00:14:48.000  1000  1000 I DIAL: the profile index 1 start data call success
-2026-07-17 00:14:49.000  1000  1000 I DIAL: the profile index 1 stop data call success
-2026-07-17 00:14:50.000  1000  1000 I DIAL: tx_packets = 1; rx_packets = 1; tx_bytes   = 1; rx_bytes   = 1
+2026-07-17 00:14:32.000  1000  1000 I DIAL: dial_stat_stop_cfun
+2026-07-17 00:14:33.000  1000  1000 I DIAL: found apn 1 name: VALUE, user name: VALUE, password: VALUE
+2026-07-17 00:14:34.000  1000  1000 I DIAL: fread
+2026-07-17 00:14:35.000  1000  1000 I DIAL: get ifaddrs with name: VALUE
+2026-07-17 00:14:36.000  1000  1000 I DIAL: getifaddrs
+2026-07-17 00:14:37.000  1000  1000 I DIAL: getnameinfo() failed: VALUE
+2026-07-17 00:14:38.000  1000  1000 I DIAL: iccid compared, src iccid VALUE, apn iccid VALUE
+2026-07-17 00:14:39.000  1000  1000 I DIAL: json parse apn error
+2026-07-17 00:14:40.000  1000  1000 I DIAL: net connected
+2026-07-17 00:14:41.000  1000  1000 I DIAL: nw_get_connect_state ret: 1
+2026-07-17 00:14:42.000  1000  1000 I DIAL: oper 1: VALUE
+2026-07-17 00:14:43.000  1000  1000 I DIAL: oper size: 1
+2026-07-17 00:14:44.000  1000  1000 I DIAL: profile id 1 
+2026-07-17 00:14:45.000  1000  1000 I DIAL: search ip: VALUE
+2026-07-17 00:14:46.000  1000  1000 I DIAL: set default profile failure
+2026-07-17 00:14:47.000  1000  1000 I DIAL: supplier: VALUE: 
+2026-07-17 00:14:48.000  1000  1000 I DIAL: the profile index 1 start data call failure: 0x1
+2026-07-17 00:14:49.000  1000  1000 I DIAL: the profile index 1 start data call success
+2026-07-17 00:14:50.000  1000  1000 I DIAL: the profile index 1 stop data call success
+2026-07-17 00:14:51.000  1000  1000 I DIAL: tx_packets = 1; rx_packets = 1; tx_bytes   = 1; rx_bytes   = 1
 VALUE
 VALUE Failed to receive message after 1 attempts: VALUE
 -> VALUE
@@ -1105,280 +1106,294 @@ open traffic database .........
 process complete Current time: VALUE
 setup NanoReqHandler -->VALUE
 DYNAMIC OUTPUT (format determined at runtime)
-[2026-07-17 00:18:14] DYNAMIC OUTPUT (format determined at runtime)
-[2026-07-17 00:18:15] EG25 modem_mng Version: VALUE
-[2026-07-17 00:18:16] Modem_mng Version: VALUE
-[2026-07-17 00:18:17] [APN] No Oper Info
-[2026-07-17 00:18:18] [APN] No is_oper_select
-[2026-07-17 00:18:19] [APN] apn not found in json, use default apn
-[2026-07-17 00:18:20] [APN] fp is NULL
-[2026-07-17 00:18:21] [APN] fread error
-[2026-07-17 00:18:22] [APN] iccid read from json:VALUE, iccid:VALUE
-[2026-07-17 00:18:23] [APN] json_apn_array error
-[2026-07-17 00:18:24] [APN] json_root is NULL
-[2026-07-17 00:18:25] [APN] matched config | apn=VALUE iccid_prefix=VALUE username_set=VALUE password_set=VALUE
-[2026-07-17 00:18:26] [APN] selected: apn="VALUE" profile=1 is_oper_select=1 (iccid-match="VALUE")
-[2026-07-17 00:18:27] [APN] supplier: VALUE
-[2026-07-17 00:18:28] [CELL CHANGE] VALUE -> VALUE | VALUE
-[2026-07-17 00:18:29] [CELL] Init: VALUE
-[2026-07-17 00:18:30] [CFUN] AT+CFUN=0 failed, retry_nb=1
-[2026-07-17 00:18:31] [CFUN] AT+CFUN=0 success, response: 
+[2026-07-17 00:18:15] DYNAMIC OUTPUT (format determined at runtime)
+[2026-07-17 00:18:16] EG25 modem_mng Version: VALUE
+[2026-07-17 00:18:17] Modem_mng Version: VALUE
+[2026-07-17 00:18:18] [VALUE DIAG] VALUE | VALUE | VALUE | VALUE | VALUE
+[2026-07-17 00:18:19] [APN] No Oper Info
+[2026-07-17 00:18:20] [APN] No is_oper_select
+[2026-07-17 00:18:21] [APN] apn not found in json, use default apn
+[2026-07-17 00:18:22] [APN] fp is NULL
+[2026-07-17 00:18:23] [APN] fread error
+[2026-07-17 00:18:24] [APN] iccid read from json:VALUE, iccid:VALUE
+[2026-07-17 00:18:25] [APN] json_apn_array error
+[2026-07-17 00:18:26] [APN] json_root is NULL
+[2026-07-17 00:18:27] [APN] matched config | apn=VALUE iccid_prefix=VALUE username_set=VALUE password_set=VALUE
+[2026-07-17 00:18:28] [APN] selected: apn="VALUE" profile=1 is_oper_select=1 (iccid-match="VALUE")
+[2026-07-17 00:18:29] [APN] supplier: VALUE
+[2026-07-17 00:18:30] [CELL CHANGE] VALUE -> VALUE | VALUE
+[2026-07-17 00:18:31] [CELL] Init: VALUE
+[2026-07-17 00:18:32] [CFUN] AT+CFUN=0 failed, retry_nb=1
+[2026-07-17 00:18:33] [CFUN] AT+CFUN=0 success, response: 
 OK
-[2026-07-17 00:18:32] [CFUN] AT+CFUN=1 failed, retry_nb=1
-[2026-07-17 00:18:33] [CFUN] AT+CFUN=1 success, response: 
+[2026-07-17 00:18:34] [CFUN] AT+CFUN=1 failed, retry_nb=1
+[2026-07-17 00:18:35] [CFUN] AT+CFUN=1 success, response: 
 OK
-[2026-07-17 00:18:34] [CFUN] Sending AT+CFUN=0 (stop RF)
-[2026-07-17 00:18:35] [CFUN] Sending AT+CFUN=1 (start RF)
-[2026-07-17 00:18:36] [CLEANUP] VALUE: kept 1, removed 1 old.
-[2026-07-17 00:18:37] [CLEANUP] Removed old file: VALUE
-[2026-07-17 00:18:38] [COPS] connected: VALUE (mode=1 VALUE)
-[2026-07-17 00:18:39] [DIAG] VALUE
-[2026-07-17 00:18:40] [FATAL][PROCESS EXIT] QL_Data_Call_Init failed | ret=1 | pid=1
-[2026-07-17 00:18:41] [HEARTBEAT] VALUE
-[2026-07-17 00:18:42] [HEARTBEAT] VALUE | VALUEVALUEVALUE
-[2026-07-17 00:18:43] [HEARTBEAT] Network recovered after 1s
-[2026-07-17 00:18:44] [HEARTBEAT] Ping failed 1 consecutive times, fault timer started
-[2026-07-17 00:18:45] [INIT] COPS: VALUE (mode=1 VALUE) | CEREG: VALUE
-[2026-07-17 00:18:46] [INIT] FW:    VALUE
-[2026-07-17 00:18:47] [INIT] ICCID: VALUE
-[2026-07-17 00:18:48] [INIT] IMEI:  VALUE
-[2026-07-17 00:18:49] [INIT] IMSI:  VALUE
-[2026-07-17 00:18:50] [INIT] PDP:   VALUE
-[2026-07-17 00:18:51] [INIT] policy=1
-[2026-07-17 00:18:52] [INIT][SIM-ACCOUNT] SIM=SIM1 NETWORK REJECTED registration: SIM READY, REG=1, CSQ=1. Possible suspended/inactive SIM, roaming or operator restriction; confirm with carrier. Evidence: VALUE | VALUE | VALUE | VALUE | VALUE
-[2026-07-17 00:18:53] [INIT][SIM-ACCOUNT] SIM=SIM1 SUSPECTED subscription issue: SIM READY with good signal but REG=0 for >=1s. Possible suspended/inactive SIM or subscription restriction; AT evidence is not definitive, confirm with carrier. Evidence: VALUE | VALUE | VALUE | VALUE | VALUE
-[2026-07-17 00:18:54] [INIT][SIM-REG] SIM=SIM1 CEREG query/parse failed; registration state is unknown, do not infer SIM/account status. Raw: VALUE
-[2026-07-17 00:18:55] [INIT][SIM-REG] SIM=SIM1 LIMITED SERVICE: SIM READY, REG=1, CSQ=1. Normal packet data may be unavailable; possible subscription or network restriction, confirm with carrier. Evidence: VALUE | VALUE | VALUE | VALUE | VALUE
-[2026-07-17 00:18:56] [LED] state 1 -> 1, send
-[2026-07-17 00:18:57] [LOGCLEAN] removed dir VALUE/VALUE (ret=1)
-[2026-07-17 00:18:58] [LOGMIGR] VALUE -> VALUE/ (ret=1)
-[2026-07-17 00:18:59] [MODEM] CFUN:    1VALUE
-[2026-07-17 00:19:00] [MODEM] FW:      VALUE
-[2026-07-17 00:19:01] [MODEM] Model:   VALUE
-[2026-07-17 00:19:02] [MODEM] SubEd:   VALUE
-[2026-07-17 00:19:03] [MODEM] Temp:    VALUE
-[2026-07-17 00:19:04] [NANOMSG] REQ/REP handler started, url=VALUE sock=1
-[2026-07-17 00:19:05] [NANOMSG] bad request: VALUE (cnt=1)
-[2026-07-17 00:19:06] [NANOMSG] exception while handling request: VALUE
-[2026-07-17 00:19:07] [NANOMSG] nn_send failed: VALUE
-[2026-07-17 00:19:08] [NANOMSG] reconnect failed (cnt=1), retry in 1s
-[2026-07-17 00:19:09] [NANOMSG] reconnected OK, sock=1
-[2026-07-17 00:19:10] [NANOMSG] recv failed 1 times (VALUE), reconnecting...
-[2026-07-17 00:19:11] [NANOMSG] status served OK, 1 replies since last log
-[2026-07-17 00:19:12] [NANOMSG] unknown exception while handling request
-[2026-07-17 00:19:13] [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto)
-[2026-07-17 00:19:14] [OPER] VALUE failed, rsp="VALUE"
-[2026-07-17 00:19:15] [OPER] Candidate list (1): VALUE
-[2026-07-17 00:19:16] [OPER] Remove operator VALUE after retry failure
-[2026-07-17 00:19:17] [OPER] Selected operator VALUE, response: 
+[2026-07-17 00:18:36] [CFUN] Sending AT+CFUN=0 (stop RF)
+[2026-07-17 00:18:37] [CFUN] Sending AT+CFUN=1 (start RF)
+[2026-07-17 00:18:38] [CLEANUP] VALUE: kept 1, removed 1 old.
+[2026-07-17 00:18:39] [CLEANUP] Removed old file: VALUE
+[2026-07-17 00:18:40] [COPS] connected: VALUE (mode=1 VALUE)
+[2026-07-17 00:18:41] [DIAG] VALUE
+[2026-07-17 00:18:42] [DIAG] observer start failed: VALUE; heartbeat will log from sampling callers
+[2026-07-17 00:18:43] [FATAL][PROCESS EXIT] QL_Data_Call_Init failed | ret=1 | pid=1
+[2026-07-17 00:18:44] [HEARTBEAT] VALUE
+[2026-07-17 00:18:45] [HEARTBEAT] VALUE | VALUEVALUEVALUE
+[2026-07-17 00:18:46] [HEARTBEAT] VALUE | STAGE:VALUEVALUE
+[2026-07-17 00:18:47] [HEARTBEAT] CH:VALUE | SIM:N/A | CSQ:N/A | STAGE:VALUEVALUE
+[2026-07-17 00:18:48] [HEARTBEAT] Network recovered after 1s
+[2026-07-17 00:18:49] [HEARTBEAT] Ping failed 1 consecutive times, fault timer started
+[2026-07-17 00:18:50] [INIT] COPS: VALUE (mode=1 VALUE) | CEREG: VALUE
+[2026-07-17 00:18:51] [INIT] FW:    VALUE
+[2026-07-17 00:18:52] [INIT] ICCID: VALUE
+[2026-07-17 00:18:53] [INIT] IMEI:  VALUE
+[2026-07-17 00:18:54] [INIT] IMSI:  VALUE
+[2026-07-17 00:18:55] [INIT] PDP:   VALUE
+[2026-07-17 00:18:56] [INIT] policy=1
+[2026-07-17 00:18:57] [INIT][SIM-ACCOUNT] SIM=SIM1 NETWORK REJECTED registration: SIM READY, REG=1, CSQ=1. Possible suspended/inactive SIM, roaming or operator restriction; confirm with carrier. Evidence: VALUE | VALUE | VALUE | VALUE | VALUE
+[2026-07-17 00:18:58] [INIT][SIM-ACCOUNT] SIM=SIM1 SUSPECTED subscription issue: SIM READY with good signal but REG=0 for >=1s. Possible suspended/inactive SIM or subscription restriction; AT evidence is not definitive, confirm with carrier. Evidence: VALUE | VALUE | VALUE | VALUE | VALUE
+[2026-07-17 00:18:59] [INIT][SIM-REG] SIM=SIM1 CEREG query/parse failed; registration state is unknown, do not infer SIM/account status. Raw: VALUE
+[2026-07-17 00:19:00] [INIT][SIM-REG] SIM=SIM1 LIMITED SERVICE: SIM READY, REG=1, CSQ=1. Normal packet data may be unavailable; possible subscription or network restriction, confirm with carrier. Evidence: VALUE | VALUE | VALUE | VALUE | VALUE
+[2026-07-17 00:19:01] [LED] state 1 -> 1, send
+[2026-07-17 00:19:02] [LOGCLEAN] removed dir VALUE/VALUE (ret=1)
+[2026-07-17 00:19:03] [LOGMIGR] VALUE -> VALUE/ (ret=1)
+[2026-07-17 00:19:04] [MODEM] CFUN:    1VALUE
+[2026-07-17 00:19:05] [MODEM] FW:      VALUE
+[2026-07-17 00:19:06] [MODEM] Model:   VALUE
+[2026-07-17 00:19:07] [MODEM] SubEd:   VALUE
+[2026-07-17 00:19:08] [MODEM] Temp:    VALUE
+[2026-07-17 00:19:09] [NANOMSG] REQ/REP handler started, url=VALUE sock=1
+[2026-07-17 00:19:10] [NANOMSG] bad request: VALUE (cnt=1)
+[2026-07-17 00:19:11] [NANOMSG] exception while handling request: VALUE
+[2026-07-17 00:19:12] [NANOMSG] nn_send failed: VALUE
+[2026-07-17 00:19:13] [NANOMSG] reconnect failed (cnt=1), retry in 1s
+[2026-07-17 00:19:14] [NANOMSG] reconnected OK, sock=1
+[2026-07-17 00:19:15] [NANOMSG] recv failed 1 times (VALUE), reconnecting...
+[2026-07-17 00:19:16] [NANOMSG] status served OK, 1 replies since last log
+[2026-07-17 00:19:17] [NANOMSG] unknown exception while handling request
+[2026-07-17 00:19:18] [NETWORK] PDP address cache update failed: VALUE
+[2026-07-17 00:19:19] [OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto)
+[2026-07-17 00:19:20] [OPER] VALUE failed, rsp="VALUE"
+[2026-07-17 00:19:21] [OPER] Candidate list (1): VALUE
+[2026-07-17 00:19:22] [OPER] Remove operator VALUE after retry failure
+[2026-07-17 00:19:23] [OPER] Selected operator VALUE, response: 
 OK
-[2026-07-17 00:19:18] [OPER] Try operator VALUE
-[2026-07-17 00:19:19] [OPER] select_oper entered with no candidate operator (deque empty)
-[2026-07-17 00:19:20] [PROCESS EXIT] dial_task exiting state machine
-[2026-07-17 00:19:21] [PROCESS EXIT] main waiting for dial_task
-[2026-07-17 00:19:22] [RECOVERY L1] LastErr: VALUE | PDP: VALUE
-[2026-07-17 00:19:23] [RECOVERY L1] REG down, skip redial (downtime=1s)
-[2026-07-17 00:19:24] [RECOVERY L1] REG live, soft redial: stop+start data call (downtime=1s)
-[2026-07-17 00:19:25] [RECOVERY L1] REG live, soft redial: stop, hand off to state machine (downtime=1s)
-[2026-07-17 00:19:26] [RECOVERY L1] soft redial VALUE
-[2026-07-17 00:19:27] [RECOVERY L1] stopped, waiting state machine to redial
-[2026-07-17 00:19:28] [RECOVERY L2] AT+CFUN=0 rsp: 
+[2026-07-17 00:19:24] [OPER] Try operator VALUE
+[2026-07-17 00:19:25] [OPER] select_oper entered with no candidate operator (deque empty)
+[2026-07-17 00:19:26] [PROCESS EXIT] dial_task exiting state machine
+[2026-07-17 00:19:27] [PROCESS EXIT] main waiting for dial_task
+[2026-07-17 00:19:28] [RECOVERY L1] LastErr: VALUE | PDP: VALUE
+[2026-07-17 00:19:29] [RECOVERY L1] REG down, skip redial (downtime=1s)
+[2026-07-17 00:19:30] [RECOVERY L1] REG live, soft redial: stop+start data call (downtime=1s)
+[2026-07-17 00:19:31] [RECOVERY L1] REG live, soft redial: stop, hand off to state machine (downtime=1s)
+[2026-07-17 00:19:32] [RECOVERY L1] soft redial VALUE
+[2026-07-17 00:19:33] [RECOVERY L1] stopped, waiting state machine to redial
+[2026-07-17 00:19:34] [RECOVERY L2] AT+CFUN=0 rsp: 
 OK
-[2026-07-17 00:19:29] [RECOVERY L2] AT+CFUN=1 rsp: 
+[2026-07-17 00:19:35] [RECOVERY L2] AT+CFUN=1 rsp: 
 OK
-[2026-07-17 00:19:30] [RECOVERY L3] FATAL: Network down 30mins. Exiting for watchdog to reinitialize.
-[2026-07-17 00:19:31] [RECOVERY] reset requested
-[2026-07-17 00:19:32] [RECOVERY] reset suppressed | reason=BOOT_GUARD uptime=1.0s threshold=1s
-[2026-07-17 00:19:33] [RECOVERY] reset suppressed | reason=COOLDOWN elapsed=1.0s threshold=1s
-[2026-07-17 00:19:34] [RECOVERY] reset suppressed | reason=REBOOT_DISABLED
-[2026-07-17 00:19:35] [REG DIAG] cold-start no-reg | VALUE | VALUE | VALUE | VALUE
-[2026-07-17 00:19:36] [REG TIMEOUT] AT+COPS=0 rsp: 
+[2026-07-17 00:19:36] [RECOVERY L3] FATAL: Network down 30mins. Exiting for watchdog to reinitialize.
+[2026-07-17 00:19:37] [RECOVERY] reset requested
+[2026-07-17 00:19:38] [RECOVERY] reset suppressed | reason=BOOT_GUARD uptime=1.0s threshold=1s
+[2026-07-17 00:19:39] [RECOVERY] reset suppressed | reason=COOLDOWN elapsed=1.0s threshold=1s
+[2026-07-17 00:19:40] [RECOVERY] reset suppressed | reason=REBOOT_DISABLED
+[2026-07-17 00:19:41] [REG DIAG] cold-start no-reg | VALUE | VALUE | VALUE | VALUE
+[2026-07-17 00:19:42] [REG TIMEOUT] AT+COPS=0 rsp: 
 OK
-[2026-07-17 00:19:37] [REG TIMEOUT] COPS already auto, skip COPS=0
-[2026-07-17 00:19:38] [REG TIMEOUT] COPS not auto (VALUE), forcing COPS=0
-[2026-07-17 00:19:39] [REG TIMEOUT] policy=1, cfun reset and retry
-[2026-07-17 00:19:40] [REG TIMEOUT] policy=1, switching to Roamlink
-[2026-07-17 00:19:41] [REG TIMEOUT] policy=4 (connected): defer cfun reset to L2 ladder (reg timer reset)
-[2026-07-17 00:19:42] [ROAMLINK] VALUE not found, use default policy 1
-[2026-07-17 00:19:43] [ROAMLINK] Biz layer no data for 1s, switching to SIM
-[2026-07-17 00:19:44] [ROAMLINK] Biz rx_packets no growth for 1s (threshold 1s)
-[2026-07-17 00:19:45] [ROAMLINK] Channel fail timeout (1s), switching to SIM
-[2026-07-17 00:19:46] [ROAMLINK] Connect timeout (1s), switching to SIM
-[2026-07-17 00:19:47] [ROAMLINK] FORCE_ROAMLINK: biz no data, restarting service
-[2026-07-17 00:19:48] [ROAMLINK] FORCE_ROAMLINK: channel timeout, restarting service
-[2026-07-17 00:19:49] [ROAMLINK] FORCE_ROAMLINK: connect timeout, restarting service
-[2026-07-17 00:19:50] [ROAMLINK] FORCE_ROAMLINK: license missing and no backup, cannot recover via SIM, waiting for manual intervention
-[2026-07-17 00:19:51] [ROAMLINK] Initial channel: Roamlink (starting)
-[2026-07-17 00:19:52] [ROAMLINK] Initial start failed, falling back to SIM
-[2026-07-17 00:19:53] [ROAMLINK] Ping OK in starting state, channel now active
-[2026-07-17 00:19:54] [ROAMLINK] Policy requires Roamlink as initial channel. Starting RBMaster...
-[2026-07-17 00:19:55] [ROAMLINK] Policy1: SIM stable 1s, trying Roamlink recovery
-[2026-07-17 00:19:56] [ROAMLINK] Policy2: Roamlink stable 1s, trying SIM recovery
-[2026-07-17 00:19:57] [ROAMLINK] RBMaster already running, skip
-[2026-07-17 00:19:58] [ROAMLINK] RBMaster child pid=1 reaped
-[2026-07-17 00:19:59] [ROAMLINK] RBMaster child pid=1 waitpid failed: VALUE
-[2026-07-17 00:20:00] [ROAMLINK] RBMaster forked pid=1, waiting 3s for init
-[2026-07-17 00:20:01] [ROAMLINK] RBMaster launched, waiting 3s for init
-[2026-07-17 00:20:02] [ROAMLINK] RBMaster not found at VALUE → NO_PACKAGE
-[2026-07-17 00:20:03] [ROAMLINK] RBMaster process not found in /proc
-[2026-07-17 00:20:04] [ROAMLINK] RBMaster running (found in /proc)
-[2026-07-17 00:20:05] [ROAMLINK] SIM connected, starting RBMaster for license download
-[2026-07-17 00:20:06] [ROAMLINK] Switch back failed, retry in 1s
-[2026-07-17 00:20:07] [ROAMLINK] Switch failed
-[2026-07-17 00:20:08] [ROAMLINK] Switched back to Roamlink channel (starting)
-[2026-07-17 00:20:09] [ROAMLINK] Switched back to SIM channel
-[2026-07-17 00:20:10] [ROAMLINK] Switched to Roamlink channel (starting)
-[2026-07-17 00:20:11] [ROAMLINK] backup license restored to VALUE
-[2026-07-17 00:20:12] [ROAMLINK] backup restore succeeded but re-probe failed (1), force SIM
-[2026-07-17 00:20:13] [ROAMLINK] backup write failed (non-fatal)
-[2026-07-17 00:20:14] [ROAMLINK] backup written (was missing)
-[2026-07-17 00:20:15] [ROAMLINK] conf.ini not found at VALUE (factoryApp not yet run) → CONF_MISSING
-[2026-07-17 00:20:16] [ROAMLINK] failed to parse VALUE, use default policy 1
-[2026-07-17 00:20:17] [ROAMLINK] fork() failed: VALUE
-[2026-07-17 00:20:18] [ROAMLINK] fsync failed: VALUE
-[2026-07-17 00:20:19] [ROAMLINK] invalid policy 1 in VALUE, use default 1
-[2026-07-17 00:20:20] [ROAMLINK] kill_master: SIGKILL pid=1
-[2026-07-17 00:20:21] [ROAMLINK] kill_master: SIGTERM pid=1
-[2026-07-17 00:20:22] [ROAMLINK] kill_master: done, killed 1 process(es)
-[2026-07-17 00:20:23] [ROAMLINK] license atomically backed up to VALUE
-[2026-07-17 00:20:24] [ROAMLINK] license backed up to VALUE
-[2026-07-17 00:20:25] [ROAMLINK] license backup failed; reboot postponed
-[2026-07-17 00:20:26] [ROAMLINK] license check (1s / 1s elapsed)...
-[2026-07-17 00:20:27] [ROAMLINK] license downloaded! backing up and rebooting...
-[2026-07-17 00:20:28] [ROAMLINK] license failed, shutting down owned RBMaster to free SIM channel and redial
-[2026-07-17 00:20:29] [ROAMLINK] license failed, stopping RBMaster to free SIM channel and redial
-[2026-07-17 00:20:30] [ROAMLINK] license file appeared! backing up and rebooting
-[2026-07-17 00:20:31] [ROAMLINK] license file still being written (1 → 1 bytes), waiting...
-[2026-07-17 00:20:32] [ROAMLINK] license missing or empty at VALUE → LICENSE_MISSING
-[2026-07-17 00:20:33] [ROAMLINK] license missing, backup restore failed: license_pending mode, force SIM until license downloaded
-[2026-07-17 00:20:34] [ROAMLINK] license not yet available
-[2026-07-17 00:20:35] [ROAMLINK] license restored from backup, roamlink available
-[2026-07-17 00:20:36] [ROAMLINK] license wait timeout (1s), giving up license_pending mode, stay FORCE_SIM
-[2026-07-17 00:20:37] [ROAMLINK] network_select = 1
-[2026-07-17 00:20:38] [ROAMLINK] no valid backup license at VALUE
-[2026-07-17 00:20:39] [ROAMLINK] open VALUE failed: VALUE
-[2026-07-17 00:20:40] [ROAMLINK] open backup failed: VALUE
-[2026-07-17 00:20:41] [ROAMLINK] open license path for write failed: VALUE
-[2026-07-17 00:20:42] [ROAMLINK] opendir /proc failed: VALUE
-[2026-07-17 00:20:43] [ROAMLINK] policy=1 on startup: stopping residual RBMaster service
-[2026-07-17 00:20:44] [ROAMLINK] policy=1: SIM down 1s, switching to Roamlink
-[2026-07-17 00:20:45] [ROAMLINK] probe CONF_MISSING: /opt/conf.ini absent, force SIM
-[2026-07-17 00:20:46] [ROAMLINK] probe NO_PACKAGE: RBMaster missing, force SIM
-[2026-07-17 00:20:47] [ROAMLINK] probe OK (RBMaster + conf.ini + license valid, size=1 bytes)
-[2026-07-17 00:20:48] [ROAMLINK] probe OK, roamlink available, policy=1
-[2026-07-17 00:20:49] [ROAMLINK] probe unknown result 1, force SIM
-[2026-07-17 00:20:50] [ROAMLINK] rebooting now
-[2026-07-17 00:20:51] [ROAMLINK] send_cmd: connect failed: VALUE
-[2026-07-17 00:20:52] [ROAMLINK] send_cmd: connect() failed: VALUE
-[2026-07-17 00:20:53] [ROAMLINK] send_cmd: fcntl() failed: VALUE
-[2026-07-17 00:20:54] [ROAMLINK] send_cmd: select() timeout or error (ret=1)
-[2026-07-17 00:20:55] [ROAMLINK] send_cmd: send() failed: VALUE
-[2026-07-17 00:20:56] [ROAMLINK] send_cmd: sent "VALUE" to VALUE:1
-[2026-07-17 00:20:57] [ROAMLINK] send_cmd: socket() failed: VALUE
-[2026-07-17 00:20:58] [ROAMLINK] shutdown owned RBMaster pid=1 (reason=VALUE)
-[2026-07-17 00:20:59] [ROAMLINK] shutdown pid=1 SIGKILL failed: VALUE
-[2026-07-17 00:21:00] [ROAMLINK] shutdown pid=1 SIGTERM failed: VALUE
-[2026-07-17 00:21:01] [ROAMLINK] shutdown pid=1 SIGTERM sent
-[2026-07-17 00:21:02] [ROAMLINK] shutdown pid=1 SIGTERM timeout, sending SIGKILL
-[2026-07-17 00:21:03] [ROAMLINK] shutdown pid=1 reaped after SIGKILL
-[2026-07-17 00:21:04] [ROAMLINK] shutdown pid=1 reaped after SIGTERM
-[2026-07-17 00:21:05] [ROAMLINK] shutdown pid=1 waitpid after SIGKILL failed: VALUE
-[2026-07-17 00:21:06] [ROAMLINK] shutdown pid=1 waitpid failed: VALUE
-[2026-07-17 00:21:07] [ROAMLINK] shutdown skipped: no owned RBMaster (reason=VALUE)
-[2026-07-17 00:21:08] [ROAMLINK] start skipped: owned RBMaster pid=1 is already running
-[2026-07-17 00:21:09] [ROAMLINK] start skipped: running instance is external and not adopted
-[2026-07-17 00:21:10] [ROAMLINK] start_service: AT+COPS already auto, skip AT+COPS=0
-[2026-07-17 00:21:11] [ROAMLINK] start_service: AT+COPS=0 OK
-[2026-07-17 00:21:12] [ROAMLINK] start_service: AT+COPS=0 failed: VALUE
-[2026-07-17 00:21:13] [ROAMLINK] start_service: Roamlink service started, network_type=2
-[2026-07-17 00:21:14] [ROAMLINK] start_service: send RBstartServiceMaster failed
-[2026-07-17 00:21:15] [ROAMLINK] starting RBMaster...
-[2026-07-17 00:21:16] [ROAMLINK] stop_service: Roamlink service stopped
-[2026-07-17 00:21:17] [ROAMLINK] stop_service: send RBstopServiceMaster failed
-[2026-07-17 00:21:18] [ROAMLINK] write license failed: VALUE
-[2026-07-17 00:21:19] [ROAMLINK] write_backup: chmod temp failed: VALUE
-[2026-07-17 00:21:20] [ROAMLINK] write_backup: close temp failed: VALUE
-[2026-07-17 00:21:21] [ROAMLINK] write_backup: create temp failed: VALUE
-[2026-07-17 00:21:22] [ROAMLINK] write_backup: fsync backup directory failed: VALUE
-[2026-07-17 00:21:23] [ROAMLINK] write_backup: fsync failed: VALUE
-[2026-07-17 00:21:24] [ROAMLINK] write_backup: fsync temp failed: VALUE
-[2026-07-17 00:21:25] [ROAMLINK] write_backup: open backup directory failed: VALUE
-[2026-07-17 00:21:26] [ROAMLINK] write_backup: open dest failed: VALUE
-[2026-07-17 00:21:27] [ROAMLINK] write_backup: open source failed: VALUE
-[2026-07-17 00:21:28] [ROAMLINK] write_backup: read source failed: VALUE
-[2026-07-17 00:21:29] [ROAMLINK] write_backup: rename failed: VALUE
-[2026-07-17 00:21:30] [ROAMLINK] write_backup: restat source failed: VALUE
-[2026-07-17 00:21:31] [ROAMLINK] write_backup: source changed while copying
-[2026-07-17 00:21:32] [ROAMLINK] write_backup: source is not a non-empty regular file
-[2026-07-17 00:21:33] [ROAMLINK] write_backup: source size changed while copying
-[2026-07-17 00:21:34] [ROAMLINK] write_backup: stat source failed: VALUE
-[2026-07-17 00:21:35] [ROAMLINK] write_backup: temporary path is too long
-[2026-07-17 00:21:36] [ROAMLINK] write_backup: write failed: VALUE
-[2026-07-17 00:21:37] [ROAMLINK] write_backup: write made no progress
-[2026-07-17 00:21:38] [SDK] Add Oper Number: VALUE
-[2026-07-17 00:21:39] [SDK] DataCall connected | profile=1 | IP=VALUE GW=VALUE DNS=VALUE/VALUE
-[2026-07-17 00:21:40] [SDK] DataCall connected | profile=1 | IPv6=VALUE GW=VALUE DNS=VALUE/VALUE ifname=VALUE
-[2026-07-17 00:21:41] [SDK] DataCall connected | profile=1 | IPv6=VALUE ifname=VALUE
-[2026-07-17 00:21:42] [SDK] DataCall disconnected | profile=1 err=0x1
-[2026-07-17 00:21:43] [SDK] DataCall disconnected | profile=1 family=VALUE err=0x1
-[2026-07-17 00:21:44] [SDK] Initialization data call failure, ret=1
-[2026-07-17 00:21:45] [SDK] Oper Info: VALUE scanf ret:1
-[2026-07-17 00:21:46] [SDK] Parse: VALUE Error
-[2026-07-17 00:21:47] [SDK] profile 1 start data call failure: 0x1
-[2026-07-17 00:21:48] [SDK] profile 1 start data call success
-[2026-07-17 00:21:49] [SDK] profile 1 stop data call failure: 0x1
-[2026-07-17 00:21:50] [SDK] profile 1 stop data call success
-[2026-07-17 00:21:51] [SDK] stat_cereg:1
-[2026-07-17 00:21:52] [SIM] VALUE failed after 1 attempts; waiting for SIM reinitialization
-[2026-07-17 00:21:53] [SIM] status filled missing VALUE via AT
-[2026-07-17 00:21:54] [SM] WEDGE: dial_st=start_call | is_func_called=0 | held=1s (start_call has no exit while flag is 0)
-[2026-07-17 00:21:55] [STATE] VALUE
-[2026-07-17 00:21:56] [STATE] VALUE -> VALUE
-[2026-07-17 00:21:57] [STATE] VALUE Ret:VALUE
-[2026-07-17 00:21:58] [STATE] AT+COPS=? Ret:VALUE
-[2026-07-17 00:21:59] [STATE] After CC DEQUE Size:1
-[2026-07-17 00:22:00] [STATE] Dial_st: dial_stat_cereg_check failed
-[2026-07-17 00:22:01] [STATE] Dial_st: dial_stat_cereg_check success
-[2026-07-17 00:22:02] [STATE] Dial_st: dial_stat_init failed
-[2026-07-17 00:22:03] [STATE] Dial_st: dial_stat_init success
-[2026-07-17 00:22:04] [STATE] Dial_st: dial_stat_precondition_check failed
-[2026-07-17 00:22:05] [STATE] Dial_st: dial_stat_precondition_check success
-[2026-07-17 00:22:06] [STATE] Dial_st: dial_stat_reg_check failed
-[2026-07-17 00:22:07] [STATE] Dial_st: dial_stat_reg_check success
-[2026-07-17 00:22:08] [STATE] Dial_st: dial_stat_sim_check failed
-[2026-07-17 00:22:09] [STATE] Dial_st: dial_stat_sim_check success
-[2026-07-17 00:22:10] [STATE] Dial_st: dial_stat_sim_init error
-[2026-07-17 00:22:11] [STATE] Dial_st: dial_stat_sim_init success
-[2026-07-17 00:22:12] [STATE] Dial_st: dial_stat_sim_op failed
-[2026-07-17 00:22:13] [STATE] Dial_st: dial_stat_sim_op success
-[2026-07-17 00:22:14] [STATE] Dial_st: get profile index:1
-[2026-07-17 00:22:15] [STATE] Pre CC DEQUE Size:1
-[2026-07-17 00:22:16] [STATE] Request cops info
-[2026-07-17 00:22:17] [STATE] Request cops info failed with retry:1
-[2026-07-17 00:22:18] [STATE] Retry failed, remove oper:VALUE
-[2026-07-17 00:22:19] [STATE] Retry failed, remove oper:VALUE success
-[2026-07-17 00:22:20] [STATE] cereg_check timeout (1s), policy=1
-[2026-07-17 00:22:21] [STATE] cfun start response: 
+[2026-07-17 00:19:43] [REG TIMEOUT] COPS already auto, skip COPS=0
+[2026-07-17 00:19:44] [REG TIMEOUT] COPS not auto (VALUE), forcing COPS=0
+[2026-07-17 00:19:45] [REG TIMEOUT] policy=1, cfun reset and retry
+[2026-07-17 00:19:46] [REG TIMEOUT] policy=1, switching to Roamlink
+[2026-07-17 00:19:47] [REG TIMEOUT] policy=4 (connected): defer cfun reset to L2 ladder (reg timer reset)
+[2026-07-17 00:19:48] [ROAMLINK] VALUE not found, use default policy 1
+[2026-07-17 00:19:49] [ROAMLINK] Biz layer no data for 1s, switching to SIM
+[2026-07-17 00:19:50] [ROAMLINK] Biz rx_packets no growth for 1s (threshold 1s)
+[2026-07-17 00:19:51] [ROAMLINK] Channel fail timeout (1s), switching to SIM
+[2026-07-17 00:19:52] [ROAMLINK] Connect timeout (1s), switching to SIM
+[2026-07-17 00:19:53] [ROAMLINK] FORCE_ROAMLINK start failed; retrying without starting SIM
+[2026-07-17 00:19:54] [ROAMLINK] FORCE_ROAMLINK unavailable; waiting without starting SIM
+[2026-07-17 00:19:55] [ROAMLINK] FORCE_ROAMLINK: biz no data, restarting service
+[2026-07-17 00:19:56] [ROAMLINK] FORCE_ROAMLINK: channel timeout, restarting service
+[2026-07-17 00:19:57] [ROAMLINK] FORCE_ROAMLINK: connect timeout, restarting service
+[2026-07-17 00:19:58] [ROAMLINK] FORCE_ROAMLINK: license missing and no backup, cannot recover via SIM, waiting for manual intervention
+[2026-07-17 00:19:59] [ROAMLINK] Initial channel: Roamlink (starting)
+[2026-07-17 00:20:00] [ROAMLINK] Initial start failed, falling back to SIM
+[2026-07-17 00:20:01] [ROAMLINK] Ping OK in starting state, channel now active
+[2026-07-17 00:20:02] [ROAMLINK] Policy requires Roamlink as initial channel. Starting RBMaster...
+[2026-07-17 00:20:03] [ROAMLINK] Policy1: SIM stable 1s, trying Roamlink recovery
+[2026-07-17 00:20:04] [ROAMLINK] Policy2: Roamlink stable 1s, trying SIM recovery
+[2026-07-17 00:20:05] [ROAMLINK] RBMaster already running, skip
+[2026-07-17 00:20:06] [ROAMLINK] RBMaster child pid=1 reaped
+[2026-07-17 00:20:07] [ROAMLINK] RBMaster child pid=1 waitpid failed: VALUE
+[2026-07-17 00:20:08] [ROAMLINK] RBMaster forked pid=1, waiting 3s for init
+[2026-07-17 00:20:09] [ROAMLINK] RBMaster launched, waiting 3s for init
+[2026-07-17 00:20:10] [ROAMLINK] RBMaster not found at VALUE → NO_PACKAGE
+[2026-07-17 00:20:11] [ROAMLINK] RBMaster process not found in /proc
+[2026-07-17 00:20:12] [ROAMLINK] RBMaster running (found in /proc)
+[2026-07-17 00:20:13] [ROAMLINK] SIM connected, starting RBMaster for license download
+[2026-07-17 00:20:14] [ROAMLINK] Switch back failed, retry in 1s
+[2026-07-17 00:20:15] [ROAMLINK] Switch failed
+[2026-07-17 00:20:16] [ROAMLINK] Switched back to Roamlink channel (starting)
+[2026-07-17 00:20:17] [ROAMLINK] Switched back to SIM channel
+[2026-07-17 00:20:18] [ROAMLINK] Switched to Roamlink channel (starting)
+[2026-07-17 00:20:19] [ROAMLINK] Unavailable, initial channel: SIM
+[2026-07-17 00:20:20] [ROAMLINK] backup license restored to VALUE
+[2026-07-17 00:20:21] [ROAMLINK] backup restore succeeded but re-probe failed (1), force SIM
+[2026-07-17 00:20:22] [ROAMLINK] backup write failed (non-fatal)
+[2026-07-17 00:20:23] [ROAMLINK] backup written (was missing)
+[2026-07-17 00:20:24] [ROAMLINK] conf.ini not found at VALUE (factoryApp not yet run) → CONF_MISSING
+[2026-07-17 00:20:25] [ROAMLINK] failed to parse VALUE, use default policy 1
+[2026-07-17 00:20:26] [ROAMLINK] fork() failed: VALUE
+[2026-07-17 00:20:27] [ROAMLINK] fsync failed: VALUE
+[2026-07-17 00:20:28] [ROAMLINK] invalid policy 1 in VALUE, use default 1
+[2026-07-17 00:20:29] [ROAMLINK] kill_master: SIGKILL pid=1
+[2026-07-17 00:20:30] [ROAMLINK] kill_master: SIGTERM pid=1
+[2026-07-17 00:20:31] [ROAMLINK] kill_master: done, killed 1 process(es)
+[2026-07-17 00:20:32] [ROAMLINK] license atomically backed up to VALUE
+[2026-07-17 00:20:33] [ROAMLINK] license backed up to VALUE
+[2026-07-17 00:20:34] [ROAMLINK] license backup failed; reboot postponed
+[2026-07-17 00:20:35] [ROAMLINK] license check (1s / 1s elapsed)...
+[2026-07-17 00:20:36] [ROAMLINK] license downloaded! backing up and rebooting...
+[2026-07-17 00:20:37] [ROAMLINK] license failed, shutting down owned RBMaster to free SIM channel and redial
+[2026-07-17 00:20:38] [ROAMLINK] license failed, stopping RBMaster to free SIM channel and redial
+[2026-07-17 00:20:39] [ROAMLINK] license file appeared! backing up and rebooting
+[2026-07-17 00:20:40] [ROAMLINK] license file still being written (1 → 1 bytes), waiting...
+[2026-07-17 00:20:41] [ROAMLINK] license missing or empty at VALUE → LICENSE_MISSING
+[2026-07-17 00:20:42] [ROAMLINK] license missing, backup restore failed: license_pending mode, force SIM until license downloaded
+[2026-07-17 00:20:43] [ROAMLINK] license not yet available
+[2026-07-17 00:20:44] [ROAMLINK] license restored from backup, roamlink available
+[2026-07-17 00:20:45] [ROAMLINK] license wait timeout (1s), giving up license_pending mode, stay FORCE_SIM
+[2026-07-17 00:20:46] [ROAMLINK] network_select = 1
+[2026-07-17 00:20:47] [ROAMLINK] no valid backup license at VALUE
+[2026-07-17 00:20:48] [ROAMLINK] open VALUE failed: VALUE
+[2026-07-17 00:20:49] [ROAMLINK] open backup failed: VALUE
+[2026-07-17 00:20:50] [ROAMLINK] open license path for write failed: VALUE
+[2026-07-17 00:20:51] [ROAMLINK] opendir /proc failed: VALUE
+[2026-07-17 00:20:52] [ROAMLINK] policy=1 on startup: stopping residual RBMaster service
+[2026-07-17 00:20:53] [ROAMLINK] policy=1: SIM down 1s, switching to Roamlink
+[2026-07-17 00:20:54] [ROAMLINK] probe CONF_MISSING: /opt/conf.ini absent, force SIM
+[2026-07-17 00:20:55] [ROAMLINK] probe NO_PACKAGE: RBMaster missing, force SIM
+[2026-07-17 00:20:56] [ROAMLINK] probe OK (RBMaster + conf.ini + license valid, size=1 bytes)
+[2026-07-17 00:20:57] [ROAMLINK] probe OK, roamlink available, policy=1
+[2026-07-17 00:20:58] [ROAMLINK] probe unknown result 1, force SIM
+[2026-07-17 00:20:59] [ROAMLINK] rebooting now
+[2026-07-17 00:21:00] [ROAMLINK] send_cmd: connect failed: VALUE
+[2026-07-17 00:21:01] [ROAMLINK] send_cmd: connect() failed: VALUE
+[2026-07-17 00:21:02] [ROAMLINK] send_cmd: fcntl() failed: VALUE
+[2026-07-17 00:21:03] [ROAMLINK] send_cmd: select() timeout or error (ret=1)
+[2026-07-17 00:21:04] [ROAMLINK] send_cmd: send() failed: VALUE
+[2026-07-17 00:21:05] [ROAMLINK] send_cmd: sent "VALUE" to VALUE:1
+[2026-07-17 00:21:06] [ROAMLINK] send_cmd: socket() failed: VALUE
+[2026-07-17 00:21:07] [ROAMLINK] shutdown owned RBMaster pid=1 (reason=VALUE)
+[2026-07-17 00:21:08] [ROAMLINK] shutdown pid=1 SIGKILL failed: VALUE
+[2026-07-17 00:21:09] [ROAMLINK] shutdown pid=1 SIGTERM failed: VALUE
+[2026-07-17 00:21:10] [ROAMLINK] shutdown pid=1 SIGTERM sent
+[2026-07-17 00:21:11] [ROAMLINK] shutdown pid=1 SIGTERM timeout, sending SIGKILL
+[2026-07-17 00:21:12] [ROAMLINK] shutdown pid=1 reaped after SIGKILL
+[2026-07-17 00:21:13] [ROAMLINK] shutdown pid=1 reaped after SIGTERM
+[2026-07-17 00:21:14] [ROAMLINK] shutdown pid=1 waitpid after SIGKILL failed: VALUE
+[2026-07-17 00:21:15] [ROAMLINK] shutdown pid=1 waitpid failed: VALUE
+[2026-07-17 00:21:16] [ROAMLINK] shutdown skipped: no owned RBMaster (reason=VALUE)
+[2026-07-17 00:21:17] [ROAMLINK] start skipped: owned RBMaster pid=1 is already running
+[2026-07-17 00:21:18] [ROAMLINK] start skipped: running instance is external and not adopted
+[2026-07-17 00:21:19] [ROAMLINK] start_service: AT+COPS already auto, skip AT+COPS=0
+[2026-07-17 00:21:20] [ROAMLINK] start_service: AT+COPS=0 OK
+[2026-07-17 00:21:21] [ROAMLINK] start_service: AT+COPS=0 failed: VALUE
+[2026-07-17 00:21:22] [ROAMLINK] start_service: Roamlink service started, network_type=2
+[2026-07-17 00:21:23] [ROAMLINK] start_service: send RBstartServiceMaster failed
+[2026-07-17 00:21:24] [ROAMLINK] starting RBMaster...
+[2026-07-17 00:21:25] [ROAMLINK] stop_service: Roamlink service stopped
+[2026-07-17 00:21:26] [ROAMLINK] stop_service: send RBstopServiceMaster failed
+[2026-07-17 00:21:27] [ROAMLINK] write license failed: VALUE
+[2026-07-17 00:21:28] [ROAMLINK] write_backup: chmod temp failed: VALUE
+[2026-07-17 00:21:29] [ROAMLINK] write_backup: close temp failed: VALUE
+[2026-07-17 00:21:30] [ROAMLINK] write_backup: create temp failed: VALUE
+[2026-07-17 00:21:31] [ROAMLINK] write_backup: fsync backup directory failed: VALUE
+[2026-07-17 00:21:32] [ROAMLINK] write_backup: fsync failed: VALUE
+[2026-07-17 00:21:33] [ROAMLINK] write_backup: fsync temp failed: VALUE
+[2026-07-17 00:21:34] [ROAMLINK] write_backup: open backup directory failed: VALUE
+[2026-07-17 00:21:35] [ROAMLINK] write_backup: open dest failed: VALUE
+[2026-07-17 00:21:36] [ROAMLINK] write_backup: open source failed: VALUE
+[2026-07-17 00:21:37] [ROAMLINK] write_backup: read source failed: VALUE
+[2026-07-17 00:21:38] [ROAMLINK] write_backup: rename failed: VALUE
+[2026-07-17 00:21:39] [ROAMLINK] write_backup: restat source failed: VALUE
+[2026-07-17 00:21:40] [ROAMLINK] write_backup: source changed while copying
+[2026-07-17 00:21:41] [ROAMLINK] write_backup: source is not a non-empty regular file
+[2026-07-17 00:21:42] [ROAMLINK] write_backup: source size changed while copying
+[2026-07-17 00:21:43] [ROAMLINK] write_backup: stat source failed: VALUE
+[2026-07-17 00:21:44] [ROAMLINK] write_backup: temporary path is too long
+[2026-07-17 00:21:45] [ROAMLINK] write_backup: write failed: VALUE
+[2026-07-17 00:21:46] [ROAMLINK] write_backup: write made no progress
+[2026-07-17 00:21:47] [SDK] Add Oper Number: VALUE
+[2026-07-17 00:21:48] [SDK] DataCall connected | profile=1 | IP=VALUE GW=VALUE DNS=VALUE/VALUE
+[2026-07-17 00:21:49] [SDK] DataCall connected | profile=1 | IPv6=VALUE GW=VALUE DNS=VALUE/VALUE ifname=VALUE
+[2026-07-17 00:21:50] [SDK] DataCall connected | profile=1 | IPv6=VALUE ifname=VALUE
+[2026-07-17 00:21:51] [SDK] DataCall disconnected | profile=1 err=0x1
+[2026-07-17 00:21:52] [SDK] DataCall disconnected | profile=1 family=VALUE err=0x1
+[2026-07-17 00:21:53] [SDK] Initialization data call failure, ret=1
+[2026-07-17 00:21:54] [SDK] Oper Info: VALUE scanf ret:1
+[2026-07-17 00:21:55] [SDK] Parse: VALUE Error
+[2026-07-17 00:21:56] [SDK] profile 1 already connected, monitoring existing data call
+[2026-07-17 00:21:57] [SDK] profile 1 connected after start failure (err=0x1), monitoring
+[2026-07-17 00:21:58] [SDK] profile 1 start data call failure: 0x1
+[2026-07-17 00:21:59] [SDK] profile 1 start data call success
+[2026-07-17 00:22:00] [SDK] profile 1 stop data call failure: 0x1
+[2026-07-17 00:22:01] [SDK] profile 1 stop data call success
+[2026-07-17 00:22:02] [SDK] profile 1 already connected, reuse before APN setup
+[2026-07-17 00:22:03] [SDK] stat_cereg:1
+[2026-07-17 00:22:04] [SETUP TIMEOUT] stage=VALUE, retry through policy recovery
+[2026-07-17 00:22:05] [SIM] VALUE failed after 1 attempts; waiting for SIM reinitialization
+[2026-07-17 00:22:06] [SIM] filled missing VALUE via AT
+[2026-07-17 00:22:07] [SM] WEDGE: dial_st=start_call | is_func_called=0 | held=1s (start_call has no exit while flag is 0)
+[2026-07-17 00:22:08] [STARTUP] Entering policy state machine, policy=1
+[2026-07-17 00:22:09] [STARTUP] Initial channel: SIM, policy=1
+[2026-07-17 00:22:10] [STATE] VALUE
+[2026-07-17 00:22:11] [STATE] VALUE -> VALUE
+[2026-07-17 00:22:12] [STATE] VALUE Ret:VALUE
+[2026-07-17 00:22:13] [STATE] AT+COPS=? Ret:VALUE
+[2026-07-17 00:22:14] [STATE] After CC DEQUE Size:1
+[2026-07-17 00:22:15] [STATE] Dial_st: dial_stat_cereg_check failed
+[2026-07-17 00:22:16] [STATE] Dial_st: dial_stat_cereg_check success
+[2026-07-17 00:22:17] [STATE] Dial_st: dial_stat_init failed
+[2026-07-17 00:22:18] [STATE] Dial_st: dial_stat_init success
+[2026-07-17 00:22:19] [STATE] Dial_st: dial_stat_precondition_check failed
+[2026-07-17 00:22:20] [STATE] Dial_st: dial_stat_precondition_check success
+[2026-07-17 00:22:21] [STATE] Dial_st: dial_stat_reg_check failed
+[2026-07-17 00:22:22] [STATE] Dial_st: dial_stat_reg_check success
+[2026-07-17 00:22:23] [STATE] Dial_st: dial_stat_sim_check failed
+[2026-07-17 00:22:24] [STATE] Dial_st: dial_stat_sim_check success
+[2026-07-17 00:22:25] [STATE] Dial_st: dial_stat_sim_init error
+[2026-07-17 00:22:26] [STATE] Dial_st: dial_stat_sim_init success
+[2026-07-17 00:22:27] [STATE] Dial_st: dial_stat_sim_op failed
+[2026-07-17 00:22:28] [STATE] Dial_st: dial_stat_sim_op success
+[2026-07-17 00:22:29] [STATE] Dial_st: get profile index:1
+[2026-07-17 00:22:30] [STATE] Pre CC DEQUE Size:1
+[2026-07-17 00:22:31] [STATE] Request cops info
+[2026-07-17 00:22:32] [STATE] Request cops info failed with retry:1
+[2026-07-17 00:22:33] [STATE] Retry failed, remove oper:VALUE
+[2026-07-17 00:22:34] [STATE] Retry failed, remove oper:VALUE success
+[2026-07-17 00:22:35] [STATE] cereg_check timeout (1s), policy=1
+[2026-07-17 00:22:36] [STATE] cfun start response: 
 OK
-[2026-07-17 00:22:22] [STATE] cfun stop response: 
+[2026-07-17 00:22:37] [STATE] cfun stop response: 
 OK
-[2026-07-17 00:22:23] [STATE] connection lost
-[2026-07-17 00:22:24] [STATE] dial time out, redial from: VALUE
-[2026-07-17 00:22:25] [STATE] dial_stat_start_cfun
-[2026-07-17 00:22:26] [STATE] dial_stat_stop_cfun
-[2026-07-17 00:22:27] [STATE] net connected
-[2026-07-17 00:22:28] [STATE] no data rx on net if, redial
-[2026-07-17 00:22:29] [STATE] oper 1: VALUE
-[2026-07-17 00:22:30] [STATE] oper size: 1
-[2026-07-17 00:22:31] [STATE] reg_check timeout (1s), policy=1
-[2026-07-17 00:22:32] [STATE] sim card check failed, redial
-[2026-07-17 00:22:33] [STATE] start to get apn obj
-[2026-07-17 00:22:34] [STATUS] fopen VALUE failed: VALUE
-[2026-07-17 00:22:35] [STATUS] rename failed: VALUE
-[2026-07-17 00:22:36] [SYSTEM] uptime read failed | path=/proc/uptime
-[2026-07-17 00:22:37] [TRAFFIC] sample/persist skipped count=1 reason=VALUE
-[2026-07-17 00:22:38] [TZ] AT+QLTS Ret Failed:VALUE
-[2026-07-17 00:22:39] [TZ] AT+QLTS Ret Success:VALUE
-[2026-07-17 00:22:40] [VERSION] Failed to publish VALUE: VALUE
-[2026-07-17 00:22:41] at_init failed (smd_fd<0): AT port unavailable
-[2026-07-17 00:22:42] dial_mng_new failed (out of memory?), aborting
+[2026-07-17 00:22:38] [STATE] connection lost
+[2026-07-17 00:22:39] [STATE] dial time out, redial from: VALUE
+[2026-07-17 00:22:40] [STATE] dial_stat_start_cfun
+[2026-07-17 00:22:41] [STATE] dial_stat_stop_cfun
+[2026-07-17 00:22:42] [STATE] net connected
+[2026-07-17 00:22:43] [STATE] no data rx on net if, redial
+[2026-07-17 00:22:44] [STATE] oper 1: VALUE
+[2026-07-17 00:22:45] [STATE] oper size: 1
+[2026-07-17 00:22:46] [STATE] reg_check timeout (1s), policy=1
+[2026-07-17 00:22:47] [STATE] sim card check failed, redial
+[2026-07-17 00:22:48] [STATE] start to get apn obj
+[2026-07-17 00:22:49] [STATUS] fopen VALUE failed: VALUE
+[2026-07-17 00:22:50] [STATUS] rename failed: VALUE
+[2026-07-17 00:22:51] [SYSTEM] uptime read failed | path=/proc/uptime
+[2026-07-17 00:22:52] [TRAFFIC] sample/persist skipped count=1 reason=VALUE
+[2026-07-17 00:22:53] [TZ] AT+QLTS Ret Failed:VALUE
+[2026-07-17 00:22:54] [TZ] AT+QLTS Ret Success:VALUE
+[2026-07-17 00:22:55] [VERSION] Failed to publish VALUE: VALUE
+[2026-07-17 00:22:56] at_init failed (smd_fd<0): AT port unavailable
+[2026-07-17 00:22:57] dial_mng_new failed (out of memory?), aborting
