@@ -2040,62 +2040,62 @@ modem_ec200a_ag35	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	logg
 modem_ec200a_ag35	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	logging/logger_sd.c	547	[%s] 	
 modem_ec200a_ag35	console	vprintf	1	develop/rtms_sdk_v1.3_20240408_dc_switch	logging/logger_sd.c	549	<dynamic:fmt>	
 modem_ec200a_ag35	sd	dial_log	1	develop/rtms_sdk_v1.3_20240408_dc_switch	logging/logger_sd.h	103	<dynamic:constchar*fmt>	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	59	[NETWORK] PDP address cache update failed: %s\n	
-modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	123	lac.length() %s\n	
-modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	129	cellid.length() %s\n	
-modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	308	Unable to open file	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	693	[SIM] filled missing %s via AT\n	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	697	[SIM] %s failed after %u attempts; waiting for SIM reinitialization\n	
-modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	972	 4G ip is %s	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1127	Error: Failed to open /etc/resolv.conf\n	
-modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1178	dns1: %s\n	
-modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1179	dns2: %s\n	
-modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1183	Warning: No nameservers found in resolv.conf\n	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1330	[NANOMSG] bad request: %s (cnt=%u)\n	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1338	[NANOMSG] REQ/REP handler started, url=%s sock=%d\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1355	%s Failed to receive message after %d attempts: %s\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1361	Maximum retry attempts reached. Trying to reconnect...\n	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1362	[NANOMSG] recv failed %d times (%s), reconnecting...\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1367	Reconnected successfully.\n	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1368	[NANOMSG] reconnected OK, sock=%d\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1373	Failed to reconnect. Will try again in %d seconds...\n	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1377	[NANOMSG] reconnect failed (cnt=%u), retry in %ds\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1405	解析请求失败\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1414	获取ts失败\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1425	获取status失败\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1434	获取network失败或者network不是一个数组\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1453	Network item %s is not a string, skip\n	
-modem_ec200a_ag35	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1475	send back =========== >%s\n	
-modem_ec200a_ag35	console	perror	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1481	nn_send	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1482	sock: %sFailed to send message: %s\n	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1483	[NANOMSG] nn_send failed: %s\n	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1493	[NANOMSG] status served OK, %lu replies since last log\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1506	Unknown item type: %s\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1512	processModemRequests: exception while handling request: %s\n	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1513	[NANOMSG] exception while handling request: %s\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1517	processModemRequests: unknown exception while handling request\n	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1518	[NANOMSG] unknown exception while handling request\n	
-modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1525	process complete Current time: %s	
-modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	170	setup NanoReqHandler -->%s\n	
-modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	173	NetWorkReqHandler  Construct success sock: %s\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	193	%s\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	203	%s\n	
-modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	236	NanoReqHandler Exit \n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	299	%s\n	
-modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	309	%s\n	
-modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	396	[TRAFFIC] sample/persist skipped count=%u reason=%s\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	623	Failed to open file for writing flow %s\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	639	Failed to open file for reset %s\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	654	Failed to open file for reading: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	655	Creating new file and writing 0 into it.\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	661	Failed to create file: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	688	Failed to create file: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	704	Failed to open file for reading: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	705	Creating new file and writing 0 into it.\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	711	Failed to create file: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	731	Failed to read data from file or file format is incorrect: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	742	Failed to create file: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	762	Failed to create file: %s\n	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	60	[NETWORK] PDP address cache update failed: %s\n	
+modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	132	lac.length() %s\n	
+modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	138	cellid.length() %s\n	
+modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	317	Unable to open file	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	723	[IDENTITY] filled missing %s via AT\n	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	727	[IDENTITY] %s failed after %u attempts; waiting for channel identity refresh\n	
+modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1015	 4G ip is %s	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1170	Error: Failed to open /etc/resolv.conf\n	
+modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1221	dns1: %s\n	
+modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1222	dns2: %s\n	
+modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1226	Warning: No nameservers found in resolv.conf\n	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1373	[NANOMSG] bad request: %s (cnt=%u)\n	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1381	[NANOMSG] REQ/REP handler started, url=%s sock=%d\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1398	%s Failed to receive message after %d attempts: %s\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1404	Maximum retry attempts reached. Trying to reconnect...\n	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1405	[NANOMSG] recv failed %d times (%s), reconnecting...\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1410	Reconnected successfully.\n	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1411	[NANOMSG] reconnected OK, sock=%d\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1416	Failed to reconnect. Will try again in %d seconds...\n	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1420	[NANOMSG] reconnect failed (cnt=%u), retry in %ds\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1448	解析请求失败\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1457	获取ts失败\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1468	获取status失败\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1477	获取network失败或者network不是一个数组\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1496	Network item %s is not a string, skip\n	
+modem_ec200a_ag35	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1518	send back =========== >%s\n	
+modem_ec200a_ag35	console	perror	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1524	nn_send	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1525	sock: %sFailed to send message: %s\n	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1526	[NANOMSG] nn_send failed: %s\n	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1536	[NANOMSG] status served OK, %lu replies since last log\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1549	Unknown item type: %s\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1555	processModemRequests: exception while handling request: %s\n	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1556	[NANOMSG] exception while handling request: %s\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1560	processModemRequests: unknown exception while handling request\n	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1561	[NANOMSG] unknown exception while handling request\n	
+modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1568	process complete Current time: %s	
+modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	171	setup NanoReqHandler -->%s\n	
+modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	174	NetWorkReqHandler  Construct success sock: %s\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	194	%s\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	204	%s\n	
+modem_ec200a_ag35	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	237	NanoReqHandler Exit \n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	300	%s\n	
+modem_ec200a_ag35	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	310	%s\n	
+modem_ec200a_ag35	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	397	[TRAFFIC] sample/persist skipped count=%u reason=%s\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	624	Failed to open file for writing flow %s\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	640	Failed to open file for reset %s\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	655	Failed to open file for reading: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	656	Creating new file and writing 0 into it.\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	662	Failed to create file: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	689	Failed to create file: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	705	Failed to open file for reading: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	706	Creating new file and writing 0 into it.\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	712	Failed to create file: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	732	Failed to read data from file or file format is incorrect: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	743	Failed to create file: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	763	Failed to create file: %s\n	
 modem_ec200a_ag35	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process_wraper.cpp	27	ERROR; return code from pthread_create() is %d\n	
 modem_ec200a_ag35	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process_wraper.cpp	117	ERROR; return code from pthread_create() is %d\n	
 modem_ec200a_ag35	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process_wraper.cpp	133	ERROR; return code from pthread_create() is %d\n	
@@ -7241,62 +7241,62 @@ modem_ec200a_ag35	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_swit
 modem_ec200a_ag35	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	logging/logger_sd.c	547	[%s] 	
 modem_ec200a_ag35	console	vprintf	1	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	logging/logger_sd.c	549	<dynamic:fmt>	
 modem_ec200a_ag35	sd	dial_log	1	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	logging/logger_sd.h	103	<dynamic:constchar*fmt>	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	59	[NETWORK] PDP address cache update failed: %s\n	
-modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	123	lac.length() %s\n	
-modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	129	cellid.length() %s\n	
-modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	308	Unable to open file	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	693	[SIM] filled missing %s via AT\n	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	697	[SIM] %s failed after %u attempts; waiting for SIM reinitialization\n	
-modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	972	 4G ip is %s	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1127	Error: Failed to open /etc/resolv.conf\n	
-modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1178	dns1: %s\n	
-modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1179	dns2: %s\n	
-modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1183	Warning: No nameservers found in resolv.conf\n	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1330	[NANOMSG] bad request: %s (cnt=%u)\n	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1338	[NANOMSG] REQ/REP handler started, url=%s sock=%d\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1355	%s Failed to receive message after %d attempts: %s\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1361	Maximum retry attempts reached. Trying to reconnect...\n	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1362	[NANOMSG] recv failed %d times (%s), reconnecting...\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1367	Reconnected successfully.\n	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1368	[NANOMSG] reconnected OK, sock=%d\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1373	Failed to reconnect. Will try again in %d seconds...\n	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1377	[NANOMSG] reconnect failed (cnt=%u), retry in %ds\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1405	解析请求失败\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1414	获取ts失败\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1425	获取status失败\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1434	获取network失败或者network不是一个数组\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1453	Network item %s is not a string, skip\n	
-modem_ec200a_ag35	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1475	send back =========== >%s\n	
-modem_ec200a_ag35	console	perror	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1481	nn_send	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1482	sock: %sFailed to send message: %s\n	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1483	[NANOMSG] nn_send failed: %s\n	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1493	[NANOMSG] status served OK, %lu replies since last log\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1506	Unknown item type: %s\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1512	processModemRequests: exception while handling request: %s\n	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1513	[NANOMSG] exception while handling request: %s\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1517	processModemRequests: unknown exception while handling request\n	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1518	[NANOMSG] unknown exception while handling request\n	
-modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1525	process complete Current time: %s	
-modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	170	setup NanoReqHandler -->%s\n	
-modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	173	NetWorkReqHandler  Construct success sock: %s\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	193	%s\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	203	%s\n	
-modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	236	NanoReqHandler Exit \n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	299	%s\n	
-modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	309	%s\n	
-modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	396	[TRAFFIC] sample/persist skipped count=%u reason=%s\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	623	Failed to open file for writing flow %s\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	639	Failed to open file for reset %s\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	654	Failed to open file for reading: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	655	Creating new file and writing 0 into it.\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	661	Failed to create file: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	688	Failed to create file: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	704	Failed to open file for reading: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	705	Creating new file and writing 0 into it.\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	711	Failed to create file: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	731	Failed to read data from file or file format is incorrect: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	742	Failed to create file: %s\n	
-modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	762	Failed to create file: %s\n	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	60	[NETWORK] PDP address cache update failed: %s\n	
+modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	132	lac.length() %s\n	
+modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	138	cellid.length() %s\n	
+modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	317	Unable to open file	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	723	[IDENTITY] filled missing %s via AT\n	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	727	[IDENTITY] %s failed after %u attempts; waiting for channel identity refresh\n	
+modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1015	 4G ip is %s	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1170	Error: Failed to open /etc/resolv.conf\n	
+modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1221	dns1: %s\n	
+modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1222	dns2: %s\n	
+modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1226	Warning: No nameservers found in resolv.conf\n	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1373	[NANOMSG] bad request: %s (cnt=%u)\n	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1381	[NANOMSG] REQ/REP handler started, url=%s sock=%d\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1398	%s Failed to receive message after %d attempts: %s\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1404	Maximum retry attempts reached. Trying to reconnect...\n	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1405	[NANOMSG] recv failed %d times (%s), reconnecting...\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1410	Reconnected successfully.\n	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1411	[NANOMSG] reconnected OK, sock=%d\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1416	Failed to reconnect. Will try again in %d seconds...\n	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1420	[NANOMSG] reconnect failed (cnt=%u), retry in %ds\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1448	解析请求失败\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1457	获取ts失败\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1468	获取status失败\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1477	获取network失败或者network不是一个数组\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1496	Network item %s is not a string, skip\n	
+modem_ec200a_ag35	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1518	send back =========== >%s\n	
+modem_ec200a_ag35	console	perror	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1524	nn_send	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1525	sock: %sFailed to send message: %s\n	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1526	[NANOMSG] nn_send failed: %s\n	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1536	[NANOMSG] status served OK, %lu replies since last log\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1549	Unknown item type: %s\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1555	processModemRequests: exception while handling request: %s\n	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1556	[NANOMSG] exception while handling request: %s\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1560	processModemRequests: unknown exception while handling request\n	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1561	[NANOMSG] unknown exception while handling request\n	
+modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1568	process complete Current time: %s	
+modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	171	setup NanoReqHandler -->%s\n	
+modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	174	NetWorkReqHandler  Construct success sock: %s\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	194	%s\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	204	%s\n	
+modem_ec200a_ag35	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	237	NanoReqHandler Exit \n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	300	%s\n	
+modem_ec200a_ag35	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	310	%s\n	
+modem_ec200a_ag35	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	397	[TRAFFIC] sample/persist skipped count=%u reason=%s\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	624	Failed to open file for writing flow %s\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	640	Failed to open file for reset %s\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	655	Failed to open file for reading: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	656	Creating new file and writing 0 into it.\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	662	Failed to create file: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	689	Failed to create file: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	705	Failed to open file for reading: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	706	Creating new file and writing 0 into it.\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	712	Failed to create file: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	732	Failed to read data from file or file format is incorrect: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	743	Failed to create file: %s\n	
+modem_ec200a_ag35	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	763	Failed to create file: %s\n	
 modem_ec200a_ag35	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process_wraper.cpp	27	ERROR; return code from pthread_create() is %d\n	
 modem_ec200a_ag35	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process_wraper.cpp	117	ERROR; return code from pthread_create() is %d\n	
 modem_ec200a_ag35	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process_wraper.cpp	133	ERROR; return code from pthread_create() is %d\n	
@@ -19832,227 +19832,227 @@ modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/diag/diag
 modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/diag/diag.c	108	[HEARTBEAT] %s | STAGE:%s%s\n	
 modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/diag/diag.c	110	[HEARTBEAT] CH:%s | SIM:N/A | CSQ:N/A | STAGE:%s%s\n	
 modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/diag/diag.c	225	[DIAG] %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	98	[ROAMLINK] probe OK, roamlink available, policy=%d\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	111	[ROAMLINK] backup written (was missing)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	113	[ROAMLINK] backup write failed (non-fatal)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	122	[ROAMLINK] probe NO_PACKAGE: RBMaster missing, force SIM\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	129	[ROAMLINK] probe CONF_MISSING: /opt/conf.ini absent, force SIM\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	140	[ROAMLINK] license restored from backup, roamlink available\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	146	[ROAMLINK] backup restore succeeded but re-probe failed (%d), force SIM\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	159	[ROAMLINK] FORCE_ROAMLINK: license missing and no backup, cannot recover via SIM, waiting for manual intervention\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	168	[ROAMLINK] license missing, backup restore failed: license_pending mode, force SIM until license downloaded\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	176	[ROAMLINK] probe unknown result %d, force SIM\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	190	[ROAMLINK] policy=%d on startup: stopping residual RBMaster service\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	221	profile id %d 	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	222	IP family %s 	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	225	Net Connected\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	240	IPv4 address:        %s	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	241	Gateway address:     %s	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	242	Primary DNS address: %s	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	243	Second DNS address:  %s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	244	[SDK] DataCall connected | profile=%d | IP=%s GW=%s DNS=%s/%s\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	267	IPv6 address:          %s	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	268	Gateway address:     %s	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	269	Primary DNS address: %s	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	270	Second DNS address:  %s	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	271	Interface Name:  %s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	272	[SDK] DataCall connected | profile=%d | IPv6=%s GW=%s DNS=%s/%s ifname=%s\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	281	Net disconnected, and reason code 0x%x	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	284	[SDK] DataCall disconnected | profile=%d family=%s err=0x%x\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	302	Initialization data call failure	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	303	[SDK] Initialization data call failure, ret=%d\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	307	[FATAL][PROCESS EXIT] QL_Data_Call_Init failed | ret=%d | pid=%ld\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	335	[SDK] profile %d already connected, monitoring existing data call\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	349	the profile index %d start data call success	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	350	[SDK] profile %d start data call success\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	363	[SDK] profile %d connected after start failure (err=0x%x), monitoring\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	367	the profile index %d start data call failure: 0x%x	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	368	[SDK] profile %d start data call failure: 0x%x\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	385	the profile index %d stop data call success	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	386	[SDK] profile %d stop data call success\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	391	the profile index %d stop data call failure: 0x%x	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	392	[SDK] profile %d stop data call failure: 0x%x\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	425	Failed to read /proc/uptime\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	426	[SYSTEM] uptime read failed | path=/proc/uptime\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	446	Module reset suppressed by boot guard: uptime=%.0fs, threshold=%ds\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	448	[RECOVERY] reset suppressed | reason=BOOT_GUARD uptime=%.0fs threshold=%ds\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	461	Module reset suppressed by cooldown: elapsed=%.0fs, threshold=%ds\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	463	[RECOVERY] reset suppressed | reason=COOLDOWN elapsed=%.0fs threshold=%ds\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	471	Module reset requested\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	472	[RECOVERY] reset requested\n	
-modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	473	Module reset requested\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	482	Module reset skipped: reboot is disabled in this build.\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	483	[RECOVERY] reset suppressed | reason=REBOOT_DISABLED\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	519	[LED] state %d -> %d, send\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	534	[MODEM] Model:   %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	540	[MODEM] FW:      %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	546	[MODEM] SubEd:   %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	552	[MODEM] CFUN:    %d%s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	562	[MODEM] Temp:    %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	587	[INIT] ICCID: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	589	[INIT] IMSI:  %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	612	[INIT] IMEI:  %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	621	[INIT] PDP:   %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	630	[INIT] FW:    %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	632	[INIT] policy=%d\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	657	[INIT] COPS: %s (mode=%d %s) | CEREG: %s\n	
-modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	718	##### PRO type \n	
-modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	721	##### VBOX type \n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	742	[STARTUP] Entering policy state machine, policy=%d\n	
-modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	744	begin dial \n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	771	[SETUP TIMEOUT] stage=%s, retry through policy recovery\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	799	[ROAMLINK] license wait timeout (%lds), giving up license_pending mode, stay FORCE_SIM\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	818	[ROAMLINK] license failed, shutting down owned RBMaster to free SIM channel and redial\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	832	[ROAMLINK] license check (%lds / %ds elapsed)...\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	837	[ROAMLINK] license file appeared! backing up and rebooting\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	842	[ROAMLINK] license not yet available\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	896	[INIT][SIM-REG] SIM=SIM1 CEREG query/parse failed; registration state is unknown, do not infer SIM/account status. Raw: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	940	[INIT][SIM-ACCOUNT] SIM=SIM1 NETWORK REJECTED registration: SIM READY, REG=%d, CSQ=%d. Possible suspended/inactive SIM, roaming or operator restriction; confirm with carrier. Evidence: %s | %s | %s | %s | %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	950	[INIT][SIM-REG] SIM=SIM1 LIMITED SERVICE: SIM READY, REG=%d, CSQ=%d. Normal packet data may be unavailable; possible subscription or network restriction, confirm with carrier. Evidence: %s | %s | %s | %s | %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	960	[INIT][SIM-ACCOUNT] SIM=SIM1 SUSPECTED subscription issue: SIM READY with good signal but REG=0 for >=%ds. Possible suspended/inactive SIM or subscription restriction; AT evidence is not definitive, confirm with carrier. Evidence: %s | %s | %s | %s | %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	985	[HEARTBEAT] Network recovered after %lds\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	995	[ROAMLINK] Ping OK in starting state, channel now active\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1018	[ROAMLINK] Biz rx_packets no growth for %lds (threshold %ds)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1040	[ROAMLINK] Policy1: SIM stable %lds, trying Roamlink recovery\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1058	[ROAMLINK] Switched back to Roamlink channel (starting)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1062	[ROAMLINK] Switch back failed, retry in %ds\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1070	[ROAMLINK] Policy2: Roamlink stable %lds, trying SIM recovery\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1085	[ROAMLINK] Switched back to SIM channel\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1092	[HEARTBEAT] Ping failed %d consecutive times, fault timer started\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1109	[CELL CHANGE] %s -> %s | %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1155	[SM] WEDGE: dial_st=start_call | is_func_called=0 | held=%lds (start_call has no exit while flag is 0)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1183	[ROAMLINK] policy=%d: SIM down %lds, switching to Roamlink\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1202	[ROAMLINK] Switched to Roamlink channel (starting)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1206	[ROAMLINK] Switch failed\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1251	[RECOVERY L%d] LastErr: %s | PDP: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1260	[RECOVERY L1] REG down, skip redial (downtime=%lds)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1263	[RECOVERY L1] REG live, soft redial: stop, hand off to state machine (downtime=%lds)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1272	[RECOVERY L1] stopped, waiting state machine to redial\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1291	[RECOVERY L2] AT+CFUN=0 rsp: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1297	[RECOVERY L2] AT+CFUN=1 rsp: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1313	[RECOVERY L3] FATAL: Network down 30mins. Exiting for watchdog to reinitialize.\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1433	[STATE] %s -> %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1455	[ROAMLINK] FORCE_ROAMLINK unavailable; waiting without starting SIM\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1462	[ROAMLINK] Unavailable, initial channel: SIM\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1467	[ROAMLINK] Policy requires Roamlink as initial channel. Starting RBMaster...\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1478	[ROAMLINK] Initial channel: Roamlink (starting)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1482	[ROAMLINK] FORCE_ROAMLINK start failed; retrying without starting SIM\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1492	[ROAMLINK] Initial start failed, falling back to SIM\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1499	[STARTUP] Initial channel: SIM, policy=%d\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1508	Dial_st: dial_stat_init success	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1509	[STATE] Dial_st: dial_stat_init success\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1517	Dial_st: dial_stat_init failed	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1518	[STATE] Dial_st: dial_stat_init failed\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1526	Dial_st: dial_stat_sim_init success	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1527	[STATE] Dial_st: dial_stat_sim_init success\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1532	Dial_st: dial_stat_sim_init error	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1533	[STATE] Dial_st: dial_stat_sim_init error\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1548	Dial_st: dial_stat_sim_check success	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1549	[STATE] Dial_st: dial_stat_sim_check success\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1555	Dial_st: dial_stat_sim_check failed	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1556	[STATE] Dial_st: dial_stat_sim_check failed\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1562	sim card check failed, redial	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1563	[STATE] sim card check failed, redial\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1571	Dial_st: dial_stat_sim_op success	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1572	[STATE] Dial_st: dial_stat_sim_op success\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1594	Dial_st: dial_stat_sim_op failed	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1595	[STATE] Dial_st: dial_stat_sim_op failed\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1601	Dial_st: dial_stat_reg_check success	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1602	[STATE] Dial_st: dial_stat_reg_check success\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1608	Dial_st: dial_stat_reg_check failed	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1609	[STATE] Dial_st: dial_stat_reg_check failed\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1615	reg_check timeout (%ds), policy=%d	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1617	[STATE] reg_check timeout (%ds), policy=%d\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1629	Dial_st: dial_stat_cereg_check success	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1630	[STATE] Dial_st: dial_stat_cereg_check success\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1638	[CELL] Init: %s\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1646	Dial_st: dial_stat_cereg_check failed	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1647	[STATE] Dial_st: dial_stat_cereg_check failed\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1653	cereg_check timeout (%ds), policy=%d	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1655	[STATE] cereg_check timeout (%ds), policy=%d\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1668	Dial_st: dial_stat_precondition_check success	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1669	[STATE] Dial_st: dial_stat_precondition_check success\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1674	Dial_st: dial_stat_precondition_check failed	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1675	[STATE] Dial_st: dial_stat_precondition_check failed\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1687	start to get apn obj	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1688	[STATE] start to get apn obj\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1704	[SDK] profile 1 already connected, reuse before APN setup\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1716	[APN] selected: apn="%s" profile=%d is_oper_select=%d (iccid-match="%s")\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1722	Dial_st: get profile index:%d	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1723	[STATE] Dial_st: get profile index:%d\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1745	net connected	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1746	[STATE] net connected\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1833	[COPS] connected: %s (mode=%d %s)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1844	[ROAMLINK] SIM connected, starting RBMaster for license download\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1866	[OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto)\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1870	dial time out, redial from :%s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1871	[STATE] dial time out, redial from: %s\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1887	connection lost	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1888	[STATE] connection lost\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1929	no data rx on net if, redial	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1930	[STATE] no data rx on net if, redial\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1941	Request cops info	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1942	[STATE] Request cops info\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1947	AT+COPS=? Ret:%s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1948	[STATE] AT+COPS=? Ret:%s\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1949	Request cops info failed with retry:%d	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1950	[STATE] Request cops info failed with retry:%d\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1974	oper size: %zu	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1975	[STATE] oper size: %zu\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1981	oper %d: %s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1982	[STATE] oper %d: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1994	[OPER] Candidate list (%zu): %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2016	[OPER] Try operator %s\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2018	%s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2019	[STATE] %s\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2029	%s Ret:%s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2031	[STATE] %s Ret:%s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2037	[OPER] %s failed, rsp="%s"\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2043	Retry failed, remove oper:%s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2044	[STATE] Retry failed, remove oper:%s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2045	[OPER] Remove operator %s after retry failure\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2048	Retry failed, remove oper:%s success	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2049	[STATE] Retry failed, remove oper:%s success\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2067	%s Ret:%s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2068	[STATE] %s Ret:%s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2069	[OPER] Selected operator %s, response: %s\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2070	Pre CC DEQUE Size:%zu	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2071	[STATE] Pre CC DEQUE Size:%zu\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2077	After CC DEQUE Size:%zu	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2078	[STATE] After CC DEQUE Size:%zu\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2087	[OPER] select_oper entered with no candidate operator (deque empty)\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2093	dial_stat_stop_cfun	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2094	[STATE] dial_stat_stop_cfun\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2095	[CFUN] Sending AT+CFUN=0 (stop RF)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2107	[CFUN] AT+CFUN=0 failed, retry_nb=%d\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2113	cfun stop response: %s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2114	[STATE] cfun stop response: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2115	[CFUN] AT+CFUN=0 success, response: %s\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2120	dial_stat_start_cfun	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2121	[STATE] dial_stat_start_cfun\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2122	[CFUN] Sending AT+CFUN=1 (start RF)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2134	[CFUN] AT+CFUN=1 failed, retry_nb=%d\n	
-modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2143	cfun start response: %s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2144	[STATE] cfun start response: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2145	[CFUN] AT+CFUN=1 success, response: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2164	[ROAMLINK] Connect timeout (%ds), switching to SIM\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2184	[ROAMLINK] FORCE_ROAMLINK: connect timeout, restarting service\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2215	[ROAMLINK] Channel fail timeout (%ds), switching to SIM\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2237	[ROAMLINK] FORCE_ROAMLINK: channel timeout, restarting service\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2263	[ROAMLINK] Biz layer no data for %lds, switching to SIM\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2285	[ROAMLINK] FORCE_ROAMLINK: biz no data, restarting service\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2346	[REG TIMEOUT] COPS already auto, skip COPS=0\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2361	[REG TIMEOUT] COPS not auto (%s), forcing COPS=0\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2368	[REG TIMEOUT] AT+COPS=0 rsp: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2377	[REG TIMEOUT] policy=%d, switching to Roamlink\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2406	[REG TIMEOUT] policy=4 (connected): defer cfun reset to L2 ladder (reg timer reset)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2416	[REG TIMEOUT] policy=%d, cfun reset and retry\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2434	[%s DIAG] %s | %s | %s | %s | %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2453	[PROCESS EXIT] dial_task exiting state machine\n	
-modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2481	AT+QLTS Ret Failed:%s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2482	[TZ] AT+QLTS Ret Failed:%s\n	
-modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2486	AT+QLTS Ret Success:%s	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2487	[TZ] AT+QLTS Ret Success:%s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	106	[ROAMLINK] probe OK, roamlink available, policy=%d\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	119	[ROAMLINK] backup written (was missing)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	121	[ROAMLINK] backup write failed (non-fatal)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	130	[ROAMLINK] probe NO_PACKAGE: RBMaster missing, force SIM\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	137	[ROAMLINK] probe CONF_MISSING: /opt/conf.ini absent, force SIM\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	148	[ROAMLINK] license restored from backup, roamlink available\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	154	[ROAMLINK] backup restore succeeded but re-probe failed (%d), force SIM\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	167	[ROAMLINK] FORCE_ROAMLINK: license missing and no backup, cannot recover via SIM, waiting for manual intervention\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	176	[ROAMLINK] license missing, backup restore failed: license_pending mode, force SIM until license downloaded\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	184	[ROAMLINK] probe unknown result %d, force SIM\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	198	[ROAMLINK] policy=%d on startup: stopping residual RBMaster service\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	229	profile id %d 	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	230	IP family %s 	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	233	Net Connected\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	248	IPv4 address:        %s	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	249	Gateway address:     %s	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	250	Primary DNS address: %s	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	251	Second DNS address:  %s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	252	[SDK] DataCall connected | profile=%d | IP=%s GW=%s DNS=%s/%s\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	275	IPv6 address:          %s	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	276	Gateway address:     %s	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	277	Primary DNS address: %s	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	278	Second DNS address:  %s	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	279	Interface Name:  %s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	280	[SDK] DataCall connected | profile=%d | IPv6=%s GW=%s DNS=%s/%s ifname=%s\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	289	Net disconnected, and reason code 0x%x	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	292	[SDK] DataCall disconnected | profile=%d family=%s err=0x%x\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	310	Initialization data call failure	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	311	[SDK] Initialization data call failure, ret=%d\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	315	[FATAL][PROCESS EXIT] QL_Data_Call_Init failed | ret=%d | pid=%ld\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	343	[SDK] profile %d already connected, monitoring existing data call\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	357	the profile index %d start data call success	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	358	[SDK] profile %d start data call success\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	371	[SDK] profile %d connected after start failure (err=0x%x), monitoring\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	375	the profile index %d start data call failure: 0x%x	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	376	[SDK] profile %d start data call failure: 0x%x\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	393	the profile index %d stop data call success	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	394	[SDK] profile %d stop data call success\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	399	the profile index %d stop data call failure: 0x%x	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	400	[SDK] profile %d stop data call failure: 0x%x\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	433	Failed to read /proc/uptime\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	434	[SYSTEM] uptime read failed | path=/proc/uptime\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	454	Module reset suppressed by boot guard: uptime=%.0fs, threshold=%ds\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	456	[RECOVERY] reset suppressed | reason=BOOT_GUARD uptime=%.0fs threshold=%ds\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	469	Module reset suppressed by cooldown: elapsed=%.0fs, threshold=%ds\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	471	[RECOVERY] reset suppressed | reason=COOLDOWN elapsed=%.0fs threshold=%ds\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	479	Module reset requested\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	480	[RECOVERY] reset requested\n	
+modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	481	Module reset requested\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	490	Module reset skipped: reboot is disabled in this build.\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	491	[RECOVERY] reset suppressed | reason=REBOOT_DISABLED\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	527	[LED] state %d -> %d, send\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	542	[MODEM] Model:   %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	548	[MODEM] FW:      %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	554	[MODEM] SubEd:   %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	560	[MODEM] CFUN:    %d%s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	570	[MODEM] Temp:    %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	595	[INIT] ICCID: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	597	[INIT] IMSI:  %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	620	[INIT] IMEI:  %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	629	[INIT] PDP:   %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	638	[INIT] FW:    %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	640	[INIT] policy=%d\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	665	[INIT] COPS: %s (mode=%d %s) | CEREG: %s\n	
+modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	726	##### PRO type \n	
+modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	729	##### VBOX type \n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	750	[STARTUP] Entering policy state machine, policy=%d\n	
+modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	752	begin dial \n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	779	[SETUP TIMEOUT] stage=%s, retry through policy recovery\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	807	[ROAMLINK] license wait timeout (%lds), giving up license_pending mode, stay FORCE_SIM\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	826	[ROAMLINK] license failed, shutting down owned RBMaster to free SIM channel and redial\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	840	[ROAMLINK] license check (%lds / %ds elapsed)...\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	845	[ROAMLINK] license file appeared! backing up and rebooting\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	850	[ROAMLINK] license not yet available\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	904	[INIT][SIM-REG] SIM=SIM1 CEREG query/parse failed; registration state is unknown, do not infer SIM/account status. Raw: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	948	[INIT][SIM-ACCOUNT] SIM=SIM1 NETWORK REJECTED registration: SIM READY, REG=%d, CSQ=%d. Possible suspended/inactive SIM, roaming or operator restriction; confirm with carrier. Evidence: %s | %s | %s | %s | %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	958	[INIT][SIM-REG] SIM=SIM1 LIMITED SERVICE: SIM READY, REG=%d, CSQ=%d. Normal packet data may be unavailable; possible subscription or network restriction, confirm with carrier. Evidence: %s | %s | %s | %s | %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	968	[INIT][SIM-ACCOUNT] SIM=SIM1 SUSPECTED subscription issue: SIM READY with good signal but REG=0 for >=%ds. Possible suspended/inactive SIM or subscription restriction; AT evidence is not definitive, confirm with carrier. Evidence: %s | %s | %s | %s | %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	993	[HEARTBEAT] Network recovered after %lds\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1003	[ROAMLINK] Ping OK in starting state, channel now active\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1028	[ROAMLINK] Biz rx_packets no growth for %lds (threshold %ds)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1050	[ROAMLINK] Policy1: SIM stable %lds, trying Roamlink recovery\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1069	[ROAMLINK] Switched back to Roamlink channel (starting)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1073	[ROAMLINK] Switch back failed, retry in %ds\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1081	[ROAMLINK] Policy2: Roamlink stable %lds, trying SIM recovery\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1097	[ROAMLINK] Switched back to SIM channel\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1104	[HEARTBEAT] Ping failed %d consecutive times, fault timer started\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1121	[CELL CHANGE] %s -> %s | %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1167	[SM] WEDGE: dial_st=start_call | is_func_called=0 | held=%lds (start_call has no exit while flag is 0)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1195	[ROAMLINK] policy=%d: SIM down %lds, switching to Roamlink\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1215	[ROAMLINK] Switched to Roamlink channel (starting)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1219	[ROAMLINK] Switch failed\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1264	[RECOVERY L%d] LastErr: %s | PDP: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1273	[RECOVERY L1] REG down, skip redial (downtime=%lds)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1276	[RECOVERY L1] REG live, soft redial: stop, hand off to state machine (downtime=%lds)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1285	[RECOVERY L1] stopped, waiting state machine to redial\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1304	[RECOVERY L2] AT+CFUN=0 rsp: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1310	[RECOVERY L2] AT+CFUN=1 rsp: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1326	[RECOVERY L3] FATAL: Network down 30mins. Exiting for watchdog to reinitialize.\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1446	[STATE] %s -> %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1468	[ROAMLINK] FORCE_ROAMLINK unavailable; waiting without starting SIM\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1475	[ROAMLINK] Unavailable, initial channel: SIM\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1480	[ROAMLINK] Policy requires Roamlink as initial channel. Starting RBMaster...\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1492	[ROAMLINK] Initial channel: Roamlink (starting)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1496	[ROAMLINK] FORCE_ROAMLINK start failed; retrying without starting SIM\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1506	[ROAMLINK] Initial start failed, falling back to SIM\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1513	[STARTUP] Initial channel: SIM, policy=%d\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1522	Dial_st: dial_stat_init success	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1523	[STATE] Dial_st: dial_stat_init success\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1531	Dial_st: dial_stat_init failed	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1532	[STATE] Dial_st: dial_stat_init failed\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1540	Dial_st: dial_stat_sim_init success	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1541	[STATE] Dial_st: dial_stat_sim_init success\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1546	Dial_st: dial_stat_sim_init error	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1547	[STATE] Dial_st: dial_stat_sim_init error\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1556	Dial_st: dial_stat_sim_check success	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1557	[STATE] Dial_st: dial_stat_sim_check success\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1563	Dial_st: dial_stat_sim_check failed	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1564	[STATE] Dial_st: dial_stat_sim_check failed\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1570	sim card check failed, redial	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1571	[STATE] sim card check failed, redial\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1579	Dial_st: dial_stat_sim_op success	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1580	[STATE] Dial_st: dial_stat_sim_op success\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1596	Dial_st: dial_stat_sim_op failed	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1597	[STATE] Dial_st: dial_stat_sim_op failed\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1603	Dial_st: dial_stat_reg_check success	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1604	[STATE] Dial_st: dial_stat_reg_check success\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1610	Dial_st: dial_stat_reg_check failed	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1611	[STATE] Dial_st: dial_stat_reg_check failed\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1617	reg_check timeout (%ds), policy=%d	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1619	[STATE] reg_check timeout (%ds), policy=%d\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1631	Dial_st: dial_stat_cereg_check success	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1632	[STATE] Dial_st: dial_stat_cereg_check success\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1640	[CELL] Init: %s\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1648	Dial_st: dial_stat_cereg_check failed	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1649	[STATE] Dial_st: dial_stat_cereg_check failed\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1655	cereg_check timeout (%ds), policy=%d	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1657	[STATE] cereg_check timeout (%ds), policy=%d\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1670	Dial_st: dial_stat_precondition_check success	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1671	[STATE] Dial_st: dial_stat_precondition_check success\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1676	Dial_st: dial_stat_precondition_check failed	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1677	[STATE] Dial_st: dial_stat_precondition_check failed\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1689	start to get apn obj	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1690	[STATE] start to get apn obj\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1706	[SDK] profile 1 already connected, reuse before APN setup\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1718	[APN] selected: apn="%s" profile=%d is_oper_select=%d (iccid-match="%s")\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1724	Dial_st: get profile index:%d	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1725	[STATE] Dial_st: get profile index:%d\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1747	net connected	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1748	[STATE] net connected\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1841	[COPS] connected: %s (mode=%d %s)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1852	[ROAMLINK] SIM connected, starting RBMaster for license download\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1874	[OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto)\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1878	dial time out, redial from :%s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1879	[STATE] dial time out, redial from: %s\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1895	connection lost	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1896	[STATE] connection lost\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1937	no data rx on net if, redial	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1938	[STATE] no data rx on net if, redial\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1949	Request cops info	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1950	[STATE] Request cops info\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1955	AT+COPS=? Ret:%s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1956	[STATE] AT+COPS=? Ret:%s\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1957	Request cops info failed with retry:%d	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1958	[STATE] Request cops info failed with retry:%d\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1982	oper size: %zu	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1983	[STATE] oper size: %zu\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1989	oper %d: %s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1990	[STATE] oper %d: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2002	[OPER] Candidate list (%zu): %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2024	[OPER] Try operator %s\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2026	%s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2027	[STATE] %s\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2037	%s Ret:%s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2039	[STATE] %s Ret:%s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2045	[OPER] %s failed, rsp="%s"\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2051	Retry failed, remove oper:%s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2052	[STATE] Retry failed, remove oper:%s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2053	[OPER] Remove operator %s after retry failure\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2056	Retry failed, remove oper:%s success	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2057	[STATE] Retry failed, remove oper:%s success\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2075	%s Ret:%s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2076	[STATE] %s Ret:%s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2077	[OPER] Selected operator %s, response: %s\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2078	Pre CC DEQUE Size:%zu	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2079	[STATE] Pre CC DEQUE Size:%zu\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2085	After CC DEQUE Size:%zu	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2086	[STATE] After CC DEQUE Size:%zu\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2095	[OPER] select_oper entered with no candidate operator (deque empty)\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2101	dial_stat_stop_cfun	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2102	[STATE] dial_stat_stop_cfun\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2103	[CFUN] Sending AT+CFUN=0 (stop RF)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2115	[CFUN] AT+CFUN=0 failed, retry_nb=%d\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2121	cfun stop response: %s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2122	[STATE] cfun stop response: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2123	[CFUN] AT+CFUN=0 success, response: %s\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2128	dial_stat_start_cfun	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2129	[STATE] dial_stat_start_cfun\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2130	[CFUN] Sending AT+CFUN=1 (start RF)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2142	[CFUN] AT+CFUN=1 failed, retry_nb=%d\n	
+modem_eg25	android	LOG_I	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2151	cfun start response: %s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2152	[STATE] cfun start response: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2153	[CFUN] AT+CFUN=1 success, response: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2172	[ROAMLINK] Connect timeout (%ds), switching to SIM\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2193	[ROAMLINK] FORCE_ROAMLINK: connect timeout, restarting service\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2225	[ROAMLINK] Channel fail timeout (%ds), switching to SIM\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2248	[ROAMLINK] FORCE_ROAMLINK: channel timeout, restarting service\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2275	[ROAMLINK] Biz layer no data for %lds, switching to SIM\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2298	[ROAMLINK] FORCE_ROAMLINK: biz no data, restarting service\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2360	[REG TIMEOUT] COPS already auto, skip COPS=0\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2375	[REG TIMEOUT] COPS not auto (%s), forcing COPS=0\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2382	[REG TIMEOUT] AT+COPS=0 rsp: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2391	[REG TIMEOUT] policy=%d, switching to Roamlink\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2421	[REG TIMEOUT] policy=4 (connected): defer cfun reset to L2 ladder (reg timer reset)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2431	[REG TIMEOUT] policy=%d, cfun reset and retry\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2449	[%s DIAG] %s | %s | %s | %s | %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2468	[PROCESS EXIT] dial_task exiting state machine\n	
+modem_eg25	android	LOG_E	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2496	AT+QLTS Ret Failed:%s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2497	[TZ] AT+QLTS Ret Failed:%s\n	
+modem_eg25	android	LOG_D	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2501	AT+QLTS Ret Success:%s	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2502	[TZ] AT+QLTS Ret Success:%s\n	
 modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/main.c	69	[DIAG] observer start failed: %s; heartbeat will log from sampling callers\n	
 modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/main.c	81	Failed to add process info to CPActive.\n	
 modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/main.c	100	Failed to initialize EventPublisher\n	
@@ -20139,62 +20139,62 @@ modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	logging/log
 modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	logging/logger_sd.c	547	[%s] 	
 modem_eg25	console	vprintf	1	develop/rtms_sdk_v1.3_20240408_dc_switch	logging/logger_sd.c	549	<dynamic:fmt>	
 modem_eg25	sd	dial_log	1	develop/rtms_sdk_v1.3_20240408_dc_switch	logging/logger_sd.h	103	<dynamic:constchar*fmt>	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	59	[NETWORK] PDP address cache update failed: %s\n	
-modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	123	lac.length() %s\n	
-modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	129	cellid.length() %s\n	
-modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	308	Unable to open file	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	693	[SIM] filled missing %s via AT\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	697	[SIM] %s failed after %u attempts; waiting for SIM reinitialization\n	
-modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	972	 4G ip is %s	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1127	Error: Failed to open /etc/resolv.conf\n	
-modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1178	dns1: %s\n	
-modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1179	dns2: %s\n	
-modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1183	Warning: No nameservers found in resolv.conf\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1330	[NANOMSG] bad request: %s (cnt=%u)\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1338	[NANOMSG] REQ/REP handler started, url=%s sock=%d\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1355	%s Failed to receive message after %d attempts: %s\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1361	Maximum retry attempts reached. Trying to reconnect...\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1362	[NANOMSG] recv failed %d times (%s), reconnecting...\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1367	Reconnected successfully.\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1368	[NANOMSG] reconnected OK, sock=%d\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1373	Failed to reconnect. Will try again in %d seconds...\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1377	[NANOMSG] reconnect failed (cnt=%u), retry in %ds\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1405	解析请求失败\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1414	获取ts失败\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1425	获取status失败\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1434	获取network失败或者network不是一个数组\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1453	Network item %s is not a string, skip\n	
-modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1475	send back =========== >%s\n	
-modem_eg25	console	perror	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1481	nn_send	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1482	sock: %sFailed to send message: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1483	[NANOMSG] nn_send failed: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1493	[NANOMSG] status served OK, %lu replies since last log\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1506	Unknown item type: %s\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1512	processModemRequests: exception while handling request: %s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1513	[NANOMSG] exception while handling request: %s\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1517	processModemRequests: unknown exception while handling request\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1518	[NANOMSG] unknown exception while handling request\n	
-modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1525	process complete Current time: %s	
-modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	170	setup NanoReqHandler -->%s\n	
-modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	173	NetWorkReqHandler  Construct success sock: %s\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	193	%s\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	203	%s\n	
-modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	236	NanoReqHandler Exit \n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	299	%s\n	
-modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	309	%s\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	396	[TRAFFIC] sample/persist skipped count=%u reason=%s\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	623	Failed to open file for writing flow %s\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	639	Failed to open file for reset %s\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	654	Failed to open file for reading: %s\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	655	Creating new file and writing 0 into it.\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	661	Failed to create file: %s\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	688	Failed to create file: %s\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	704	Failed to open file for reading: %s\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	705	Creating new file and writing 0 into it.\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	711	Failed to create file: %s\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	731	Failed to read data from file or file format is incorrect: %s\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	742	Failed to create file: %s\n	
-modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	762	Failed to create file: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	60	[NETWORK] PDP address cache update failed: %s\n	
+modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	132	lac.length() %s\n	
+modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	138	cellid.length() %s\n	
+modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	317	Unable to open file	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	723	[IDENTITY] filled missing %s via AT\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	727	[IDENTITY] %s failed after %u attempts; waiting for channel identity refresh\n	
+modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1015	 4G ip is %s	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1170	Error: Failed to open /etc/resolv.conf\n	
+modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1221	dns1: %s\n	
+modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1222	dns2: %s\n	
+modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1226	Warning: No nameservers found in resolv.conf\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1373	[NANOMSG] bad request: %s (cnt=%u)\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1381	[NANOMSG] REQ/REP handler started, url=%s sock=%d\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1398	%s Failed to receive message after %d attempts: %s\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1404	Maximum retry attempts reached. Trying to reconnect...\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1405	[NANOMSG] recv failed %d times (%s), reconnecting...\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1410	Reconnected successfully.\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1411	[NANOMSG] reconnected OK, sock=%d\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1416	Failed to reconnect. Will try again in %d seconds...\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1420	[NANOMSG] reconnect failed (cnt=%u), retry in %ds\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1448	解析请求失败\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1457	获取ts失败\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1468	获取status失败\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1477	获取network失败或者network不是一个数组\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1496	Network item %s is not a string, skip\n	
+modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1518	send back =========== >%s\n	
+modem_eg25	console	perror	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1524	nn_send	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1525	sock: %sFailed to send message: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1526	[NANOMSG] nn_send failed: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1536	[NANOMSG] status served OK, %lu replies since last log\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1549	Unknown item type: %s\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1555	processModemRequests: exception while handling request: %s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1556	[NANOMSG] exception while handling request: %s\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1560	processModemRequests: unknown exception while handling request\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1561	[NANOMSG] unknown exception while handling request\n	
+modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1568	process complete Current time: %s	
+modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	171	setup NanoReqHandler -->%s\n	
+modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	174	NetWorkReqHandler  Construct success sock: %s\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	194	%s\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	204	%s\n	
+modem_eg25	console	std::cout	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	237	NanoReqHandler Exit \n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	300	%s\n	
+modem_eg25	console	fprintf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	310	%s\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	397	[TRAFFIC] sample/persist skipped count=%u reason=%s\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	624	Failed to open file for writing flow %s\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	640	Failed to open file for reset %s\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	655	Failed to open file for reading: %s\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	656	Creating new file and writing 0 into it.\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	662	Failed to create file: %s\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	689	Failed to create file: %s\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	705	Failed to open file for reading: %s\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	706	Creating new file and writing 0 into it.\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	712	Failed to create file: %s\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	732	Failed to read data from file or file format is incorrect: %s\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	743	Failed to create file: %s\n	
+modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	763	Failed to create file: %s\n	
 modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process_wraper.cpp	27	ERROR; return code from pthread_create() is %d\n	
 modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process_wraper.cpp	117	ERROR; return code from pthread_create() is %d\n	
 modem_eg25	console	printf	0	develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process_wraper.cpp	133	ERROR; return code from pthread_create() is %d\n	
@@ -20271,9 +20271,10 @@ modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roaml
 modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	796	[ROAMLINK] start_service: AT+COPS=0 failed: %s\n	
 modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	798	[ROAMLINK] start_service: AT+COPS=0 OK\n	
 modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	805	[ROAMLINK] start_service: send RBstartServiceMaster failed\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	810	[ROAMLINK] start_service: Roamlink service started, network_type=2\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	823	[ROAMLINK] stop_service: send RBstopServiceMaster failed\n	
-modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	825	[ROAMLINK] stop_service: Roamlink service stopped\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	810	[ROAMLINK] start_service: Roamlink service started, waiting for connectivity\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	813	[ROAMLINK] start_service: Roamlink service started, network_type=2\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	827	[ROAMLINK] stop_service: send RBstopServiceMaster failed\n	
+modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	829	[ROAMLINK] stop_service: Roamlink service stopped\n	
 modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	status/dial_status.c	130	[STATUS] fopen %s failed: %s\n	
 modem_eg25	sd	dial_log	0	develop/rtms_sdk_v1.3_20240408_dc_switch	status/dial_status.c	208	[STATUS] rename failed: %s\n	
 modem_eg25	console	std::cerr	0	develop/rtms_sdk_v1.3_20240408_dc_switch	traffic_sql/sql_traffic.hpp	67	SQL error: %s\n	
@@ -22445,227 +22446,227 @@ modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/di
 modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/diag/diag.c	108	[HEARTBEAT] %s | STAGE:%s%s\n	
 modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/diag/diag.c	110	[HEARTBEAT] CH:%s | SIM:N/A | CSQ:N/A | STAGE:%s%s\n	
 modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/diag/diag.c	225	[DIAG] %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	98	[ROAMLINK] probe OK, roamlink available, policy=%d\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	111	[ROAMLINK] backup written (was missing)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	113	[ROAMLINK] backup write failed (non-fatal)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	122	[ROAMLINK] probe NO_PACKAGE: RBMaster missing, force SIM\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	129	[ROAMLINK] probe CONF_MISSING: /opt/conf.ini absent, force SIM\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	140	[ROAMLINK] license restored from backup, roamlink available\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	146	[ROAMLINK] backup restore succeeded but re-probe failed (%d), force SIM\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	159	[ROAMLINK] FORCE_ROAMLINK: license missing and no backup, cannot recover via SIM, waiting for manual intervention\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	168	[ROAMLINK] license missing, backup restore failed: license_pending mode, force SIM until license downloaded\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	176	[ROAMLINK] probe unknown result %d, force SIM\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	190	[ROAMLINK] policy=%d on startup: stopping residual RBMaster service\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	221	profile id %d 	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	222	IP family %s 	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	225	Net Connected\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	240	IPv4 address:        %s	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	241	Gateway address:     %s	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	242	Primary DNS address: %s	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	243	Second DNS address:  %s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	244	[SDK] DataCall connected | profile=%d | IP=%s GW=%s DNS=%s/%s\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	267	IPv6 address:          %s	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	268	Gateway address:     %s	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	269	Primary DNS address: %s	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	270	Second DNS address:  %s	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	271	Interface Name:  %s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	272	[SDK] DataCall connected | profile=%d | IPv6=%s GW=%s DNS=%s/%s ifname=%s\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	281	Net disconnected, and reason code 0x%x	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	284	[SDK] DataCall disconnected | profile=%d family=%s err=0x%x\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	302	Initialization data call failure	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	303	[SDK] Initialization data call failure, ret=%d\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	307	[FATAL][PROCESS EXIT] QL_Data_Call_Init failed | ret=%d | pid=%ld\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	335	[SDK] profile %d already connected, monitoring existing data call\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	349	the profile index %d start data call success	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	350	[SDK] profile %d start data call success\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	363	[SDK] profile %d connected after start failure (err=0x%x), monitoring\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	367	the profile index %d start data call failure: 0x%x	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	368	[SDK] profile %d start data call failure: 0x%x\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	385	the profile index %d stop data call success	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	386	[SDK] profile %d stop data call success\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	391	the profile index %d stop data call failure: 0x%x	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	392	[SDK] profile %d stop data call failure: 0x%x\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	425	Failed to read /proc/uptime\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	426	[SYSTEM] uptime read failed | path=/proc/uptime\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	446	Module reset suppressed by boot guard: uptime=%.0fs, threshold=%ds\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	448	[RECOVERY] reset suppressed | reason=BOOT_GUARD uptime=%.0fs threshold=%ds\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	461	Module reset suppressed by cooldown: elapsed=%.0fs, threshold=%ds\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	463	[RECOVERY] reset suppressed | reason=COOLDOWN elapsed=%.0fs threshold=%ds\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	471	Module reset requested\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	472	[RECOVERY] reset requested\n	
-modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	473	Module reset requested\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	482	Module reset skipped: reboot is disabled in this build.\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	483	[RECOVERY] reset suppressed | reason=REBOOT_DISABLED\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	519	[LED] state %d -> %d, send\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	534	[MODEM] Model:   %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	540	[MODEM] FW:      %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	546	[MODEM] SubEd:   %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	552	[MODEM] CFUN:    %d%s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	562	[MODEM] Temp:    %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	587	[INIT] ICCID: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	589	[INIT] IMSI:  %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	612	[INIT] IMEI:  %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	621	[INIT] PDP:   %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	630	[INIT] FW:    %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	632	[INIT] policy=%d\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	657	[INIT] COPS: %s (mode=%d %s) | CEREG: %s\n	
-modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	718	##### PRO type \n	
-modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	721	##### VBOX type \n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	742	[STARTUP] Entering policy state machine, policy=%d\n	
-modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	744	begin dial \n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	771	[SETUP TIMEOUT] stage=%s, retry through policy recovery\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	799	[ROAMLINK] license wait timeout (%lds), giving up license_pending mode, stay FORCE_SIM\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	818	[ROAMLINK] license failed, shutting down owned RBMaster to free SIM channel and redial\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	832	[ROAMLINK] license check (%lds / %ds elapsed)...\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	837	[ROAMLINK] license file appeared! backing up and rebooting\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	842	[ROAMLINK] license not yet available\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	896	[INIT][SIM-REG] SIM=SIM1 CEREG query/parse failed; registration state is unknown, do not infer SIM/account status. Raw: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	940	[INIT][SIM-ACCOUNT] SIM=SIM1 NETWORK REJECTED registration: SIM READY, REG=%d, CSQ=%d. Possible suspended/inactive SIM, roaming or operator restriction; confirm with carrier. Evidence: %s | %s | %s | %s | %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	950	[INIT][SIM-REG] SIM=SIM1 LIMITED SERVICE: SIM READY, REG=%d, CSQ=%d. Normal packet data may be unavailable; possible subscription or network restriction, confirm with carrier. Evidence: %s | %s | %s | %s | %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	960	[INIT][SIM-ACCOUNT] SIM=SIM1 SUSPECTED subscription issue: SIM READY with good signal but REG=0 for >=%ds. Possible suspended/inactive SIM or subscription restriction; AT evidence is not definitive, confirm with carrier. Evidence: %s | %s | %s | %s | %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	985	[HEARTBEAT] Network recovered after %lds\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	995	[ROAMLINK] Ping OK in starting state, channel now active\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1018	[ROAMLINK] Biz rx_packets no growth for %lds (threshold %ds)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1040	[ROAMLINK] Policy1: SIM stable %lds, trying Roamlink recovery\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1058	[ROAMLINK] Switched back to Roamlink channel (starting)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1062	[ROAMLINK] Switch back failed, retry in %ds\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1070	[ROAMLINK] Policy2: Roamlink stable %lds, trying SIM recovery\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1085	[ROAMLINK] Switched back to SIM channel\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1092	[HEARTBEAT] Ping failed %d consecutive times, fault timer started\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1109	[CELL CHANGE] %s -> %s | %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1155	[SM] WEDGE: dial_st=start_call | is_func_called=0 | held=%lds (start_call has no exit while flag is 0)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1183	[ROAMLINK] policy=%d: SIM down %lds, switching to Roamlink\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1202	[ROAMLINK] Switched to Roamlink channel (starting)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1206	[ROAMLINK] Switch failed\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1251	[RECOVERY L%d] LastErr: %s | PDP: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1260	[RECOVERY L1] REG down, skip redial (downtime=%lds)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1263	[RECOVERY L1] REG live, soft redial: stop, hand off to state machine (downtime=%lds)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1272	[RECOVERY L1] stopped, waiting state machine to redial\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1291	[RECOVERY L2] AT+CFUN=0 rsp: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1297	[RECOVERY L2] AT+CFUN=1 rsp: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1313	[RECOVERY L3] FATAL: Network down 30mins. Exiting for watchdog to reinitialize.\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1433	[STATE] %s -> %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1455	[ROAMLINK] FORCE_ROAMLINK unavailable; waiting without starting SIM\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1462	[ROAMLINK] Unavailable, initial channel: SIM\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1467	[ROAMLINK] Policy requires Roamlink as initial channel. Starting RBMaster...\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1478	[ROAMLINK] Initial channel: Roamlink (starting)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1482	[ROAMLINK] FORCE_ROAMLINK start failed; retrying without starting SIM\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1492	[ROAMLINK] Initial start failed, falling back to SIM\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1499	[STARTUP] Initial channel: SIM, policy=%d\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1508	Dial_st: dial_stat_init success	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1509	[STATE] Dial_st: dial_stat_init success\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1517	Dial_st: dial_stat_init failed	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1518	[STATE] Dial_st: dial_stat_init failed\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1526	Dial_st: dial_stat_sim_init success	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1527	[STATE] Dial_st: dial_stat_sim_init success\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1532	Dial_st: dial_stat_sim_init error	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1533	[STATE] Dial_st: dial_stat_sim_init error\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1548	Dial_st: dial_stat_sim_check success	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1549	[STATE] Dial_st: dial_stat_sim_check success\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1555	Dial_st: dial_stat_sim_check failed	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1556	[STATE] Dial_st: dial_stat_sim_check failed\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1562	sim card check failed, redial	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1563	[STATE] sim card check failed, redial\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1571	Dial_st: dial_stat_sim_op success	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1572	[STATE] Dial_st: dial_stat_sim_op success\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1594	Dial_st: dial_stat_sim_op failed	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1595	[STATE] Dial_st: dial_stat_sim_op failed\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1601	Dial_st: dial_stat_reg_check success	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1602	[STATE] Dial_st: dial_stat_reg_check success\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1608	Dial_st: dial_stat_reg_check failed	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1609	[STATE] Dial_st: dial_stat_reg_check failed\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1615	reg_check timeout (%ds), policy=%d	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1617	[STATE] reg_check timeout (%ds), policy=%d\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1629	Dial_st: dial_stat_cereg_check success	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1630	[STATE] Dial_st: dial_stat_cereg_check success\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1638	[CELL] Init: %s\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1646	Dial_st: dial_stat_cereg_check failed	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1647	[STATE] Dial_st: dial_stat_cereg_check failed\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1653	cereg_check timeout (%ds), policy=%d	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1655	[STATE] cereg_check timeout (%ds), policy=%d\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1668	Dial_st: dial_stat_precondition_check success	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1669	[STATE] Dial_st: dial_stat_precondition_check success\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1674	Dial_st: dial_stat_precondition_check failed	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1675	[STATE] Dial_st: dial_stat_precondition_check failed\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1687	start to get apn obj	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1688	[STATE] start to get apn obj\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1704	[SDK] profile 1 already connected, reuse before APN setup\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1716	[APN] selected: apn="%s" profile=%d is_oper_select=%d (iccid-match="%s")\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1722	Dial_st: get profile index:%d	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1723	[STATE] Dial_st: get profile index:%d\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1745	net connected	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1746	[STATE] net connected\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1833	[COPS] connected: %s (mode=%d %s)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1844	[ROAMLINK] SIM connected, starting RBMaster for license download\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1866	[OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto)\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1870	dial time out, redial from :%s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1871	[STATE] dial time out, redial from: %s\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1887	connection lost	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1888	[STATE] connection lost\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1929	no data rx on net if, redial	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1930	[STATE] no data rx on net if, redial\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1941	Request cops info	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1942	[STATE] Request cops info\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1947	AT+COPS=? Ret:%s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1948	[STATE] AT+COPS=? Ret:%s\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1949	Request cops info failed with retry:%d	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1950	[STATE] Request cops info failed with retry:%d\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1974	oper size: %zu	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1975	[STATE] oper size: %zu\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1981	oper %d: %s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1982	[STATE] oper %d: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1994	[OPER] Candidate list (%zu): %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2016	[OPER] Try operator %s\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2018	%s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2019	[STATE] %s\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2029	%s Ret:%s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2031	[STATE] %s Ret:%s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2037	[OPER] %s failed, rsp="%s"\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2043	Retry failed, remove oper:%s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2044	[STATE] Retry failed, remove oper:%s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2045	[OPER] Remove operator %s after retry failure\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2048	Retry failed, remove oper:%s success	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2049	[STATE] Retry failed, remove oper:%s success\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2067	%s Ret:%s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2068	[STATE] %s Ret:%s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2069	[OPER] Selected operator %s, response: %s\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2070	Pre CC DEQUE Size:%zu	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2071	[STATE] Pre CC DEQUE Size:%zu\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2077	After CC DEQUE Size:%zu	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2078	[STATE] After CC DEQUE Size:%zu\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2087	[OPER] select_oper entered with no candidate operator (deque empty)\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2093	dial_stat_stop_cfun	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2094	[STATE] dial_stat_stop_cfun\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2095	[CFUN] Sending AT+CFUN=0 (stop RF)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2107	[CFUN] AT+CFUN=0 failed, retry_nb=%d\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2113	cfun stop response: %s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2114	[STATE] cfun stop response: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2115	[CFUN] AT+CFUN=0 success, response: %s\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2120	dial_stat_start_cfun	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2121	[STATE] dial_stat_start_cfun\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2122	[CFUN] Sending AT+CFUN=1 (start RF)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2134	[CFUN] AT+CFUN=1 failed, retry_nb=%d\n	
-modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2143	cfun start response: %s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2144	[STATE] cfun start response: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2145	[CFUN] AT+CFUN=1 success, response: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2164	[ROAMLINK] Connect timeout (%ds), switching to SIM\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2184	[ROAMLINK] FORCE_ROAMLINK: connect timeout, restarting service\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2215	[ROAMLINK] Channel fail timeout (%ds), switching to SIM\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2237	[ROAMLINK] FORCE_ROAMLINK: channel timeout, restarting service\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2263	[ROAMLINK] Biz layer no data for %lds, switching to SIM\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2285	[ROAMLINK] FORCE_ROAMLINK: biz no data, restarting service\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2346	[REG TIMEOUT] COPS already auto, skip COPS=0\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2361	[REG TIMEOUT] COPS not auto (%s), forcing COPS=0\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2368	[REG TIMEOUT] AT+COPS=0 rsp: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2377	[REG TIMEOUT] policy=%d, switching to Roamlink\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2406	[REG TIMEOUT] policy=4 (connected): defer cfun reset to L2 ladder (reg timer reset)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2416	[REG TIMEOUT] policy=%d, cfun reset and retry\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2434	[%s DIAG] %s | %s | %s | %s | %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2453	[PROCESS EXIT] dial_task exiting state machine\n	
-modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2481	AT+QLTS Ret Failed:%s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2482	[TZ] AT+QLTS Ret Failed:%s\n	
-modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2486	AT+QLTS Ret Success:%s	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2487	[TZ] AT+QLTS Ret Success:%s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	106	[ROAMLINK] probe OK, roamlink available, policy=%d\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	119	[ROAMLINK] backup written (was missing)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	121	[ROAMLINK] backup write failed (non-fatal)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	130	[ROAMLINK] probe NO_PACKAGE: RBMaster missing, force SIM\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	137	[ROAMLINK] probe CONF_MISSING: /opt/conf.ini absent, force SIM\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	148	[ROAMLINK] license restored from backup, roamlink available\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	154	[ROAMLINK] backup restore succeeded but re-probe failed (%d), force SIM\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	167	[ROAMLINK] FORCE_ROAMLINK: license missing and no backup, cannot recover via SIM, waiting for manual intervention\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	176	[ROAMLINK] license missing, backup restore failed: license_pending mode, force SIM until license downloaded\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	184	[ROAMLINK] probe unknown result %d, force SIM\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	198	[ROAMLINK] policy=%d on startup: stopping residual RBMaster service\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	229	profile id %d 	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	230	IP family %s 	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	233	Net Connected\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	248	IPv4 address:        %s	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	249	Gateway address:     %s	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	250	Primary DNS address: %s	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	251	Second DNS address:  %s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	252	[SDK] DataCall connected | profile=%d | IP=%s GW=%s DNS=%s/%s\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	275	IPv6 address:          %s	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	276	Gateway address:     %s	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	277	Primary DNS address: %s	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	278	Second DNS address:  %s	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	279	Interface Name:  %s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	280	[SDK] DataCall connected | profile=%d | IPv6=%s GW=%s DNS=%s/%s ifname=%s\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	289	Net disconnected, and reason code 0x%x	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	292	[SDK] DataCall disconnected | profile=%d family=%s err=0x%x\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	310	Initialization data call failure	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	311	[SDK] Initialization data call failure, ret=%d\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	315	[FATAL][PROCESS EXIT] QL_Data_Call_Init failed | ret=%d | pid=%ld\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	343	[SDK] profile %d already connected, monitoring existing data call\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	357	the profile index %d start data call success	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	358	[SDK] profile %d start data call success\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	371	[SDK] profile %d connected after start failure (err=0x%x), monitoring\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	375	the profile index %d start data call failure: 0x%x	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	376	[SDK] profile %d start data call failure: 0x%x\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	393	the profile index %d stop data call success	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	394	[SDK] profile %d stop data call success\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	399	the profile index %d stop data call failure: 0x%x	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	400	[SDK] profile %d stop data call failure: 0x%x\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	433	Failed to read /proc/uptime\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	434	[SYSTEM] uptime read failed | path=/proc/uptime\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	454	Module reset suppressed by boot guard: uptime=%.0fs, threshold=%ds\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	456	[RECOVERY] reset suppressed | reason=BOOT_GUARD uptime=%.0fs threshold=%ds\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	469	Module reset suppressed by cooldown: elapsed=%.0fs, threshold=%ds\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	471	[RECOVERY] reset suppressed | reason=COOLDOWN elapsed=%.0fs threshold=%ds\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	479	Module reset requested\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	480	[RECOVERY] reset requested\n	
+modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	481	Module reset requested\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	490	Module reset skipped: reboot is disabled in this build.\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	491	[RECOVERY] reset suppressed | reason=REBOOT_DISABLED\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	527	[LED] state %d -> %d, send\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	542	[MODEM] Model:   %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	548	[MODEM] FW:      %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	554	[MODEM] SubEd:   %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	560	[MODEM] CFUN:    %d%s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	570	[MODEM] Temp:    %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	595	[INIT] ICCID: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	597	[INIT] IMSI:  %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	620	[INIT] IMEI:  %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	629	[INIT] PDP:   %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	638	[INIT] FW:    %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	640	[INIT] policy=%d\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	665	[INIT] COPS: %s (mode=%d %s) | CEREG: %s\n	
+modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	726	##### PRO type \n	
+modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	729	##### VBOX type \n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	750	[STARTUP] Entering policy state machine, policy=%d\n	
+modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	752	begin dial \n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	779	[SETUP TIMEOUT] stage=%s, retry through policy recovery\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	807	[ROAMLINK] license wait timeout (%lds), giving up license_pending mode, stay FORCE_SIM\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	826	[ROAMLINK] license failed, shutting down owned RBMaster to free SIM channel and redial\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	840	[ROAMLINK] license check (%lds / %ds elapsed)...\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	845	[ROAMLINK] license file appeared! backing up and rebooting\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	850	[ROAMLINK] license not yet available\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	904	[INIT][SIM-REG] SIM=SIM1 CEREG query/parse failed; registration state is unknown, do not infer SIM/account status. Raw: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	948	[INIT][SIM-ACCOUNT] SIM=SIM1 NETWORK REJECTED registration: SIM READY, REG=%d, CSQ=%d. Possible suspended/inactive SIM, roaming or operator restriction; confirm with carrier. Evidence: %s | %s | %s | %s | %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	958	[INIT][SIM-REG] SIM=SIM1 LIMITED SERVICE: SIM READY, REG=%d, CSQ=%d. Normal packet data may be unavailable; possible subscription or network restriction, confirm with carrier. Evidence: %s | %s | %s | %s | %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	968	[INIT][SIM-ACCOUNT] SIM=SIM1 SUSPECTED subscription issue: SIM READY with good signal but REG=0 for >=%ds. Possible suspended/inactive SIM or subscription restriction; AT evidence is not definitive, confirm with carrier. Evidence: %s | %s | %s | %s | %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	993	[HEARTBEAT] Network recovered after %lds\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1003	[ROAMLINK] Ping OK in starting state, channel now active\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1028	[ROAMLINK] Biz rx_packets no growth for %lds (threshold %ds)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1050	[ROAMLINK] Policy1: SIM stable %lds, trying Roamlink recovery\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1069	[ROAMLINK] Switched back to Roamlink channel (starting)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1073	[ROAMLINK] Switch back failed, retry in %ds\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1081	[ROAMLINK] Policy2: Roamlink stable %lds, trying SIM recovery\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1097	[ROAMLINK] Switched back to SIM channel\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1104	[HEARTBEAT] Ping failed %d consecutive times, fault timer started\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1121	[CELL CHANGE] %s -> %s | %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1167	[SM] WEDGE: dial_st=start_call | is_func_called=0 | held=%lds (start_call has no exit while flag is 0)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1195	[ROAMLINK] policy=%d: SIM down %lds, switching to Roamlink\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1215	[ROAMLINK] Switched to Roamlink channel (starting)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1219	[ROAMLINK] Switch failed\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1264	[RECOVERY L%d] LastErr: %s | PDP: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1273	[RECOVERY L1] REG down, skip redial (downtime=%lds)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1276	[RECOVERY L1] REG live, soft redial: stop, hand off to state machine (downtime=%lds)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1285	[RECOVERY L1] stopped, waiting state machine to redial\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1304	[RECOVERY L2] AT+CFUN=0 rsp: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1310	[RECOVERY L2] AT+CFUN=1 rsp: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1326	[RECOVERY L3] FATAL: Network down 30mins. Exiting for watchdog to reinitialize.\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1446	[STATE] %s -> %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1468	[ROAMLINK] FORCE_ROAMLINK unavailable; waiting without starting SIM\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1475	[ROAMLINK] Unavailable, initial channel: SIM\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1480	[ROAMLINK] Policy requires Roamlink as initial channel. Starting RBMaster...\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1492	[ROAMLINK] Initial channel: Roamlink (starting)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1496	[ROAMLINK] FORCE_ROAMLINK start failed; retrying without starting SIM\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1506	[ROAMLINK] Initial start failed, falling back to SIM\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1513	[STARTUP] Initial channel: SIM, policy=%d\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1522	Dial_st: dial_stat_init success	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1523	[STATE] Dial_st: dial_stat_init success\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1531	Dial_st: dial_stat_init failed	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1532	[STATE] Dial_st: dial_stat_init failed\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1540	Dial_st: dial_stat_sim_init success	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1541	[STATE] Dial_st: dial_stat_sim_init success\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1546	Dial_st: dial_stat_sim_init error	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1547	[STATE] Dial_st: dial_stat_sim_init error\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1556	Dial_st: dial_stat_sim_check success	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1557	[STATE] Dial_st: dial_stat_sim_check success\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1563	Dial_st: dial_stat_sim_check failed	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1564	[STATE] Dial_st: dial_stat_sim_check failed\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1570	sim card check failed, redial	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1571	[STATE] sim card check failed, redial\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1579	Dial_st: dial_stat_sim_op success	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1580	[STATE] Dial_st: dial_stat_sim_op success\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1596	Dial_st: dial_stat_sim_op failed	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1597	[STATE] Dial_st: dial_stat_sim_op failed\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1603	Dial_st: dial_stat_reg_check success	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1604	[STATE] Dial_st: dial_stat_reg_check success\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1610	Dial_st: dial_stat_reg_check failed	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1611	[STATE] Dial_st: dial_stat_reg_check failed\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1617	reg_check timeout (%ds), policy=%d	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1619	[STATE] reg_check timeout (%ds), policy=%d\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1631	Dial_st: dial_stat_cereg_check success	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1632	[STATE] Dial_st: dial_stat_cereg_check success\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1640	[CELL] Init: %s\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1648	Dial_st: dial_stat_cereg_check failed	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1649	[STATE] Dial_st: dial_stat_cereg_check failed\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1655	cereg_check timeout (%ds), policy=%d	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1657	[STATE] cereg_check timeout (%ds), policy=%d\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1670	Dial_st: dial_stat_precondition_check success	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1671	[STATE] Dial_st: dial_stat_precondition_check success\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1676	Dial_st: dial_stat_precondition_check failed	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1677	[STATE] Dial_st: dial_stat_precondition_check failed\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1689	start to get apn obj	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1690	[STATE] start to get apn obj\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1706	[SDK] profile 1 already connected, reuse before APN setup\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1718	[APN] selected: apn="%s" profile=%d is_oper_select=%d (iccid-match="%s")\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1724	Dial_st: get profile index:%d	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1725	[STATE] Dial_st: get profile index:%d\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1747	net connected	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1748	[STATE] net connected\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1841	[COPS] connected: %s (mode=%d %s)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1852	[ROAMLINK] SIM connected, starting RBMaster for license download\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1874	[OPER] !is_oper_select dial timeout: AT+COPS=0 (back to auto)\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1878	dial time out, redial from :%s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1879	[STATE] dial time out, redial from: %s\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1895	connection lost	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1896	[STATE] connection lost\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1937	no data rx on net if, redial	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1938	[STATE] no data rx on net if, redial\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1949	Request cops info	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1950	[STATE] Request cops info\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1955	AT+COPS=? Ret:%s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1956	[STATE] AT+COPS=? Ret:%s\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1957	Request cops info failed with retry:%d	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1958	[STATE] Request cops info failed with retry:%d\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1982	oper size: %zu	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1983	[STATE] oper size: %zu\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1989	oper %d: %s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	1990	[STATE] oper %d: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2002	[OPER] Candidate list (%zu): %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2024	[OPER] Try operator %s\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2026	%s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2027	[STATE] %s\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2037	%s Ret:%s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2039	[STATE] %s Ret:%s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2045	[OPER] %s failed, rsp="%s"\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2051	Retry failed, remove oper:%s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2052	[STATE] Retry failed, remove oper:%s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2053	[OPER] Remove operator %s after retry failure\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2056	Retry failed, remove oper:%s success	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2057	[STATE] Retry failed, remove oper:%s success\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2075	%s Ret:%s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2076	[STATE] %s Ret:%s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2077	[OPER] Selected operator %s, response: %s\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2078	Pre CC DEQUE Size:%zu	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2079	[STATE] Pre CC DEQUE Size:%zu\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2085	After CC DEQUE Size:%zu	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2086	[STATE] After CC DEQUE Size:%zu\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2095	[OPER] select_oper entered with no candidate operator (deque empty)\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2101	dial_stat_stop_cfun	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2102	[STATE] dial_stat_stop_cfun\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2103	[CFUN] Sending AT+CFUN=0 (stop RF)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2115	[CFUN] AT+CFUN=0 failed, retry_nb=%d\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2121	cfun stop response: %s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2122	[STATE] cfun stop response: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2123	[CFUN] AT+CFUN=0 success, response: %s\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2128	dial_stat_start_cfun	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2129	[STATE] dial_stat_start_cfun\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2130	[CFUN] Sending AT+CFUN=1 (start RF)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2142	[CFUN] AT+CFUN=1 failed, retry_nb=%d\n	
+modem_eg25	android	LOG_I	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2151	cfun start response: %s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2152	[STATE] cfun start response: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2153	[CFUN] AT+CFUN=1 success, response: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2172	[ROAMLINK] Connect timeout (%ds), switching to SIM\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2193	[ROAMLINK] FORCE_ROAMLINK: connect timeout, restarting service\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2225	[ROAMLINK] Channel fail timeout (%ds), switching to SIM\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2248	[ROAMLINK] FORCE_ROAMLINK: channel timeout, restarting service\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2275	[ROAMLINK] Biz layer no data for %lds, switching to SIM\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2298	[ROAMLINK] FORCE_ROAMLINK: biz no data, restarting service\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2360	[REG TIMEOUT] COPS already auto, skip COPS=0\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2375	[REG TIMEOUT] COPS not auto (%s), forcing COPS=0\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2382	[REG TIMEOUT] AT+COPS=0 rsp: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2391	[REG TIMEOUT] policy=%d, switching to Roamlink\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2421	[REG TIMEOUT] policy=4 (connected): defer cfun reset to L2 ladder (reg timer reset)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2431	[REG TIMEOUT] policy=%d, cfun reset and retry\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2449	[%s DIAG] %s | %s | %s | %s | %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2468	[PROCESS EXIT] dial_task exiting state machine\n	
+modem_eg25	android	LOG_E	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2496	AT+QLTS Ret Failed:%s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2497	[TZ] AT+QLTS Ret Failed:%s\n	
+modem_eg25	android	LOG_D	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2501	AT+QLTS Ret Success:%s	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/dial/dial.c	2502	[TZ] AT+QLTS Ret Success:%s\n	
 modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/main.c	69	[DIAG] observer start failed: %s; heartbeat will log from sampling callers\n	
 modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/main.c	81	Failed to add process info to CPActive.\n	
 modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	eg25/main.c	100	Failed to initialize EventPublisher\n	
@@ -22752,62 +22753,62 @@ modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	logg
 modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	logging/logger_sd.c	547	[%s] 	
 modem_eg25	console	vprintf	1	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	logging/logger_sd.c	549	<dynamic:fmt>	
 modem_eg25	sd	dial_log	1	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	logging/logger_sd.h	103	<dynamic:constchar*fmt>	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	59	[NETWORK] PDP address cache update failed: %s\n	
-modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	123	lac.length() %s\n	
-modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	129	cellid.length() %s\n	
-modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	308	Unable to open file	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	693	[SIM] filled missing %s via AT\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	697	[SIM] %s failed after %u attempts; waiting for SIM reinitialization\n	
-modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	972	 4G ip is %s	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1127	Error: Failed to open /etc/resolv.conf\n	
-modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1178	dns1: %s\n	
-modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1179	dns2: %s\n	
-modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1183	Warning: No nameservers found in resolv.conf\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1330	[NANOMSG] bad request: %s (cnt=%u)\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1338	[NANOMSG] REQ/REP handler started, url=%s sock=%d\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1355	%s Failed to receive message after %d attempts: %s\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1361	Maximum retry attempts reached. Trying to reconnect...\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1362	[NANOMSG] recv failed %d times (%s), reconnecting...\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1367	Reconnected successfully.\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1368	[NANOMSG] reconnected OK, sock=%d\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1373	Failed to reconnect. Will try again in %d seconds...\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1377	[NANOMSG] reconnect failed (cnt=%u), retry in %ds\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1405	解析请求失败\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1414	获取ts失败\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1425	获取status失败\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1434	获取network失败或者network不是一个数组\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1453	Network item %s is not a string, skip\n	
-modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1475	send back =========== >%s\n	
-modem_eg25	console	perror	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1481	nn_send	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1482	sock: %sFailed to send message: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1483	[NANOMSG] nn_send failed: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1493	[NANOMSG] status served OK, %lu replies since last log\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1506	Unknown item type: %s\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1512	processModemRequests: exception while handling request: %s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1513	[NANOMSG] exception while handling request: %s\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1517	processModemRequests: unknown exception while handling request\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1518	[NANOMSG] unknown exception while handling request\n	
-modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1525	process complete Current time: %s	
-modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	170	setup NanoReqHandler -->%s\n	
-modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	173	NetWorkReqHandler  Construct success sock: %s\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	193	%s\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	203	%s\n	
-modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	236	NanoReqHandler Exit \n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	299	%s\n	
-modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	309	%s\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	396	[TRAFFIC] sample/persist skipped count=%u reason=%s\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	623	Failed to open file for writing flow %s\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	639	Failed to open file for reset %s\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	654	Failed to open file for reading: %s\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	655	Creating new file and writing 0 into it.\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	661	Failed to create file: %s\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	688	Failed to create file: %s\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	704	Failed to open file for reading: %s\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	705	Creating new file and writing 0 into it.\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	711	Failed to create file: %s\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	731	Failed to read data from file or file format is incorrect: %s\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	742	Failed to create file: %s\n	
-modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	762	Failed to create file: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	60	[NETWORK] PDP address cache update failed: %s\n	
+modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	132	lac.length() %s\n	
+modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	138	cellid.length() %s\n	
+modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	317	Unable to open file	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	723	[IDENTITY] filled missing %s via AT\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	727	[IDENTITY] %s failed after %u attempts; waiting for channel identity refresh\n	
+modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1015	 4G ip is %s	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1170	Error: Failed to open /etc/resolv.conf\n	
+modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1221	dns1: %s\n	
+modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1222	dns2: %s\n	
+modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1226	Warning: No nameservers found in resolv.conf\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1373	[NANOMSG] bad request: %s (cnt=%u)\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1381	[NANOMSG] REQ/REP handler started, url=%s sock=%d\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1398	%s Failed to receive message after %d attempts: %s\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1404	Maximum retry attempts reached. Trying to reconnect...\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1405	[NANOMSG] recv failed %d times (%s), reconnecting...\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1410	Reconnected successfully.\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1411	[NANOMSG] reconnected OK, sock=%d\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1416	Failed to reconnect. Will try again in %d seconds...\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1420	[NANOMSG] reconnect failed (cnt=%u), retry in %ds\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1448	解析请求失败\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1457	获取ts失败\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1468	获取status失败\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1477	获取network失败或者network不是一个数组\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1496	Network item %s is not a string, skip\n	
+modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1518	send back =========== >%s\n	
+modem_eg25	console	perror	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1524	nn_send	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1525	sock: %sFailed to send message: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1526	[NANOMSG] nn_send failed: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1536	[NANOMSG] status served OK, %lu replies since last log\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1549	Unknown item type: %s\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1555	processModemRequests: exception while handling request: %s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1556	[NANOMSG] exception while handling request: %s\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1560	processModemRequests: unknown exception while handling request\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1561	[NANOMSG] unknown exception while handling request\n	
+modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.cpp	1568	process complete Current time: %s	
+modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	171	setup NanoReqHandler -->%s\n	
+modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	174	NetWorkReqHandler  Construct success sock: %s\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	194	%s\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	204	%s\n	
+modem_eg25	console	std::cout	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	237	NanoReqHandler Exit \n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	300	%s\n	
+modem_eg25	console	fprintf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	310	%s\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	397	[TRAFFIC] sample/persist skipped count=%u reason=%s\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	624	Failed to open file for writing flow %s\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	640	Failed to open file for reset %s\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	655	Failed to open file for reading: %s\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	656	Creating new file and writing 0 into it.\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	662	Failed to create file: %s\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	689	Failed to create file: %s\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	705	Failed to open file for reading: %s\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	706	Creating new file and writing 0 into it.\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	712	Failed to create file: %s\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	732	Failed to read data from file or file format is incorrect: %s\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	743	Failed to create file: %s\n	
+modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process.hpp	763	Failed to create file: %s\n	
 modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process_wraper.cpp	27	ERROR; return code from pthread_create() is %d\n	
 modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process_wraper.cpp	117	ERROR; return code from pthread_create() is %d\n	
 modem_eg25	console	printf	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	nanomsg_process_wraper.cpp	133	ERROR; return code from pthread_create() is %d\n	
@@ -22884,9 +22885,10 @@ modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	roamlin
 modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	796	[ROAMLINK] start_service: AT+COPS=0 failed: %s\n	
 modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	798	[ROAMLINK] start_service: AT+COPS=0 OK\n	
 modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	805	[ROAMLINK] start_service: send RBstartServiceMaster failed\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	810	[ROAMLINK] start_service: Roamlink service started, network_type=2\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	823	[ROAMLINK] stop_service: send RBstopServiceMaster failed\n	
-modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	825	[ROAMLINK] stop_service: Roamlink service stopped\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	810	[ROAMLINK] start_service: Roamlink service started, waiting for connectivity\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	813	[ROAMLINK] start_service: Roamlink service started, network_type=2\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	827	[ROAMLINK] stop_service: send RBstopServiceMaster failed\n	
+modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	roamlink/roamlink.c	829	[ROAMLINK] stop_service: Roamlink service stopped\n	
 modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	status/dial_status.c	130	[STATUS] fopen %s failed: %s\n	
 modem_eg25	sd	dial_log	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	status/dial_status.c	208	[STATUS] rename failed: %s\n	
 modem_eg25	console	std::cerr	0	origin/develop/rtms_sdk_v1.3_20240408_dc_switch	traffic_sql/sql_traffic.hpp	67	SQL error: %s\n	

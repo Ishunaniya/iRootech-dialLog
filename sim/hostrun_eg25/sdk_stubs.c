@@ -153,14 +153,24 @@ E_QL_ERROR_CODE_T QL_MCM_SIM_GetIMSI(sim_client_handle_type h_sim, QL_SIM_APP_ID
 }
 
 /* This driver omits the IPC handler; keep the real C wrapper signatures. */
-void set_eg25_iccid(NanoReqHandlerWrapper* wrapper, const char* s) {
+void set_eg25_identity_channel(NanoReqHandlerWrapper* wrapper, int channel) {
     (void)wrapper;
-    (void)s;
+    (void)channel;
 }
 
-void set_eg25_imsi(NanoReqHandlerWrapper* wrapper, const char* s) {
+void set_eg25_sim_identity(NanoReqHandlerWrapper* wrapper, const char* iccid, const char* imsi) {
     (void)wrapper;
-    (void)s;
+    (void)iccid;
+    (void)imsi;
+}
+
+/* The driver has no IPC/address cache. These stubs prove link compatibility,
+ * not identity pairing or address publication by the real IPC handler. */
+void eg25_publish_pdp_address(int profile, int connected, const char* ip, const char* gateway) {
+    (void)profile;
+    (void)connected;
+    (void)ip;
+    (void)gateway;
 }
 
 const char* TAG = "modem_mng";

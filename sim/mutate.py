@@ -74,6 +74,15 @@ def run_cmd(cmd, **kwargs):
 
 # 每个变异:(名字, 源码里的原片段, 改坏成什么)。片段取**唯一**的核心串,避免上下文差异。
 MUTATIONS = [
+    ("通道身份新标签被关闭",
+     '        if (l.fmt == FMT_SD && l.tagText() == "IDENTITY") {',
+     '        if (false && l.fmt == FMT_SD && l.tagText() == "IDENTITY") {'),
+    ("通道身份重试次数误认四次",
+     '            if (l.msg == "ICCID failed after 5 attempts; waiting for channel identity refresh")',
+     '            if (l.msg == "ICCID failed after 4 attempts; waiting for channel identity refresh")'),
+    ("通道身份时间线标签被遗漏",
+     '                                   "SETUP TIMEOUT", "IDENTITY",',
+     '                                   "SETUP TIMEOUT",'),
     ("新心跳SINR的dB单位被误除10",
      '            m.sinr10 = static_cast<std::int16_t>(sinr10);',
      '            m.sinr10 = static_cast<std::int16_t>(sinr10 / 10);'),
@@ -87,8 +96,8 @@ MUTATIONS = [
      '            rssi.remove_suffix(3);',
      '            rssi.remove_suffix(0);'),
     ("RK3506J e15公共流量故障诊断被删除",
-     '        const bool rkSource = sourcePlatformAt(rkSourcePlatforms, l) == PLAT_RK3506J;\n        if (modemTrafficSkipped(l))\n            evTrafficSkipped.push_back(&l);\n',
-     '        const bool rkSource = sourcePlatformAt(rkSourcePlatforms, l) == PLAT_RK3506J;\n        if (false)\n            evTrafficSkipped.push_back(&l);\n'),
+     '        if (modemTrafficSkipped(l))\n            evTrafficSkipped.push_back(&l);\n',
+     '        if (false)\n            evTrafficSkipped.push_back(&l);\n'),
     ("RK3506J e15允许的ECM停止拒绝误报选网失败",
      '        // QNETDEVCTL=0 在 ECM 已停止时可被拒绝；它不阻止后续 CFUN/选网。\n        const bool required = command == "AT+CFUN=0" || command == "AT+CFUN=1" || command == "AT+COPS?" ||\n                              startsWith(command, "AT+COPS=1,2,");\n        e.selectionFailed = required && rkField(msg, "ok") == "0" && !rkField(msg, "status").empty();\n',
      '        // QNETDEVCTL=0 在 ECM 已停止时可被拒绝；它不阻止后续 CFUN/选网。\n        const bool required = command == "AT+QNETDEVCTL=0" || command == "AT+CFUN=0" || command == "AT+CFUN=1" ||\n                              command == "AT+COPS?" || startsWith(command, "AT+COPS=1,2,");\n        e.selectionFailed = required && rkField(msg, "ok") == "0" && !rkField(msg, "status").empty();\n'),
@@ -243,8 +252,8 @@ MUTATIONS = [
      '    bool isLogOpened = line.find("Dial Log Opened") != std::string::npos;\n    bool isProgramStarted = line.find("Dial Program StartedZZ") != std::string::npos;\n    bool isOpened = isLogOpened || isProgramStarted;\n'),
     # ── RSRP/RSRQ 提取 —— baselinetest 靶子 ──
     ('RSRP 提取失效(字段键改错)',
-     '            f.rxLower = v;\n        else if (k == "RSRP")\n            f.rsrpUpper = v;\n',
-     '            f.rxLower = v;\n        else if (k == "RSRPZZ")\n            f.rsrpUpper = v;\n'),
+     '        else if (k == "RSRP")\n            f.rsrpUpper = v;\n',
+     '        else if (k == "RSRPZZ")\n            f.rsrpUpper = v;\n'),
     ('RSRP 负值过滤反向(只收正数→全废)',
      '        // 只接受负值,正数视为异常(1=无效标记)。\n        if (parseLong(firstOf(f.rsrpUpper, f.rsrpLower), number) && number >= INT_MIN && number < 0)\n            m.rsrp = (int)number;\n',
      '        // 只接受负值,正数视为异常(1=无效标记)。\n        if (parseLong(firstOf(f.rsrpUpper, f.rsrpLower), number) && number >= INT_MIN && number > 0)\n            m.rsrp = (int)number;\n'),
@@ -277,6 +286,10 @@ MUTATIONS = [
 # `make check-full` 已先跑全部测试；每个变异这里只链接最能抓它的靶向测试。
 # 若路由选错,该变异会“存活”并令整轮失败,不会被静默放过。
 def target_test(mut_name):
+    if "通道身份时间线" in mut_name:
+        return "tabletest"
+    if "通道身份" in mut_name:
+        return "simtest"
     lower_name = mut_name.lower()
     if mut_name.startswith("新心跳"):
         return "hostruntest"
@@ -356,15 +369,17 @@ def run_tests(tmp, sources, mut_name="", shared_objects=None, changed_source=Non
         if shared_objects is not None and os.path.relpath(source, tmp) != changed_source:
             objects.append(shared_objects[(stem, bool(flags))])
             continue
-        if run_cmd(CXX + flags + INCLUDE_FLAGS + ["-c", source, "-o", obj], cwd=ROOT,
-                   timeout=COMPILE_TIMEOUT_SECONDS, stderr=subprocess.DEVNULL).returncode != 0:
-            raise RuntimeError("核心编译失败或超时")
+        compiled = run_cmd(CXX + flags + INCLUDE_FLAGS + ["-c", source, "-o", obj], cwd=ROOT,
+                           timeout=COMPILE_TIMEOUT_SECONDS, stderr=subprocess.PIPE, text=True)
+        if compiled.returncode != 0:
+            detail = (compiled.stderr or "").strip()[-1200:]
+            raise RuntimeError(f"核心编译失败或超时 rc={compiled.returncode}: {detail}")
         objects.append(obj)
 
     link_flags = ["-DDL_HAVE_MINIZ"] if archive_enabled else []
     test_source = os.path.join(ROOT, TEST_SOURCES[test])
     cmd = CXX + link_flags + INCLUDE_FLAGS + ["-o", exe, test_source] + objects
-    if test == "rk3506jtest":
+    if test in ("rk3506jtest", "tabletest"):
         cmd.append(shared_objects[("tablemodel", False)] if shared_objects is not None else
                    os.path.join(ROOT, "src/presentation/tablemodel.cpp"))
     if archive_enabled:

@@ -77,6 +77,33 @@ int main() {
     status.recovered = false;
     ok(outageStatusText(status) == "未恢复", "未闭合事件单独显示未恢复");
 
+    // e2112e25: preserve each new identity event and its exact message in the UI.
+    std::vector<LogLine> identityLines;
+    std::vector<std::string> identitySessions;
+    ParseAudit identityAudit;
+    parseLines({
+        "[2026-10-14 10:00:00] modem_mng Version: rtms_eg25_1.31.20",
+        "[2026-10-14 10:00:01] [IDENTITY] filled missing ICCID via AT",
+        "[2026-10-14 10:00:02] [IDENTITY] filled missing IMSI via AT",
+        "[2026-10-14 10:00:03] [IDENTITY] ICCID failed after 5 attempts; waiting for channel identity refresh",
+        "[2026-10-14 10:00:04] [IDENTITY] IMSI failed after 5 attempts; waiting for channel identity refresh",
+        "[2026-10-14 10:00:05] [ROAMLINK] start_service: Roamlink service started, waiting for connectivity"},
+        identityLines, identitySessions, &identityAudit);
+    LogView identityAll = applyFilterView(identityLines, "", "", "", "", nullptr), identityTimeline;
+    buildTimelineView(identityAll, identityTimeline);
+    ok(identityAudit.parsed == 6 && identityAudit.unparsed == 0 && identityTimeline.size() == 5,
+       "四种新身份日志及等待连通日志均保留到时间线");
+    bool identityExact = identityTimeline.size() == 5;
+    for (size_t i = 0; i < identityTimeline.size(); ++i)
+        identityExact = identityExact && identityTimeline[i] == &identityLines[i + 1] &&
+                        timelineCellText(*identityTimeline[i], 3) == identityLines[i + 1].msg;
+    ok(identityExact, "新身份时间线保留原始行指针及完整正文");
+    ok(detectPlatform(identityLines).plat == PLAT_EG25 && identitySessions.size() == 1,
+       "1.31.20 展示版本仍正确识别 EG25 与进程启动");
+    ok(collectOutages(identityLines).empty() &&
+       logEventKind(identityLines.back()) == LogEventKind::Cell,
+       "Roamlink 服务启动等待不当作联网恢复或断网");
+
     std::puts("== T2 指标虚拟列格式 ==");
     MetricRow m;
     m.t = mkEpoch(2026, 6, 30, 0, 0, 0);

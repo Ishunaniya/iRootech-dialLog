@@ -899,7 +899,7 @@ static const char* kEventTags[] = {"STATE", "SDK", "ROAMLINK", "SLOT", "OPER", "
 
                                    // 以下为本次按源码穷举补齐(此前被静默丢弃)
                                    "PING", "REG", "ZERO", "CPDUMP", "COPS", "SM", "DIAG", "STARTUP", "NETWORK",
-                                   "SETUP TIMEOUT",
+                                   "SETUP TIMEOUT", "IDENTITY",
 
                                    // IMX6ULL 状态机：HB30/HB300 是高频指标，不放时间线；其余均为阶段或故障动作。
                                    "FAILURE", "RETRY", "PDP", "NET", "DHCP", "DEVICE", "USB", "POWER", "EXIT",
@@ -3016,8 +3016,20 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
             if (l.msg == "ICCID cached" || l.msg == "status filled missing ICCID via AT" ||
                 l.msg == "filled missing ICCID via AT")
                 evIdentityFilled[0].push_back(&l);
-        if (l.msg == "IMSI cached" || l.msg == "status filled missing IMSI via AT" ||
+            if (l.msg == "IMSI cached" || l.msg == "status filled missing IMSI via AT" ||
                 l.msg == "filled missing IMSI via AT")
+                evIdentityFilled[1].push_back(&l);
+        }
+        // e2112e25: channel identity queries cover SIM and Roamlink. Require
+        // the exact SD envelope, tag and body; retain the old SIM rules above.
+        if (l.fmt == FMT_SD && l.tagText() == "IDENTITY") {
+            if (l.msg == "ICCID failed after 5 attempts; waiting for channel identity refresh")
+                evIdentityExhausted[2].push_back(&l);
+            if (l.msg == "IMSI failed after 5 attempts; waiting for channel identity refresh")
+                evIdentityExhausted[3].push_back(&l);
+            if (l.msg == "filled missing ICCID via AT")
+                evIdentityFilled[0].push_back(&l);
+            if (l.msg == "filled missing IMSI via AT")
                 evIdentityFilled[1].push_back(&l);
         }
         if (isProgramStartBanner(l.msg))
@@ -4010,6 +4022,11 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
             f.ev.push_back(mkEv(*ev[i]));
         fs.push_back(std::move(f));
     };
+    const auto hasChannelIdentity = [](const std::vector<const LogLine*>& ev) {
+        return std::any_of(ev.begin(), ev.end(), [](const LogLine* line) {
+            return line->tagText() == "IDENTITY";
+        });
+    };
     addIdentityFinding(evIdentityExhausted[0], 1, "SIM 服务初始化重试耗尽",
         "【源码直证】SIM 服务初始化累计尝试 5 次仍失败，等待新的 SIM 会话后重试；不能据此认定未插卡。",
         "检查 SIM SDK 服务、初始化返回码和前序卡状态；保留新的 SIM 会话及后续重试日志。");
@@ -4017,16 +4034,32 @@ static std::vector<Finding> analyzeImpl(const Lines& lines, const std::vector<Ou
         "【源码直证】IMEI 查询累计尝试 5 次仍未取得有效的 15 位数字；不等同于 SIM 或数据业务故障。",
         "检查 AT 通道、IMEI 原始应答和格式；结合心跳与业务探测确认实际联网状态。");
     addIdentityFinding(evIdentityExhausted[2], 1, "ICCID 读取重试耗尽",
+        hasChannelIdentity(evIdentityExhausted[2]) ?
+        "【源码直证】ICCID 查询累计尝试 5 次仍未取得有效值；新 IDENTITY 日志等待通道身份刷新，旧 SIM 日志等待 SIM 会话重新初始化。新版接受 19–20 位数字或 19 位数字加尾部 F/f；不能据此认定未插卡或欠费。" :
         "【源码直证】ICCID 查询累计尝试 5 次仍未取得有效的 19–20 位数字，等待 SIM 会话重新初始化；不能据此认定未插卡或欠费。",
+        hasChannelIdentity(evIdentityExhausted[2]) ?
+        "核对当前 SIM/Roamlink 通道、AT 原始响应和后续身份刷新；保留 ICCID 尾部 F/f，并核对状态接口发布的 ICCID/IMSI 配对。" :
         "核对卡 READY 状态、SDK 或 AT 原始响应和 ICCID 长度；检查 APN 匹配及状态接口是否随后补齐。");
     addIdentityFinding(evIdentityExhausted[3], 1, "IMSI 读取重试耗尽",
+        hasChannelIdentity(evIdentityExhausted[3]) ?
+        "【源码直证】IMSI 查询累计尝试 5 次仍未取得有效的 6–15 位数字；新 IDENTITY 日志等待通道身份刷新，旧 SIM 日志等待 SIM 会话重新初始化。查询可能发生于 SIM 或 Roamlink 通道；不能据此认定未插卡或欠费。" :
         "【源码直证】IMSI 查询累计尝试 5 次仍未取得有效的 6–15 位数字，等待 SIM 会话重新初始化；不能据此认定未插卡或欠费。",
+        hasChannelIdentity(evIdentityExhausted[3]) ?
+        "核对当前 SIM/Roamlink 通道、AT 原始响应和后续身份刷新；结合状态接口确认 ICCID/IMSI 配对，账户状态另查注册拒绝原码或运营商记录。" :
         "核对卡 READY 状态、SDK 或 AT 原始响应和 IMSI 长度；账户状态应另查注册拒绝原码或运营商记录。");
     addIdentityFinding(evIdentityFilled[0], 0, "ICCID 信息已补齐",
+        hasChannelIdentity(evIdentityFilled[0]) ?
+        "【源码直证】此前缺失的 ICCID 已取得有效值并缓存；新版 IDENTITY 日志表示待发布字段读取成功，不能单凭此行确认 ICCID/IMSI 已成对发布；这不是业务联网或注册恢复的证明。" :
         "【源码直证】此前缺失的 ICCID 已取得有效值并缓存；这不是业务联网或注册恢复的证明。",
+        hasChannelIdentity(evIdentityFilled[0]) ?
+        "结合同一 SIM/Roamlink 通道的身份刷新、状态接口及连通性结果复核；单字段补齐不能证明另一个字段读取成功。" :
         "结合同一 SIM 会话的 APN、注册状态和连通性结果确认后续行为。");
     addIdentityFinding(evIdentityFilled[1], 0, "IMSI 信息已补齐",
+        hasChannelIdentity(evIdentityFilled[1]) ?
+        "【源码直证】此前缺失的 IMSI 已取得有效值并缓存；新版 IDENTITY 日志表示待发布字段读取成功，不能单凭此行确认 ICCID/IMSI 已成对发布；这不是业务联网或注册恢复的证明。" :
         "【源码直证】此前缺失的 IMSI 已取得有效值并缓存；这不是业务联网或注册恢复的证明。",
+        hasChannelIdentity(evIdentityFilled[1]) ?
+        "结合同一 SIM/Roamlink 通道的身份刷新、状态接口及连通性结果复核；单字段补齐不能证明另一个字段读取成功。" :
         "结合同一 SIM 会话的 APN、注册状态和连通性结果确认后续行为。");
 
     if (!evEg25SetupTimeout.empty()) {

@@ -52,7 +52,7 @@ static const std::string kKnownTags[] = {
 
     // RK3506J 1.28.2–1.28.6：两个拨号分支及启动/接管/查询标签。
     "FULL-DIAL", "EC200A", "EG912", "WAKE", "STARTUP", "FAST-BOOT", "AT-READY", "AT-CACHE", "INTERNET-READY", "adopt",
-    "bringup", "usb", "probe", "redial", "udhcpc", "power", "TRAFFIC"};
+    "bringup", "usb", "probe", "redial", "udhcpc", "power", "TRAFFIC", "IDENTITY"};
 
 LogLine::LogLine(const LogLine& o)
     : t(o.t), lineNo(o.lineNo), ts(o.ts), msg(o.msg),

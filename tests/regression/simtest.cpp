@@ -272,10 +272,10 @@ static bool evidenceHas(const std::vector<Finding>& fs, const std::string& sub) 
     return false;
 }
 
-// 015c62c: exact upstream wording; independent checks for every concrete field,
+// 015c62c/e2112e25: exact upstream wording; checks for every concrete field,
 // evidence counts and false positives. These are synthetic, not device logs.
 static int identityDiagnosticsTest() {
-    struct Case { const char* body; const char* title; int severity; };
+    struct Case { const char* body; const char* title; int severity; const char* tag = "SIM"; };
     const Case cases[] = {
         {"SIM initialization failed after 5 attempts; waiting for a new SIM session", "SIM 服务初始化重试耗尽", 1},
         {"IMEI query failed after 5 attempts; waiting for a new SIM session", "IMEI 读取重试耗尽", 1},
@@ -288,7 +288,11 @@ static int identityDiagnosticsTest() {
         {"status filled missing ICCID via AT", "ICCID 信息已补齐", 0},
         {"status filled missing IMSI via AT", "IMSI 信息已补齐", 0},
         {"filled missing ICCID via AT", "ICCID 信息已补齐", 0},
-        {"filled missing IMSI via AT", "IMSI 信息已补齐", 0}};
+        {"filled missing IMSI via AT", "IMSI 信息已补齐", 0},
+        {"ICCID failed after 5 attempts; waiting for channel identity refresh", "ICCID 读取重试耗尽", 1, "IDENTITY"},
+        {"IMSI failed after 5 attempts; waiting for channel identity refresh", "IMSI 读取重试耗尽", 1, "IDENTITY"},
+        {"filled missing ICCID via AT", "ICCID 信息已补齐", 0, "IDENTITY"},
+        {"filled missing IMSI via AT", "IMSI 信息已补齐", 0, "IDENTITY"}};
     int failures = 0;
     auto check = [&](bool value, const char* what) {
         if (!value) { std::printf("   ✗ SIM identity: %s\n", what); ++failures; }
@@ -315,7 +319,7 @@ static int identityDiagnosticsTest() {
     };
     std::vector<std::string> combined;
     for (const auto& c : cases) {
-        std::string line = std::string("[2026-10-10 23:00:00] [SIM] ") + c.body;
+        std::string line = std::string("[2026-10-10 23:00:00] [") + c.tag + "] " + c.body;
         combined.push_back(line);
         auto fs = run({line});
         check(fs.size() == 1, c.body);
@@ -328,17 +332,34 @@ static int identityDiagnosticsTest() {
         if (c.severity == 0)
             check(f.detail.find("不是业务联网或注册恢复的证明") != std::string::npos,
                   "identity filled does not establish connectivity");
+        if (std::string(c.tag) == "IDENTITY") {
+            if (c.severity == 0)
+                check(f.detail.find("待发布字段读取成功") != std::string::npos &&
+                      f.detail.find("不能单凭此行确认 ICCID/IMSI 已成对发布") != std::string::npos,
+                      "single field success does not establish pair publication");
+            else {
+                check(f.detail.find("新 IDENTITY 日志等待通道身份刷新") != std::string::npos,
+                      "channel refresh is not SIM-only reinitialization");
+                if (std::string(c.title) == "ICCID 读取重试耗尽")
+                    check(f.detail.find("19 位数字加尾部 F/f") != std::string::npos,
+                          "Roamlink ICCID suffix is preserved");
+            }
+        } else {
+            check(f.detail.find("新版 IDENTITY") == std::string::npos &&
+                  f.detail.find("新 IDENTITY") == std::string::npos,
+                  "legacy-only findings retain legacy explanations");
+        }
     }
     // Repeated notices: report all five lines but cap the displayed evidence at
     // three; retain separate exhaustion/fill groups, without pairing sessions.
     for (int i = 0; i < 3; ++i) combined.push_back(combined[2]);
     auto grouped = run(combined);
-    check(grouped.size() == 6, "six groups for twelve forms plus repeats");
+    check(grouped.size() == 6, "six groups for sixteen forms plus repeats");
     for (const auto& f : grouped) {
         if (f.title == "ICCID 读取重试耗尽")
-            check(f.detail.find("相关日志 5 条") != std::string::npos && f.ev.size() == 3 &&
+            check(f.detail.find("相关日志 6 条") != std::string::npos && f.ev.size() == 3 &&
                   f.ev[0].lineNo == 3 && f.ev[1].lineNo == 5 && f.ev[2].lineNo == 13,
-                  "five notices, three original evidence lines");
+                  "six mixed-version notices, three original evidence lines");
         check(f.severity < 2, "no severe card/account/connectivity diagnosis");
     }
     {
@@ -353,14 +374,37 @@ static int identityDiagnosticsTest() {
         "[2026-10-10 23:00:04] [SIM] ICCID query failed after 50 attempts; waiting for a new SIM session",
         "[2026-10-10 23:00:05] [SIM] ICCID query failed after 5 attempts; waiting for a new SIM session extra",
         "[2026-10-10 23:00:06] [SIM] status filled missing IMEI via AT",
-        "[2026-10-10 23:00:07] [SIM] prefix IMSI cached"};
+        "[2026-10-10 23:00:07] [SIM] prefix IMSI cached",
+        "[2026-10-10 23:00:08] [SIM] ICCID failed after 5 attempts; waiting for channel identity refresh",
+        "[2026-10-10 23:00:09] [IDENTITY] ICCID failed after 5 attempts; waiting for SIM reinitialization",
+        "[2026-10-10 23:00:10] [IDENTITY] IMSI failed after 4 attempts; waiting for channel identity refresh",
+        "[2026-10-10 23:00:11] [IDENTITY] ICCID failed after 50 attempts; waiting for channel identity refresh",
+        "[2026-10-10 23:00:12] [IDENTITY] IMSI failed after 5 attempts; waiting for channel identity refresh extra",
+        "[2026-10-10 23:00:13] [IDENTITY] filled missing ICCID via AT extra",
+        "[2026-10-10 23:00:14] [INFO] filled missing IMSI via AT",
+        "[2026-10-10 23:00:15] [IDENTITY] ICCID cached",
+        "[2026-10-10 23:00:16] [IDENTITY] filled missing IMEI via AT"};
     check(run(negative).empty(), "similar words/tags/counts do not trigger diagnostics");
     std::vector<LogLine> seas;
     std::vector<std::string> sessions;
     ParseAudit audit;
     parseLines({"2026-10-10 23:00:00.000 [INFO] f (dial.c:1) - [SIM] ICCID cached"}, seas, sessions, &audit);
     check(analyze(seas, {}, {}, detectPlatform(seas), audit).empty(), "another product's SEAS envelope");
-    std::printf("── SIM identity: 12 concrete forms, counts, evidence, views and negative guards (%d failures)\n", failures);
+    parseLines({"2026-10-10 23:00:00.000 [INFO] f (dial.c:1) - [IDENTITY] filled missing ICCID via AT"},
+               seas, sessions, &audit);
+    check(analyze(seas, {}, {}, detectPlatform(seas), audit).empty(), "IDENTITY in another product's SEAS envelope");
+    // Success of one field followed by exhaustion of the other must stay separate.
+    auto partial = run({
+        "[2026-10-14 10:00:00] [IDENTITY] filled missing ICCID via AT",
+        "[2026-10-14 10:02:00] [IDENTITY] IMSI failed after 5 attempts; waiting for channel identity refresh"});
+    check(partial.size() == 2, "partial identity has exactly two field findings");
+    for (const auto& f : partial) {
+        const bool filled = f.title == "ICCID 信息已补齐";
+        check((filled || f.title == "IMSI 读取重试耗尽") && f.severity == (filled ? 0 : 1) &&
+              f.ev.size() == 1 && f.ev[0].lineNo == (filled ? 1u : 2u),
+              "partial identity preserves field, severity and evidence line");
+    }
+    std::printf("── SIM/channel identity: 16 forms, counts, publication boundaries, views and negative guards (%d failures)\n", failures);
     return failures;
 }
 

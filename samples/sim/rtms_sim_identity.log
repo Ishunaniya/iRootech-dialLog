@@ -8,6 +8,12 @@
 [2026-10-10 23:00:00] [SIM] IMSI cached
 [2026-10-10 23:00:00] [SIM] status filled missing ICCID via AT
 [2026-10-10 23:00:00] [SIM] status filled missing IMSI via AT
+[2026-10-10 23:00:00] [SIM] filled missing ICCID via AT
+[2026-10-10 23:00:00] [SIM] filled missing IMSI via AT
+[2026-10-10 23:00:00] [IDENTITY] ICCID failed after 5 attempts; waiting for channel identity refresh
+[2026-10-10 23:00:00] [IDENTITY] IMSI failed after 5 attempts; waiting for channel identity refresh
+[2026-10-10 23:00:00] [IDENTITY] filled missing ICCID via AT
+[2026-10-10 23:00:00] [IDENTITY] filled missing IMSI via AT
 [2026-10-10 23:00:00] [SIM] ICCID query failed after 5 attempts; waiting for a new SIM session
 [2026-10-10 23:00:00] [SIM] ICCID query failed after 5 attempts; waiting for a new SIM session
 [2026-10-10 23:00:00] [SIM] ICCID query failed after 5 attempts; waiting for a new SIM session
